@@ -1,5 +1,4 @@
 import * as Haptics from 'expo-haptics';
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,8 +9,9 @@ import { EffectImage } from '@/components/effects/EffectImage';
 import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
 import { type Catalog, type Effect } from '@/data/effects';
-import { privateImage, useSignedUrl } from '@/data/generation';
+import { useSignedUrl } from '@/data/generation';
 import { upper } from '@/i18n';
+import { parseAdjustments } from '@/lib/edit/adjustments';
 import { localized } from '@/lib/localized';
 import { useShootDraft } from '@/lib/shoot/draft';
 import type { Generation } from '@/lib/shoot/generate';
@@ -20,6 +20,7 @@ import { colors, fonts, space } from '@/theme';
 
 import { BalancePill } from './parts';
 import { SaveButton } from './SaveButton';
+import { ShotImage } from './ShotImage';
 import { StrengthSlider } from './StrengthSlider';
 import { commitStrength, useShotExport } from './useShotExport';
 import { useStartShot } from './useStartShot';
@@ -42,6 +43,7 @@ export function ResultView({
   const { start, sheets: shotSheets } = useStartShot();
 
   const [strength, setStrength] = useState(generation.effect_strength);
+  const adjustments = parseAdjustments(generation.adjustments);
   const {
     ready,
     saved,
@@ -54,6 +56,7 @@ export function ResultView({
     originalUrl,
     resultUrl,
     strength,
+    adjustments,
   });
   const sameInput = { uri: originalUrl ?? '', width: 0, height: 0, inputPath: generation.input_path };
 
@@ -81,21 +84,15 @@ export function ResultView({
         accessibilityRole="image"
         accessibilityLabel={t('result.photoLabel', { name })}
       >
-        {originalUrl ? (
-          <Image
-            source={privateImage('originals', generation.input_path, originalUrl)}
-            style={StyleSheet.absoluteFill}
-            contentFit="cover"
-          />
-        ) : null}
-        {resultUrl ? (
-          <Image
-            source={privateImage('results', generation.output_path, resultUrl)}
-            style={[StyleSheet.absoluteFill, { opacity: strength / 100 }]}
-            contentFit="cover"
-            transition={250}
-          />
-        ) : null}
+        <ShotImage
+          id={generation.id}
+          inputPath={generation.input_path}
+          outputPath={generation.output_path}
+          originalUrl={originalUrl}
+          resultUrl={resultUrl}
+          strength={strength}
+          adjustments={adjustments}
+        />
         {!ready ? <ActivityIndicator style={StyleSheet.absoluteFill} color={colors.lime} /> : null}
         <View style={styles.photoTag}>
           <Text style={styles.photoTagText}>
@@ -118,7 +115,9 @@ export function ResultView({
           size={58}
           iconSize={22}
           accessibilityLabel={t('result.edit')}
-          onPress={() => router.push({ pathname: '/edit/[id]', params: { id: generation.id } })}
+          onPress={() =>
+            router.push({ pathname: '/edit/[id]', params: { id: generation.id, strength: String(strength) } })
+          }
         />
         <IconButton
           icon="share"

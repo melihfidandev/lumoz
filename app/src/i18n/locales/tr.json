@@ -263,6 +263,28 @@
     "save": "{{name}} favorilere ekle",
     "unsave": "{{name}} favorilerden çıkar"
   },
+  "edit": {
+    "title": "Düzenle",
+    "changes_zero": "Değişiklik yok",
+    "changes_one": "{{count}} değişiklik",
+    "changes_other": "{{count}} değişiklik",
+    "done": "Bitti",
+    "reset": "Sıfırla",
+    "resetLabel": "{{name}} ayarını sıfırla",
+    "hold": "Basılı tut",
+    "holdLabel": "Fotoğraf. Düzenlemeden önceki hâliyle karşılaştırmak için basılı tut",
+    "adjustments": "Ayarlar",
+    "loadError": "Fotoğraf yüklenemedi",
+    "retry": "Tekrar dene",
+    "exposure": "Pozlama",
+    "contrast": "Kontrast",
+    "saturation": "Doygunluk",
+    "warmth": "Sıcaklık",
+    "grain": "Gren",
+    "vignette": "Vinyet",
+    "fade": "Soldurma",
+    "glow": "Işıltı"
+  },
   "shotMenu": {
     "title": "Fotoğraf bilgisi",
     "date": "Tarih",

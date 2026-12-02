@@ -5,8 +5,8 @@ import { EmptyIcon, EmptyState } from '@/components/ui/EmptyState';
 import { Icon } from '@/components/ui/Icon';
 import { colors } from '@/theme';
 
-/** Efektler yüklenemediğinde (çoğunlukla internet yok). */
-export function LoadError({ onRetry }: { onRetry: () => void }) {
+/** Veri yüklenemediğinde (çoğunlukla internet yok). Varsayılan metinler efektler içindir. */
+export function LoadError({ onRetry, title, text }: { onRetry: () => void; title?: string; text?: string }) {
   const { t } = useTranslation();
   return (
     <EmptyState
@@ -15,8 +15,8 @@ export function LoadError({ onRetry }: { onRetry: () => void }) {
           <Icon name="wifiOff" size={30} color={colors.textMuted} />
         </EmptyIcon>
       }
-      title={t('explore.errorTitle')}
-      text={t('explore.errorText')}
+      title={title ?? t('explore.errorTitle')}
+      text={text ?? t('explore.errorText')}
       action={<Button label={t('explore.retry')} onPress={onRetry} height={48} variant="secondary" />}
     />
   );

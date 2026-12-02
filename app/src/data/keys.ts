@@ -10,4 +10,6 @@ export const queryKeys = {
   /** Galeri listesi; 'generation' önekiyle Realtime geçersiz kılmasına dahil. */
   gallery: (userId: string | null) => ['generation', 'list', userId] as const,
   signedUrl: (bucket: string, path: string) => ['signed_url', bucket, path] as const,
+  /** Edit/önizleme için hazırlanmış Skia görselleri (Realtime önekinin dışında). */
+  editSources: (id: string) => ['edit_sources', id] as const,
 };

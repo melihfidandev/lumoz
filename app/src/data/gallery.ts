@@ -8,7 +8,7 @@ import { primeSignedUrls } from './generation';
 import { queryKeys } from './keys';
 
 const SHOT_COLUMNS =
-  'id, effect_id, status, input_path, output_path, cost, refunded_at, error_code, effect_strength, created_at, completed_at';
+  'id, effect_id, status, input_path, output_path, cost, refunded_at, error_code, effect_strength, adjustments, created_at, completed_at';
 const PAGE_SIZE = 60;
 
 export type Shot = Pick<
@@ -22,6 +22,7 @@ export type Shot = Pick<
   | 'refunded_at'
   | 'error_code'
   | 'effect_strength'
+  | 'adjustments'
   | 'created_at'
   | 'completed_at'
 >;

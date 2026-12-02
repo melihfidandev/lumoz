@@ -263,6 +263,28 @@
     "save": "Save {{name}} to favorites",
     "unsave": "Remove {{name}} from favorites"
   },
+  "edit": {
+    "title": "Edit",
+    "changes_zero": "No changes",
+    "changes_one": "{{count}} change",
+    "changes_other": "{{count}} changes",
+    "done": "Done",
+    "reset": "Reset",
+    "resetLabel": "Reset {{name}}",
+    "hold": "Hold",
+    "holdLabel": "Photo. Hold to compare with the photo before edits",
+    "adjustments": "Adjustments",
+    "loadError": "Couldn't load the photo",
+    "retry": "Try again",
+    "exposure": "Exposure",
+    "contrast": "Contrast",
+    "saturation": "Saturation",
+    "warmth": "Warmth",
+    "grain": "Grain",
+    "vignette": "Vignette",
+    "fade": "Fade",
+    "glow": "Glow"
+  },
   "shotMenu": {
     "title": "Photo info",
     "date": "Date",

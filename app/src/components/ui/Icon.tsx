@@ -1,6 +1,22 @@
-import Svg, { Circle, Path, Rect, type CommonPathProps } from 'react-native-svg';
+import Svg, { Circle, Ellipse, Path, Rect, type CommonPathProps } from 'react-native-svg';
 
-/** Tasarımdaki çizgi ikonlar (24x24, stroke). Emoji ikon kullanılmaz. */
+const GRAIN_DOTS = [
+  [5, 5, 1.4],
+  [12, 4, 1],
+  [19, 6, 1.4],
+  [7, 11, 1],
+  [14, 10, 1.4],
+  [20, 13, 1],
+  [4, 17, 1.4],
+  [11, 16, 1],
+  [17, 19, 1.4],
+  [9, 21, 1],
+] as const;
+
+/**
+ * Tasarımdaki çizgi ikonlar (24x24, stroke). Emoji ikon kullanılmaz.
+ * Dolu parçalar `currentColor` kullanır (Svg'nin `color`'ı = ikon rengi).
+ */
 const icons = {
   home: () => <Path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   gallery: () => (
@@ -98,6 +114,61 @@ const icons = {
       <Path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
     </>
   ),
+  // 06e Edit ayarları
+  exposure: () => (
+    <>
+      <Circle cx={12} cy={12} r={4} />
+      <Path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </>
+  ),
+  contrast: () => (
+    <>
+      <Circle cx={12} cy={12} r={9} />
+      <Path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+    </>
+  ),
+  saturation: () => <Path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />,
+  warmth: () => (
+    <>
+      <Path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z" />
+      <Path d="M12 9v7" />
+    </>
+  ),
+  grain: () => (
+    <>
+      {GRAIN_DOTS.map(([cx, cy, r]) => (
+        <Circle key={`${cx}-${cy}`} cx={cx} cy={cy} r={r} fill="currentColor" stroke="none" />
+      ))}
+    </>
+  ),
+  vignette: () => (
+    <>
+      <Rect x={3} y={4} width={18} height={16} rx={3} />
+      <Ellipse cx={12} cy={12} rx={5} ry={4} />
+    </>
+  ),
+  fade: () => (
+    <>
+      <Path d="M4 6h16" />
+      <Path d="M4 10h16" opacity={0.75} />
+      <Path d="M4 14h16" opacity={0.5} />
+      <Path d="M4 18h16" opacity={0.25} />
+    </>
+  ),
+  glow: () => (
+    <Path
+      d="M12 2c.5 5 2.5 7.5 8 10-5.5 2.5-7.5 5-8 10-.5-5-2.5-7.5-8-10 5.5-2.5 7.5-5 8-10z"
+      fill="currentColor"
+      stroke="none"
+    />
+  ),
+  /** 06e HOLD (orijinalle karşılaştır). */
+  compare: () => (
+    <>
+      <Rect x={3} y={4} width={18} height={16} rx={2} />
+      <Path d="M12 4v16" />
+    </>
+  ),
 };
 
 export type IconName = keyof typeof icons;
@@ -127,6 +198,7 @@ export function Icon({ name, color, size = 22, strokeWidth = 2, filled = false }
     <Svg
       width={size}
       height={size}
+      color={color}
       viewBox="0 0 24 24"
       {...stroke}
       accessibilityElementsHidden

@@ -1,5 +1,4 @@
 import * as Haptics from 'expo-haptics';
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +17,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSavedToggle } from '@/components/effects/useSavedToggle';
 import { ShotSheets, type ShotSheet } from '@/components/gallery/ShotSheets';
 import { SaveButton } from '@/components/shoot/SaveButton';
+import { ShotImage } from '@/components/shoot/ShotImage';
 import { StrengthSlider } from '@/components/shoot/StrengthSlider';
 import { commitStrength, useShotExport } from '@/components/shoot/useShotExport';
 import { Icon } from '@/components/ui/Icon';
@@ -26,9 +26,10 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { type Effect, useCatalog } from '@/data/effects';
 import { reportShot, type Shot, useDeleteShot, useGallery } from '@/data/gallery';
-import { privateImage, useGeneration, useSignedUrl } from '@/data/generation';
+import { useGeneration, useSignedUrl } from '@/data/generation';
 import { useMyShotStats } from '@/data/myShots';
 import { upper } from '@/i18n';
+import { parseAdjustments } from '@/lib/edit/adjustments';
 import { localized } from '@/lib/localized';
 import { useShootDraft } from '@/lib/shoot/draft';
 import { dateStamp, shortDate } from '@/lib/shots/format';
@@ -83,6 +84,7 @@ export default function ShotDetailScreen() {
     originalUrl,
     resultUrl,
     strength,
+    adjustments: parseAdjustments(current?.adjustments),
   });
 
   // Sadece gerçekten açılan çekim "görüldü" sayılır (silinince listede kayan sıradaki değil).
@@ -170,7 +172,9 @@ export default function ShotDetailScreen() {
           size={58}
           iconSize={22}
           accessibilityLabel={t('result.edit')}
-          onPress={() => current && router.push({ pathname: '/edit/[id]', params: { id: current.id } })}
+          onPress={() =>
+            current && router.push({ pathname: '/edit/[id]', params: { id: current.id, strength: String(strength) } })
+          }
         />
         <IconButton
           icon="share"
@@ -232,7 +236,7 @@ type ShotPageProps = {
   onSize: (maxEdge: number) => void;
 };
 
-/** Tek sayfa: orijinalin üstünde AI sonucu `strength` opaklıkla; tarih damgası ve kalp. */
+/** Tek sayfa: çekimin son hâli (EFFECT oranı + Edit ayarları), tarih damgası ve kalp. */
 function ShotPage({ shot, width, height, strength, effect, saved, onToggleSaved, onSize }: ShotPageProps) {
   const { t, i18n } = useTranslation();
   const { data: resultUrl } = useSignedUrl('results', shot.output_path);
@@ -246,19 +250,15 @@ function ShotPage({ shot, width, height, strength, effect, saved, onToggleSaved,
         accessibilityRole="image"
         accessibilityLabel={t('gallery.shotLabel', { name, date: dateStamp(shot.created_at) })}
       >
-        {originalUrl ? (
-          <Image
-            source={privateImage('originals', shot.input_path, originalUrl)}
-            style={StyleSheet.absoluteFill}
-            contentFit="cover"
-          />
-        ) : null}
-        <Image
-          source={privateImage('results', shot.output_path, resultUrl)}
-          style={[StyleSheet.absoluteFill, { opacity: strength / 100 }]}
-          contentFit="cover"
-          transition={200}
-          onLoad={(e) => onSize(Math.max(e.source.width, e.source.height))}
+        <ShotImage
+          id={shot.id}
+          inputPath={shot.input_path}
+          outputPath={shot.output_path}
+          originalUrl={originalUrl}
+          resultUrl={resultUrl}
+          strength={strength}
+          adjustments={parseAdjustments(shot.adjustments)}
+          onResultSize={onSize}
         />
         <Text style={styles.stamp}>{dateStamp(shot.created_at)}</Text>
       </View>

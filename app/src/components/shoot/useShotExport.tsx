@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import * as MediaLibrary from 'expo-media-library';
 import * as Sharing from 'expo-sharing';
@@ -10,7 +11,8 @@ import { SaveDeniedSheet } from '@/components/sheets/SaveDeniedSheet';
 import { useCatalog } from '@/data/effects';
 import { localized } from '@/lib/localized';
 import { recordNotifPromptShown, shouldShowNotifPrompt } from '@/lib/notifPrompt';
-import { composeShot } from '@/lib/shoot/compose';
+import { type Adjustments, adjustmentsSignature } from '@/lib/edit/adjustments';
+import { editSourcesQuery, exportEdited } from '@/lib/edit/sources';
 import { supabase } from '@/lib/supabase';
 
 type Sheet = 'none' | 'saveDenied' | 'notif';
@@ -21,26 +23,31 @@ type ShotExportParams = {
   resultUrl: string | undefined;
   /** 0–100; SAVE/paylaş bu oranda birleştirir. */
   strength: number;
+  /** 06e Edit ayarları; SAVE/paylaş bunları da işler. */
+  adjustments: Adjustments;
 };
 
 /**
  * 06 Sonuç ve 07b Fotoğraf detayının ortak SAVE / paylaş mantığı:
- * Skia ile birleştir → kaydet (izin yoksa 06c) → ilk SAVE sonrası 06d bildirim ön ekranı.
+ * Skia ile son hâli çiz (önizlemeyle aynı hat) → kaydet (izin yoksa 06c) →
+ * ilk SAVE sonrası 06d bildirim ön ekranı.
  */
-export function useShotExport({ id, originalUrl, resultUrl, strength }: ShotExportParams) {
+export function useShotExport({ id, originalUrl, resultUrl, strength, adjustments }: ShotExportParams) {
   const { i18n } = useTranslation();
+  const queryClient = useQueryClient();
   const { catalog } = useCatalog();
   const [working, setWorking] = useState<'save' | 'share' | null>(null);
   const [sheet, setSheet] = useState<Sheet>('none');
 
   const ready = !!resultUrl && !!originalUrl;
-  // Kaydedilen fotoğraf + oran; oran ya da fotoğraf değişirse düğme tekrar SAVE olur.
+  // Kaydedilen fotoğraf + oran + ayarlar; biri değişirse düğme tekrar SAVE olur.
   const [savedKey, setSavedKey] = useState<string | null>(null);
-  const saved = savedKey === `${id}:${strength}`;
+  const currentKey = `${id}:${strength}:${adjustmentsSignature(adjustments)}`;
+  const saved = savedKey === currentKey;
 
-  const render = () => {
-    if (!resultUrl || !originalUrl) throw new Error('not_ready');
-    return composeShot({ id, originalUri: originalUrl, resultUri: resultUrl, strength });
+  const render = async () => {
+    const sources = await queryClient.ensureQueryData(editSourcesQuery(id, originalUrl, resultUrl));
+    return exportEdited(id, sources, { strength, adjustments });
   };
 
   const save = async () => {
@@ -54,7 +61,7 @@ export function useShotExport({ id, originalUrl, resultUrl, strength }: ShotExpo
       }
       await MediaLibrary.Asset.create(await render());
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      setSavedKey(`${id}:${strength}`);
+      setSavedKey(currentKey);
       // İlk SAVE sonrası mutlu an: bildirim ön ekranı (kurallar notifPrompt.ts'de).
       if (await shouldShowNotifPrompt()) {
         recordNotifPromptShown();
