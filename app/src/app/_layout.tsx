@@ -1,0 +1,47 @@
+import '@/i18n';
+
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useFonts } from 'expo-font';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
+import { startSession } from '@/lib/session';
+import { colors, fontAssets } from '@/theme';
+
+// Fontlar yüklenene kadar splash ekranda kalsın (modül seviyesinde çağrılmalı).
+SplashScreen.preventAutoHideAsync();
+
+// Anonim oturum arka planda açılır/yüklenir; arayüzü bekletmez.
+startSession();
+
+const queryClient = new QueryClient();
+
+export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts(fontAssets);
+  const ready = fontsLoaded || fontError !== null;
+
+  useEffect(() => {
+    if (ready) SplashScreen.hide();
+  }, [ready]);
+
+  if (!ready) return null;
+
+  return (
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.black }}>
+      <QueryClientProvider client={queryClient}>
+        <BottomSheetModalProvider>
+          <StatusBar style="light" />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.black } }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="new-shot" options={{ presentation: 'formSheet', sheetGrabberVisible: true }} />
+            <Stack.Screen name="language" options={{ presentation: 'formSheet', sheetGrabberVisible: true, sheetAllowedDetents: 'fitToContents' }} />
+          </Stack>
+        </BottomSheetModalProvider>
+      </QueryClientProvider>
+    </GestureHandlerRootView>
+  );
+}

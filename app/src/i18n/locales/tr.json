@@ -1,0 +1,46 @@
+{
+  "tabs": {
+    "explore": "Keşfet",
+    "gallery": "Çekimlerim",
+    "newShot": "Yeni fotoğraf",
+    "credits": "Krediler",
+    "profile": "Profil"
+  },
+  "explore": {
+    "trending": "Trend",
+    "saved": "Kaydedilenler",
+    "newLooks": "Yeni efektler",
+    "seeAll": "Tümü"
+  },
+  "gallery": {
+    "title": "Çekimlerim"
+  },
+  "credits": {
+    "title": "Krediler",
+    "balance": "Kredi bakiyesi",
+    "badgeLabel": "{{count}} kredi, krediler sayfasını aç"
+  },
+  "newShot": {
+    "title": "Yeni çekim",
+    "browseAll": "Tüm efektlere göz at"
+  },
+  "profile": {
+    "title": "Profil",
+    "guest": "Misafir",
+    "account": "Hesap",
+    "support": "Destek",
+    "subscription": "Abonelik",
+    "restore": "Satın alımları geri yükle",
+    "useCode": "Kod kullan",
+    "language": "Dil",
+    "newLookAlerts": "Yeni efekt bildirimleri",
+    "privacy": "Gizlilik ve şartlar",
+    "help": "Yardım ve iletişim",
+    "rate": "Lumoz'u puanla",
+    "deleteAccount": "Hesabı sil"
+  },
+  "language": {
+    "title": "Dil",
+    "system": "Telefonun dili"
+  }
+}

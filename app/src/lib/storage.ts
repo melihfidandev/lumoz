@@ -1,0 +1,13 @@
+import { createMMKV } from 'react-native-mmkv';
+
+/**
+ * Küçük, hassas olmayan kalıcı ayarlar (dil seçimi, bildirim sorulma sayısı vb.).
+ * Oturum/token gibi gizli şeyler buraya DEĞİL, expo-secure-store'a gider.
+ */
+export const storage = createMMKV({ id: 'lumoz' });
+
+export const StorageKeys = {
+  language: 'settings.language',
+  notifPromptCount: 'notif.promptCount',
+  notifPromptLastAt: 'notif.promptLastAt',
+} as const;

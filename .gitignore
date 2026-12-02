@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env*.local
+# Supabase CLI yerel dosyaları
+supabase/.branches
+supabase/.temp
+
+# İş stratejisi ve kararlar: public repoya girmez, sadece yerelde
+KARARLAR.md

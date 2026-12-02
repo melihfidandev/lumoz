@@ -1,0 +1,70 @@
+import { getLocales } from 'expo-localization';
+import { createInstance } from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+import { storage, StorageKeys } from '@/lib/storage';
+
+import en from './locales/en.json';
+import trJson from './locales/tr.json';
+
+/** en.json ana kaynak; tr.json'da eksik anahtar olursa tip hatası verir. */
+const tr: typeof en = trJson;
+
+const i18n = createInstance();
+
+/** Desteklenen diller. Yeni dil = locales/<kod>.json + buraya bir satır. */
+export const languages = {
+  en: { label: 'English', resources: en },
+  tr: { label: 'Türkçe', resources: tr },
+} as const;
+
+export type Language = keyof typeof languages;
+const fallback: Language = 'en';
+
+function isLanguage(code: string | null | undefined): code is Language {
+  return !!code && code in languages;
+}
+
+/** Kullanıcının Profil › Language seçimi. `null` = telefonun dilini izliyor. */
+export function savedLanguage(): Language | null {
+  const saved = storage.getString(StorageKeys.language);
+  return isLanguage(saved) ? saved : null;
+}
+
+/** Önce kullanıcının seçimi, yoksa telefonun dili, o da yoksa İngilizce. */
+function detectLanguage(): Language {
+  const device = getLocales().at(0)?.languageCode;
+  return savedLanguage() ?? (isLanguage(device) ? device : fallback);
+}
+
+/** Şu an etkin dil. */
+export function currentLanguage(): Language {
+  return isLanguage(i18n.language) ? i18n.language : fallback;
+}
+
+i18n.use(initReactI18next).init({
+  resources: Object.fromEntries(
+    Object.entries(languages).map(([code, l]) => [code, { translation: l.resources }]),
+  ),
+  lng: detectLanguage(),
+  fallbackLng: fallback,
+  interpolation: { escapeValue: false },
+  returnNull: false,
+});
+
+/** Profil › Language. `null` = telefonun diline geri dön. */
+export function setLanguage(code: Language | null) {
+  if (code) storage.set(StorageKeys.language, code);
+  else storage.remove(StorageKeys.language);
+  i18n.changeLanguage(code ?? detectLanguage());
+}
+
+/**
+ * Dile duyarlı BÜYÜK HARF. Tiny5 etiketlerinde her zaman bunu kullan.
+ * Düz toUpperCase() Türkçede "i" → "I" yapar; doğrusu "İ".
+ */
+export function upper(text: string, lang: string = i18n.language) {
+  return text.toLocaleUpperCase(lang);
+}
+
+export default i18n;

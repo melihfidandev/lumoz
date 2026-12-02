@@ -1,0 +1,4 @@
+{
+  "ios": { "CFBundleDisplayName": "Lumoz" },
+  "android": { "app_name": "Lumoz" }
+}

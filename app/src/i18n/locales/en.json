@@ -1,0 +1,46 @@
+{
+  "tabs": {
+    "explore": "Explore",
+    "gallery": "My shots",
+    "newShot": "New photo",
+    "credits": "Credits",
+    "profile": "Profile"
+  },
+  "explore": {
+    "trending": "Trending",
+    "saved": "Saved",
+    "newLooks": "New looks",
+    "seeAll": "See all"
+  },
+  "gallery": {
+    "title": "My shots"
+  },
+  "credits": {
+    "title": "Credits",
+    "balance": "Credit balance",
+    "badgeLabel": "{{count}} credits, open credits"
+  },
+  "newShot": {
+    "title": "New shot",
+    "browseAll": "Browse all looks"
+  },
+  "profile": {
+    "title": "Profile",
+    "guest": "Guest",
+    "account": "Account",
+    "support": "Support",
+    "subscription": "Subscription",
+    "restore": "Restore purchases",
+    "useCode": "Use a code",
+    "language": "Language",
+    "newLookAlerts": "New look alerts",
+    "privacy": "Privacy & terms",
+    "help": "Help & contact",
+    "rate": "Rate Lumoz",
+    "deleteAccount": "Delete account"
+  },
+  "language": {
+    "title": "Language",
+    "system": "Phone language"
+  }
+}
