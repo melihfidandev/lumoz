@@ -27,7 +27,8 @@
   "credits": {
     "title": "Credits",
     "balance": "Credit balance",
-    "badgeLabel": "{{count}} credits, open credits"
+    "badgeLabel": "{{count}} credits, open credits",
+    "balanceLabel": "{{n}} credits"
   },
   "newShot": {
     "title": "Pick a look",
@@ -109,5 +110,135 @@
     "yesterday": "yesterday",
     "daysAgo": "{{n}} days ago",
     "weeksAgo": "{{n}} weeks ago"
+  },
+  "common": {
+    "notNow": "Not now",
+    "openSettings": "Open settings",
+    "close": "Close"
+  },
+  "store": {
+    "buyCredits": "Buy credits",
+    "oneTime": "One-time · never expire",
+    "packLabel": "{{n}} credits for {{price}}",
+    "popular": "Popular",
+    "credits": "Credits"
+  },
+  "noCredits": {
+    "title": "Out of credits",
+    "text": "This look needs {{cost}} credits. You have {{balance}} left.",
+    "goGold": "Go Gold",
+    "goldCredits": "{{n}} credits every week",
+    "firstWeek": "First week {{price}}",
+    "then": "then {{price}}/wk",
+    "bestValue": "Best value"
+  },
+  "saveDenied": {
+    "title": "Can't save yet",
+    "text": "Lumoz needs permission to add photos to your library.",
+    "path": "Settings › Lumoz › Photos",
+    "value": "Add photos only"
+  },
+  "offline": {
+    "title": "You're offline",
+    "text": "Connect to Wi-Fi or mobile data to make this shot.",
+    "noCharge": "No credits were used",
+    "retry": "Try again"
+  },
+  "notifPrompt": {
+    "title": "Want a heads-up?",
+    "text": "We'll ping you when new looks drop and when your credits refill. Nothing else.",
+    "turnOn": "Turn on alerts",
+    "now": "now",
+    "mon": "Mon",
+    "sampleLook": "New look just dropped: {{name}}",
+    "sampleCredits": "Your 150 weekly credits are back."
+  },
+  "shoot": {
+    "addTitle": "Add your photo",
+    "readyTitle": "Ready to shoot",
+    "selectedLook": "Selected look",
+    "takeSelfie": "Take a selfie",
+    "fromLibrary": "From library",
+    "fromLibraryText": "Pick an existing photo",
+    "tipsTitle": "Best results for selfies",
+    "tipFace": "Face clearly visible, looking at the camera",
+    "tipOne": "One person in the photo",
+    "tipNoFilters": "No sunglasses or heavy filters",
+    "retake": "Retake",
+    "library": "Library",
+    "takesAbout": "Takes about {{n}} seconds",
+    "afterLabel": "{{n}} credits left after this shot",
+    "generate": "Generate",
+    "generateLabel": "Generate, costs {{n}} credits",
+    "generateDisabledLabel": "Generate, costs {{n}} credits. Add a photo first",
+    "startFailed": "Couldn't start the shot. No credits were used, try again."
+  },
+  "camera": {
+    "accessKicker": "Camera access",
+    "accessTitle": "Let Lumoz use\nyour camera",
+    "accessText": "So you can shoot a photo right here and turn it into a look.",
+    "point1": "Only on when you open the camera",
+    "point2": "Nothing is shared without you tapping share",
+    "point3": "You can change this anytime in Settings",
+    "allow": "Allow camera",
+    "useLibrary": "Use a photo from library instead",
+    "offKicker": "Camera is off",
+    "offTitle": "Turn on camera\nin Settings",
+    "offText": "Camera access is off for Lumoz. It takes three taps to switch it back on.",
+    "step1": "Open",
+    "step1Bold": "Settings",
+    "step2": "Tap",
+    "step3": "Turn on",
+    "step3Bold": "Camera",
+    "close": "Close camera",
+    "flashOn": "Flash on",
+    "flashOff": "Flash off",
+    "timer": "Timer 3s",
+    "photo": "Photo",
+    "mirror": "Mirror",
+    "openLibrary": "Open library",
+    "takePhoto": "Take photo",
+    "flip": "Flip camera"
+  },
+  "processing": {
+    "kicker": "Processing",
+    "title": "Developing…",
+    "leave": "Leave, it keeps going",
+    "look": "Look",
+    "percentLabel": "{{n}} percent",
+    "step_scan": "Scan",
+    "step_light": "Light",
+    "step_look": "Look",
+    "step_finish": "Finish",
+    "tip": "Developing your shot. This takes about {{n}} seconds — you can leave, we'll save it to My shots."
+  },
+  "failure": {
+    "jammed": "Film jammed",
+    "notAllowed": "Not allowed",
+    "errorTitle": "That shot\ndidn't develop",
+    "errorText": "Something went wrong on our side. Give it another try, it usually works the second time.",
+    "rejectedTitle": "We can't use\nthis photo",
+    "rejectedText": "It didn't pass our content check. Try a different photo, everyday selfies and scenes work best.",
+    "refunded": "{{n}} credits refunded",
+    "refundError": "Failed shots never cost you anything.",
+    "refundRejected": "You're never charged for blocked photos.",
+    "tryAgain": "Try again",
+    "retrying": "Starting…",
+    "choosePhoto": "Choose another photo",
+    "chooseAnother": "Choose another photo",
+    "guidelines": "Read our content guidelines"
+  },
+  "result": {
+    "ready": "Ready",
+    "title": "Your shot",
+    "photoLabel": "Your {{name}} shot",
+    "effect": "Effect",
+    "strength": "Effect strength",
+    "save": "Save",
+    "saved": "Saved",
+    "edit": "Edit photo",
+    "share": "Share",
+    "tryAgain": "Try again, costs {{n}} credits",
+    "anotherLook": "Same photo, another look"
   }
 }

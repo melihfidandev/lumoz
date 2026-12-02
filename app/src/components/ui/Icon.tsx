@@ -49,6 +49,37 @@ const icons = {
     </>
   ),
   wifiOff: () => <Path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.7-2.2M15 10.6a10 10 0 0 1 4 1.9M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18" />,
+  /** Seçim listesi tiki (ListRow) dışında kalan iki tasarım tiki. */
+  tick: () => <Path d="M20 6 9 17l-5-5" />,
+  tickBold: () => <Path d="m5 12 5 5 9-10" />,
+  cameraOff: () => (
+    <>
+      <Path d="M9.5 4h5l2 3h3a1 1 0 0 1 1 1v9.5M17.5 20H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h3" />
+      <Path d="M14.8 14.8A4 4 0 0 1 9.2 9.2" />
+      <Path d="m3 3 18 18" />
+    </>
+  ),
+  eyeOff: () => (
+    <>
+      <Path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-2.6 3.4M6.6 6.6C3.9 8.3 2.5 12 2.5 12S6 19 12 19a9.6 9.6 0 0 0 5.4-1.6" />
+      <Path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" />
+    </>
+  ),
+  flip: () => <Path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 3v5h5M4 13a8 8 0 0 0 14.3 4.9L20 16M20 21v-5h-5" />,
+  sliders: () => (
+    <>
+      <Path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" />
+      <Circle cx={15} cy={6} r={2} />
+      <Circle cx={9} cy={12} r={2} />
+      <Circle cx={17} cy={18} r={2} />
+    </>
+  ),
+  share: () => <Path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5" />,
+  download: () => <Path d="M12 3v12M7 10l5 5 5-5M5 21h14" />,
+  /** Tekrar dene (saat yönünde). */
+  retry: () => <Path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" />,
+  /** Kredi iadesi (saat yönünün tersine). */
+  refund: () => <Path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />,
   globe: () => (
     <>
       <Circle cx={12} cy={12} r={9} />

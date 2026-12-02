@@ -1,17 +1,16 @@
-import '@/i18n';
+import "@/i18n";
 
-import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useFonts } from "expo-font";
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
-import { useRealtimeSync } from '@/data/realtime';
-import { startSession } from '@/lib/session';
-import { colors, fontAssets } from '@/theme';
+import { useRealtimeSync } from "@/data/realtime";
+import { startSession } from "@/lib/session";
+import { colors, fontAssets } from "@/theme";
 
 // Fontlar yüklenene kadar splash ekranda kalsın (modül seviyesinde çağrılmalı).
 SplashScreen.preventAutoHideAsync();
@@ -41,26 +40,48 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.black }}>
       <QueryClientProvider client={queryClient}>
         <RealtimeSync />
-        <BottomSheetModalProvider>
-          <StatusBar style="light" />
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.black } }}>
-            <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="looks" />
-            <Stack.Screen name="effect/[slug]" />
-            <Stack.Screen name="shoot/[slug]" />
-            <Stack.Screen
-              name="new-shot"
-              options={{
-                presentation: 'formSheet',
-                sheetGrabberVisible: true,
-                sheetAllowedDetents: 'fitToContents',
-                sheetCornerRadius: 28,
-                contentStyle: { backgroundColor: colors.surface },
-              }}
-            />
-            <Stack.Screen name="language" options={{ presentation: 'formSheet', sheetGrabberVisible: true, sheetAllowedDetents: 'fitToContents' }} />
-          </Stack>
-        </BottomSheetModalProvider>
+        <StatusBar style="light" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.black },
+          }}
+        >
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="looks" />
+          <Stack.Screen name="effect/[slug]" />
+          <Stack.Screen name="shoot/[slug]" />
+          <Stack.Screen
+            name="camera"
+            options={{
+              presentation: "fullScreenModal",
+              contentStyle: { backgroundColor: "#000" },
+            }}
+          />
+          <Stack.Screen name="shot/[id]" />
+          <Stack.Screen
+            name="edit/[id]"
+            options={{ presentation: "fullScreenModal" }}
+          />
+          <Stack.Screen
+            name="new-shot"
+            options={{
+              presentation: "formSheet",
+              sheetGrabberVisible: true,
+              sheetAllowedDetents: "fitToContents",
+              sheetCornerRadius: 28,
+              contentStyle: { backgroundColor: colors.surface },
+            }}
+          />
+          <Stack.Screen
+            name="language"
+            options={{
+              presentation: "formSheet",
+              sheetGrabberVisible: true,
+              sheetAllowedDetents: "fitToContents",
+            }}
+          />
+        </Stack>
       </QueryClientProvider>
     </GestureHandlerRootView>
   );

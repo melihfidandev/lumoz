@@ -19,6 +19,9 @@ const useSessionStore = create<SessionState>(() => ({ userId: null }));
 /** Oturum hazırsa kullanıcı kimliği, değilse null. Veri sorguları buna göre başlar. */
 export const useUserId = () => useSessionStore((state) => state.userId);
 
+/** Hook dışından (ör. yükleme sırasında) anlık kullanıcı kimliği. */
+export const getUserId = () => useSessionStore.getState().userId;
+
 let inFlight: Promise<void> | null = null;
 
 async function ensureSession(): Promise<void> {

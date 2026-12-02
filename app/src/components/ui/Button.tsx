@@ -9,10 +9,15 @@ import { colors, fonts } from '@/theme';
 type ButtonProps = {
   label: string;
   onPress: () => void;
-  /** primary = lime (BROWSE ALL LOOKS, USE THIS LOOK) · secondary = koyu yüzey (CLEAR SEARCH). */
-  variant?: 'primary' | 'secondary';
+  /**
+   * primary = lime (BROWSE ALL LOOKS) · secondary = koyu yüzey (CLEAR SEARCH) ·
+   * text = zeminsiz gri metin ("Use a photo from library instead", "Choose another photo").
+   */
+  variant?: 'primary' | 'secondary' | 'text';
   /** Tasarımdaki yükseklikler: 48 · 52 · 58. */
-  height?: 48 | 52 | 58;
+  height?: 44 | 48 | 52 | 56 | 58;
+  /** Metnin solundaki ikon (TRY AGAIN ↻, SAVE ↓). */
+  leading?: ReactNode;
   /** Metnin sağındaki ikon (ok vb.). */
   trailing?: ReactNode;
   stretch?: boolean;
@@ -26,12 +31,26 @@ export function Button({
   onPress,
   variant = 'primary',
   height = 52,
+  leading,
   trailing,
   stretch = false,
   accessibilityLabel,
   style,
 }: ButtonProps) {
   const primary = variant === 'primary';
+  if (variant === 'text') {
+    return (
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel ?? label}
+        style={({ pressed }) => [styles.base, { height }, pressed && styles.pressed, style]}
+      >
+        <Text style={styles.textLabel}>{label}</Text>
+        {trailing}
+      </Pressable>
+    );
+  }
   return (
     <Pressable
       onPress={() => {
@@ -49,10 +68,11 @@ export function Button({
         style,
       ]}
     >
+      {leading}
       <Text
         style={[
           styles.label,
-          { fontSize: height === 48 ? 14 : height === 52 ? 15 : 16 },
+          { fontSize: height <= 48 ? 14 : height === 52 ? 15 : 16 },
           { color: primary ? colors.textOnLime : colors.text },
         ]}
       >
@@ -70,4 +90,5 @@ const styles = StyleSheet.create({
   stretch: { flex: 1 },
   pressed: { opacity: 0.85 },
   label: { fontFamily: fonts.heading, letterSpacing: 0.6 },
+  textLabel: { fontFamily: fonts.bodyMedium, fontSize: 14, lineHeight: 18, color: colors.textMuted },
 });

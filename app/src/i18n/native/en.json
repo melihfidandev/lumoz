@@ -1,4 +1,11 @@
 {
-  "ios": { "CFBundleDisplayName": "Lumoz" },
-  "android": { "app_name": "Lumoz" }
+  "ios": {
+    "CFBundleDisplayName": "Lumoz",
+    "NSCameraUsageDescription": "Lumoz uses the camera so you can take a selfie and turn it into a look.",
+    "NSPhotoLibraryUsageDescription": "Lumoz opens your photos so you can pick one to turn into a look.",
+    "NSPhotoLibraryAddUsageDescription": "Lumoz saves the photos you make to your library."
+  },
+  "android": {
+    "app_name": "Lumoz"
+  }
 }

@@ -27,7 +27,8 @@
   "credits": {
     "title": "Krediler",
     "balance": "Kredi bakiyesi",
-    "badgeLabel": "{{count}} kredi, krediler sayfasını aç"
+    "badgeLabel": "{{count}} kredi, krediler sayfasını aç",
+    "balanceLabel": "{{n}} kredi"
   },
   "newShot": {
     "title": "Bir görünüm seç",
@@ -109,5 +110,135 @@
     "yesterday": "dün",
     "daysAgo": "{{n}} gün önce",
     "weeksAgo": "{{n}} hafta önce"
+  },
+  "common": {
+    "notNow": "Şimdi değil",
+    "openSettings": "Ayarları aç",
+    "close": "Kapat"
+  },
+  "store": {
+    "buyCredits": "Kredi al",
+    "oneTime": "Tek seferlik · süresi dolmaz",
+    "packLabel": "{{price}} karşılığında {{n}} kredi",
+    "popular": "Popüler",
+    "credits": "Kredi"
+  },
+  "noCredits": {
+    "title": "Kredin bitti",
+    "text": "Bu görünüm {{cost}} kredi istiyor. {{balance}} kredin kaldı.",
+    "goGold": "Gold'a geç",
+    "goldCredits": "Her hafta {{n}} kredi",
+    "firstWeek": "İlk hafta {{price}}",
+    "then": "sonra {{price}}/hafta",
+    "bestValue": "En avantajlı"
+  },
+  "saveDenied": {
+    "title": "Henüz kaydedilemiyor",
+    "text": "Lumoz'un fotoğraflarını arşivine ekleyebilmesi için izin gerekiyor.",
+    "path": "Ayarlar › Lumoz › Fotoğraflar",
+    "value": "Yalnızca ekle"
+  },
+  "offline": {
+    "title": "İnternet yok",
+    "text": "Bu çekimi yapmak için Wi-Fi'ye ya da mobil veriye bağlan.",
+    "noCharge": "Kredi harcanmadı",
+    "retry": "Tekrar dene"
+  },
+  "notifPrompt": {
+    "title": "Haber verelim mi?",
+    "text": "Yeni görünümler geldiğinde ve kredilerin yenilendiğinde haber veririz. Başka bir şey değil.",
+    "turnOn": "Bildirimleri aç",
+    "now": "şimdi",
+    "mon": "Pzt",
+    "sampleLook": "Yeni görünüm geldi: {{name}}",
+    "sampleCredits": "Haftalık 150 kredin yenilendi."
+  },
+  "shoot": {
+    "addTitle": "Fotoğrafını ekle",
+    "readyTitle": "Çekime hazır",
+    "selectedLook": "Seçilen görünüm",
+    "takeSelfie": "Selfie çek",
+    "fromLibrary": "Arşivden",
+    "fromLibraryText": "Var olan bir fotoğrafı seç",
+    "tipsTitle": "Selfie'de en iyi sonuç için",
+    "tipFace": "Yüzün net görünsün, kameraya bak",
+    "tipOne": "Fotoğrafta tek kişi olsun",
+    "tipNoFilters": "Güneş gözlüğü ya da yoğun filtre olmasın",
+    "retake": "Yeniden çek",
+    "library": "Arşiv",
+    "takesAbout": "Yaklaşık {{n}} saniye sürer",
+    "afterLabel": "Bu çekimden sonra {{n}} kredin kalır",
+    "generate": "Oluştur",
+    "generateLabel": "Oluştur, {{n}} kredi",
+    "generateDisabledLabel": "Oluştur, {{n}} kredi. Önce bir fotoğraf ekle",
+    "startFailed": "Çekim başlatılamadı. Kredi harcanmadı, tekrar dene."
+  },
+  "camera": {
+    "accessKicker": "Kamera erişimi",
+    "accessTitle": "Lumoz kameranı\nkullansın",
+    "accessText": "Böylece fotoğrafı burada çekip bir görünüme dönüştürebilirsin.",
+    "point1": "Sadece kamerayı açtığında çalışır",
+    "point2": "Sen paylaş'a basmadan hiçbir şey paylaşılmaz",
+    "point3": "Bunu istediğin zaman Ayarlar'dan değiştirebilirsin",
+    "allow": "Kameraya izin ver",
+    "useLibrary": "Onun yerine arşivden fotoğraf seç",
+    "offKicker": "Kamera kapalı",
+    "offTitle": "Kamerayı Ayarlar'dan\naç",
+    "offText": "Lumoz'un kamera erişimi kapalı. Yeniden açmak üç dokunuş sürer.",
+    "step1": "Aç:",
+    "step1Bold": "Ayarlar",
+    "step2": "Dokun:",
+    "step3": "Aç:",
+    "step3Bold": "Kamera",
+    "close": "Kamerayı kapat",
+    "flashOn": "Flaş açık",
+    "flashOff": "Flaş kapalı",
+    "timer": "Zamanlayıcı 3 sn",
+    "photo": "Foto",
+    "mirror": "Ayna",
+    "openLibrary": "Arşivi aç",
+    "takePhoto": "Fotoğraf çek",
+    "flip": "Kamerayı çevir"
+  },
+  "processing": {
+    "kicker": "İşleniyor",
+    "title": "Banyo ediliyor…",
+    "leave": "Çık, işlem devam eder",
+    "look": "Görünüm",
+    "percentLabel": "yüzde {{n}}",
+    "step_scan": "Tarama",
+    "step_light": "Işık",
+    "step_look": "Görünüm",
+    "step_finish": "Bitiş",
+    "tip": "Çekimin hazırlanıyor. Yaklaşık {{n}} saniye sürer; çıkabilirsin, Çekimlerim'e kaydederiz."
+  },
+  "failure": {
+    "jammed": "Film sıkıştı",
+    "notAllowed": "İzin verilmiyor",
+    "errorTitle": "Bu çekim\ntutmadı",
+    "errorText": "Bizim tarafta bir sorun oldu. Bir daha dene, genelde ikincide oluyor.",
+    "rejectedTitle": "Bu fotoğrafı\nkullanamıyoruz",
+    "rejectedText": "İçerik kontrolümüzden geçmedi. Başka bir fotoğraf dene; günlük selfie'ler ve sahneler en iyisi.",
+    "refunded": "{{n}} kredi iade edildi",
+    "refundError": "Başarısız çekimler sana hiçbir şeye mal olmaz.",
+    "refundRejected": "Engellenen fotoğraflar için asla ücret alınmaz.",
+    "tryAgain": "Tekrar dene",
+    "retrying": "Başlatılıyor…",
+    "choosePhoto": "Başka fotoğraf seç",
+    "chooseAnother": "Başka fotoğraf seç",
+    "guidelines": "İçerik kurallarımızı oku"
+  },
+  "result": {
+    "ready": "Hazır",
+    "title": "Çekimin",
+    "photoLabel": "{{name}} çekimin",
+    "effect": "Efekt",
+    "strength": "Efekt gücü",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "edit": "Fotoğrafı düzenle",
+    "share": "Paylaş",
+    "tryAgain": "Tekrar dene, {{n}} kredi",
+    "anotherLook": "Aynı foto, başka görünüm"
   }
 }

@@ -4,7 +4,17 @@
 // LUMOZ_DEV_TOOLS=true sırrı olmayan projede (lumoz-prod) her istek 404 döner.
 import { admin, dbErrorCode, devToolsEnabled, errorResponse, getUser, json } from '../_shared/server.ts';
 
-const ACTIONS = ['add_credits', 'reset_credits', 'set_gold', 'set_gold_max', 'end_gold'] as const;
+const ACTIONS = [
+  'add_credits',
+  'reset_credits',
+  'set_gold',
+  'set_gold_max',
+  'end_gold',
+  // Taklit mağaza: RevenueCat bağlanana kadar kredi paketi "satın alma"sı.
+  'buy_pack_30',
+  'buy_pack_80',
+  'buy_pack_200',
+] as const;
 type Action = (typeof ACTIONS)[number];
 
 const isAction = (value: unknown): value is Action => ACTIONS.some((a) => a === value);
@@ -28,6 +38,18 @@ async function run(userId: string, action: Action): Promise<void> {
       p_reason: 'admin_adjust',
       p_pack_delta: 100,
       p_metadata: metadata,
+    });
+    if (error) throw new Error(dbErrorCode(error));
+    return;
+  }
+
+  if (action === 'buy_pack_30' || action === 'buy_pack_80' || action === 'buy_pack_200') {
+    const credits = Number(action.slice('buy_pack_'.length));
+    const { error } = await admin.rpc('grant_pack_credits', {
+      p_user_id: userId,
+      p_amount: credits,
+      p_idempotency_key: `dev:${action}:${crypto.randomUUID()}`,
+      p_metadata: { ...metadata, mock_store: true },
     });
     if (error) throw new Error(dbErrorCode(error));
     return;

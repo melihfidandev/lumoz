@@ -51,13 +51,47 @@
         "expo-localization",
         {
           "supportedLocales": {
-            "ios": ["en", "tr"],
-            "android": ["en", "tr"]
+            "ios": [
+              "en",
+              "tr"
+            ],
+            "android": [
+              "en",
+              "tr"
+            ]
           }
         }
       ],
       "expo-sharing",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Lumoz uses the camera so you can take a selfie and turn it into a look.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Lumoz opens your photos so you can pick one to turn into a look.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "savePhotosPermission": "Lumoz saves the photos you make to your library.",
+          "photosPermission": "Lumoz saves the photos you make to your library.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#D4FF3A"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

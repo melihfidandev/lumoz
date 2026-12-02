@@ -1,4 +1,11 @@
 {
-  "ios": { "CFBundleDisplayName": "Lumoz" },
-  "android": { "app_name": "Lumoz" }
+  "ios": {
+    "CFBundleDisplayName": "Lumoz",
+    "NSCameraUsageDescription": "Lumoz, selfie çekip bir görünüme dönüştürebilmen için kamerayı kullanır.",
+    "NSPhotoLibraryUsageDescription": "Lumoz, görünüme dönüştürmek üzere bir fotoğraf seçebilmen için fotoğraflarını açar.",
+    "NSPhotoLibraryAddUsageDescription": "Lumoz, yaptığın fotoğrafları arşivine kaydeder."
+  },
+  "android": {
+    "app_name": "Lumoz"
+  }
 }

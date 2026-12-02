@@ -31,6 +31,7 @@ export function useRealtimeSync(): void {
         { event: '*', schema: 'public', table: 'generations', filter: `user_id=eq.${userId}` },
         () => {
           void queryClient.invalidateQueries({ queryKey: queryKeys.myShots(userId) });
+          void queryClient.invalidateQueries({ queryKey: queryKeys.generations() });
           void queryClient.invalidateQueries({ queryKey: queryKeys.effectUses() });
         },
       )

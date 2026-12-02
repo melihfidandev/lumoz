@@ -5,7 +5,7 @@ import { ListGroup, ListRow } from '@/components/ui/ListRow';
 import { Text } from '@/components/ui/Text';
 import { useCreditBalance } from '@/data/balance';
 import { queryKeys } from '@/data/keys';
-import { type DevAction, runDevAction, useNextShotFails } from '@/lib/devTools';
+import { type DevAction, runDevAction, useNextShotFailure } from '@/lib/devTools';
 import { useUserId } from '@/lib/session';
 import { setMockSubscriptionTier, type SubscriptionTier, useSubscriptionTier } from '@/lib/subscription';
 
@@ -18,7 +18,7 @@ export function DevToolsSection() {
   const queryClient = useQueryClient();
   const { data: balance } = useCreditBalance();
   const tier = useSubscriptionTier();
-  const [nextShotFails, setNextShotFails] = useNextShotFails();
+  const [nextFailure, cycleNextFailure] = useNextShotFailure();
   const [busy, setBusy] = useState(false);
 
   const run = async (action: DevAction, nextTier?: SubscriptionTier) => {
@@ -45,8 +45,8 @@ export function DevToolsSection() {
         <ListRow label="Reset credits to 0" onPress={() => void run('reset_credits')} />
         <ListRow
           label="Next shot fails"
-          value={nextShotFails ? 'ON' : 'OFF'}
-          onPress={() => setNextShotFails(!nextShotFails)}
+          value={nextFailure === 'content_filtered' ? 'REJECT' : nextFailure === 'model_error' ? 'ERROR' : 'OFF'}
+          onPress={cycleNextFailure}
           last
         />
       </ListGroup>
