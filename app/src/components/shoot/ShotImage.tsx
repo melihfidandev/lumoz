@@ -1,12 +1,10 @@
-import { Canvas, createPicture, Picture, Skia } from '@shopify/react-native-skia';
 import { useQuery } from '@tanstack/react-query';
 import { Image } from 'expo-image';
-import { useMemo, useState } from 'react';
-import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { EditedCanvas } from '@/components/edit/EditedCanvas';
 import { privateImage } from '@/data/generation';
 import { type Adjustments, countChanges } from '@/lib/edit/adjustments';
-import { drawEdited } from '@/lib/edit/shader';
 import { editSourcesQuery } from '@/lib/edit/sources';
 
 type ShotImageProps = {
@@ -24,7 +22,7 @@ type ShotImageProps = {
 };
 
 /**
- * Çekimin ekrandaki hâli. Altta hızlı açılan önbellekli görseller (orijinal + sonuç);
+ * AI çekiminin ekrandaki hâli. Altta hızlı açılan önbellekli görseller (orijinal + sonuç);
  * Edit ayarı varsa üstte, SAVE ile aynı Skia hattıyla çizilmiş son hâl.
  * Ebeveynini kaplar; dokunmaları ebeveyne bırakır.
  */
@@ -44,23 +42,9 @@ export function ShotImage({
     ...editSourcesQuery(id, originalUrl, resultUrl),
     enabled: needsSkia && !!originalUrl && !!resultUrl,
   });
-  const [size, setSize] = useState({ width: 0, height: 0 });
-
-  const picture = useMemo(() => {
-    if (!sources || size.width === 0) return null;
-    const rect = Skia.XYWHRect(0, 0, size.width, size.height);
-    return createPicture((canvas) => drawEdited(canvas, sources, { strength, adjustments }, rect), rect);
-  }, [sources, size, strength, adjustments]);
 
   return (
-    <View
-      style={StyleSheet.absoluteFill}
-      pointerEvents="none"
-      onLayout={(e: LayoutChangeEvent) => {
-        const { width, height } = e.nativeEvent.layout;
-        setSize((prev) => (prev.width === width && prev.height === height ? prev : { width, height }));
-      }}
-    >
+    <View style={StyleSheet.absoluteFill} pointerEvents="none">
       {originalUrl ? (
         <Image
           source={privateImage('originals', inputPath, originalUrl)}
@@ -75,11 +59,7 @@ export function ShotImage({
         transition={200}
         onLoad={onResultSize ? (e) => onResultSize(Math.max(e.source.width, e.source.height)) : undefined}
       />
-      {needsSkia && picture ? (
-        <Canvas style={StyleSheet.absoluteFill}>
-          <Picture picture={picture} />
-        </Canvas>
-      ) : null}
+      {needsSkia && sources ? <EditedCanvas sources={sources} strength={strength} adjustments={adjustments} /> : null}
     </View>
   );
 }

@@ -33,22 +33,33 @@ type ShotExportParams = {
  * ilk SAVE sonrası 06d bildirim ön ekranı.
  */
 export function useShotExport({ id, originalUrl, resultUrl, strength, adjustments }: ShotExportParams) {
-  const { i18n } = useTranslation();
   const queryClient = useQueryClient();
+  return useImageExport({
+    ready: !!resultUrl && !!originalUrl,
+    exportKey: `${id}:${strength}:${adjustmentsSignature(adjustments)}`,
+    render: async () => {
+      const sources = await queryClient.ensureQueryData(editSourcesQuery(id, originalUrl, resultUrl));
+      return exportEdited(id, sources, { strength, adjustments });
+    },
+  });
+}
+
+type ImageExportParams = {
+  ready: boolean;
+  /** Kaydedilen içeriğin kimliği; değişirse düğme tekrar SAVE olur. */
+  exportKey: string;
+  /** Son hâli JPEG dosyasına yazar, dosya adresini döner. */
+  render: () => Promise<string>;
+};
+
+/** SAVE / paylaş: izin (yoksa 06c), kaydedildi durumu, ilk SAVE sonrası 06d. */
+export function useImageExport({ ready, exportKey, render }: ImageExportParams) {
+  const { i18n } = useTranslation();
   const { catalog } = useCatalog();
   const [working, setWorking] = useState<'save' | 'share' | null>(null);
   const [sheet, setSheet] = useState<Sheet>('none');
-
-  const ready = !!resultUrl && !!originalUrl;
-  // Kaydedilen fotoğraf + oran + ayarlar; biri değişirse düğme tekrar SAVE olur.
   const [savedKey, setSavedKey] = useState<string | null>(null);
-  const currentKey = `${id}:${strength}:${adjustmentsSignature(adjustments)}`;
-  const saved = savedKey === currentKey;
-
-  const render = async () => {
-    const sources = await queryClient.ensureQueryData(editSourcesQuery(id, originalUrl, resultUrl));
-    return exportEdited(id, sources, { strength, adjustments });
-  };
+  const saved = savedKey === exportKey;
 
   const save = async () => {
     if (!ready || working) return;
@@ -61,7 +72,7 @@ export function useShotExport({ id, originalUrl, resultUrl, strength, adjustment
       }
       await MediaLibrary.Asset.create(await render());
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      setSavedKey(currentKey);
+      setSavedKey(exportKey);
       // İlk SAVE sonrası mutlu an: bildirim ön ekranı (kurallar notifPrompt.ts'de).
       if (await shouldShowNotifPrompt()) {
         recordNotifPromptShown();

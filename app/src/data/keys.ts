@@ -12,4 +12,5 @@ export const queryKeys = {
   signedUrl: (bucket: string, path: string) => ['signed_url', bucket, path] as const,
   /** Edit/önizleme için hazırlanmış Skia görselleri (Realtime önekinin dışında). */
   editSources: (id: string) => ['edit_sources', id] as const,
+  localEditSources: (uri: string) => ['edit_sources', 'local', uri] as const,
 };

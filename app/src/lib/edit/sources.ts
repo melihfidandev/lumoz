@@ -9,6 +9,7 @@ import {
 } from '@shopify/react-native-skia';
 import { queryOptions } from '@tanstack/react-query';
 import { File, Paths } from 'expo-file-system';
+import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 
 import { queryKeys } from '@/data/keys';
 
@@ -18,6 +19,8 @@ import { drawEdited, type EditParams, type EditSources } from './shader';
 const BLUR_DOWNSCALE = 4;
 /** Işıltı yarıçapı: kısa kenarın %2.5'i. */
 const BLUR_SIGMA_RATIO = 0.025;
+/** Hızlı düzenlemede (AI'sız) kaydedilen en uzun kenar. */
+const LOCAL_MAX_EDGE = 4096;
 
 async function loadImage(uri: string): Promise<SkImage> {
   const data = await Skia.Data.fromURI(uri);
@@ -62,13 +65,38 @@ export async function loadEditSources(originalUri: string, resultUri: string): P
   const height = result.height();
   const original = renderToImage(width, height, (canvas) => drawCover(canvas, originalRaw, width, height));
 
-  const smallW = Math.ceil(width / BLUR_DOWNSCALE);
-  const smallH = Math.ceil(height / BLUR_DOWNSCALE);
-  const sigma = Math.min(smallW, smallH) * BLUR_SIGMA_RATIO;
-  const blur = (image: SkImage) =>
-    renderToImage(smallW, smallH, (canvas) => drawCover(canvas, image, smallW, smallH, sigma));
+  return { width, height, original, result, originalBlur: makeBlur(original), resultBlur: makeBlur(result) };
+}
 
-  return { width, height, original, result, originalBlur: blur(original), resultBlur: blur(result) };
+/** Işıltı için küçük, bulanık kopya. */
+function makeBlur(image: SkImage): SkImage {
+  const smallW = Math.ceil(image.width() / BLUR_DOWNSCALE);
+  const smallH = Math.ceil(image.height() / BLUR_DOWNSCALE);
+  const sigma = Math.min(smallW, smallH) * BLUR_SIGMA_RATIO;
+  return renderToImage(smallW, smallH, (canvas) => drawCover(canvas, image, smallW, smallH, sigma));
+}
+
+/**
+ * Hızlı düzenleme (AI'sız): telefondaki fotoğraf hem "orijinal" hem "sonuç" olur.
+ * Önce yeniden kodlanır: EXIF yönü görsele işlenir, çok büyükse küçültülür.
+ */
+async function loadLocalEditSources(uri: string, width: number, height: number): Promise<EditSources> {
+  const context = ImageManipulator.manipulate(uri);
+  if (Math.max(width, height) > LOCAL_MAX_EDGE) {
+    context.resize(width >= height ? { width: LOCAL_MAX_EDGE } : { height: LOCAL_MAX_EDGE });
+  }
+  const rendered = await context.renderAsync();
+  const saved = await rendered.saveAsync({ format: SaveFormat.JPEG, compress: 1 });
+  const image = await loadImage(saved.uri);
+  const blur = makeBlur(image);
+  return {
+    width: image.width(),
+    height: image.height(),
+    original: image,
+    result: image,
+    originalBlur: blur,
+    resultBlur: blur,
+  };
 }
 
 /**
@@ -86,6 +114,16 @@ export const editSourcesQuery = (id: string, originalUrl: string | undefined, re
       if (!originalUrl || !resultUrl) throw new Error('not_ready');
       return loadEditSources(originalUrl, resultUrl);
     },
+  });
+
+/** Hızlı düzenleme: ekran kapanınca hemen bellekten atılır (büyük olabilir). */
+export const localEditSourcesQuery = (uri: string, width: number, height: number) =>
+  queryOptions({
+    queryKey: queryKeys.localEditSources(uri),
+    staleTime: Infinity,
+    gcTime: 0,
+    structuralSharing: false,
+    queryFn: () => loadLocalEditSources(uri, width, height),
   });
 
 /** Son hâli tam çözünürlükte JPEG dosyasına yazar (SAVE / paylaş). */

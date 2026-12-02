@@ -35,7 +35,9 @@
     "refunded": "Refunded",
     "shotLabel": "{{name}} shot, {{date}}",
     "developingLabel": "{{name}}, developing, {{n}} percent",
-    "failedLabel": "{{name}}, didn't develop, credits refunded"
+    "failedLabel": "{{name}}, didn't develop, credits refunded",
+    "quickEditTitle": "Edit a photo",
+    "quickEditText": "No AI, no credits · grain, glow, fade"
   },
   "credits": {
     "title": "Credits",
@@ -284,6 +286,13 @@
     "vignette": "Vignette",
     "fade": "Fade",
     "glow": "Glow"
+  },
+  "quickEdit": {
+    "tryAi": "Try an AI look on this photo",
+    "discardTitle": "Discard your edits?",
+    "discardText": "This photo isn't saved yet. Your edits will be lost.",
+    "keep": "Keep editing",
+    "discard": "Discard"
   },
   "shotMenu": {
     "title": "Photo info",

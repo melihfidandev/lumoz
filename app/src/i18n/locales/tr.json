@@ -35,7 +35,9 @@
     "refunded": "İade edildi",
     "shotLabel": "{{name}} çekimi, {{date}}",
     "developingLabel": "{{name}}, işleniyor, yüzde {{n}}",
-    "failedLabel": "{{name}}, çekim tutmadı, kredi iade edildi"
+    "failedLabel": "{{name}}, çekim tutmadı, kredi iade edildi",
+    "quickEditTitle": "Bir fotoğrafı düzenle",
+    "quickEditText": "AI yok, kredi yok · gren, ışıltı, soldurma"
   },
   "credits": {
     "title": "Krediler",
@@ -284,6 +286,13 @@
     "vignette": "Vinyet",
     "fade": "Soldurma",
     "glow": "Işıltı"
+  },
+  "quickEdit": {
+    "tryAi": "Bu fotoğrafa AI görünümü dene",
+    "discardTitle": "Düzenlemeler silinsin mi?",
+    "discardText": "Fotoğraf henüz kaydedilmedi. Düzenlemelerin kaybolur.",
+    "keep": "Devam et",
+    "discard": "Sil"
   },
   "shotMenu": {
     "title": "Fotoğraf bilgisi",

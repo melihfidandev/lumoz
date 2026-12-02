@@ -6,9 +6,11 @@ import { Text } from '@/components/ui/Text';
 import { upper } from '@/i18n';
 import { colors, fonts } from '@/theme';
 
+import { QuickEditCard } from './QuickEditCard';
+
 type Stats = { shots: number; looks: number; used: number };
 
-/** 07 üst kısım: ● MEMORY CARD / MY SHOTS + SHOTS · LOOKS · USED kutuları. */
+/** 07 üst kısım: ● MEMORY CARD / MY SHOTS + SHOTS · LOOKS · USED kutuları + hızlı düzenleme kartı. */
 export function GalleryHeader({ stats }: { stats: Stats | undefined }) {
   const { t } = useTranslation();
   const empty = !stats || stats.shots + stats.used === 0;
@@ -26,6 +28,7 @@ export function GalleryHeader({ stats }: { stats: Stats | undefined }) {
         <Stat label={t('gallery.statLooks')} value={stats?.looks} color={valueColor} />
         <Stat label={t('gallery.statUsed')} value={stats?.used} color={valueColor} bolt />
       </View>
+      <QuickEditCard />
     </View>
   );
 }

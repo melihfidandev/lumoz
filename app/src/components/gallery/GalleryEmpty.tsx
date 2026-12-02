@@ -49,7 +49,7 @@ export function GalleryEmpty() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 24, paddingBottom: 120 },
+  root: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 24, paddingBottom: 16 },
   art: { width: 250, height: 180 },
   polaroid: {
     position: 'absolute',
