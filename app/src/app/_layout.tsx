@@ -9,6 +9,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { useRealtimeSync } from '@/data/realtime';
 import { startSession } from '@/lib/session';
 import { colors, fontAssets } from '@/theme';
 
@@ -19,6 +20,12 @@ SplashScreen.preventAutoHideAsync();
 startSession();
 
 const queryClient = new QueryClient();
+
+/** Kullanıcıya ait canlı değişiklikleri (bakiye vb.) dinler. QueryClientProvider'ın içinde olmalı. */
+function RealtimeSync() {
+  useRealtimeSync();
+  return null;
+}
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
@@ -33,6 +40,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.black }}>
       <QueryClientProvider client={queryClient}>
+        <RealtimeSync />
         <BottomSheetModalProvider>
           <StatusBar style="light" />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.black } }}>

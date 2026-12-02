@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
+import { DevToolsSection } from '@/components/dev/DevToolsSection';
 import { Icon } from '@/components/ui/Icon';
 import { ListGroup, ListRow } from '@/components/ui/ListRow';
 import { Screen } from '@/components/ui/Screen';
@@ -26,6 +27,8 @@ export default function ProfileScreen() {
           last
         />
       </ListGroup>
+
+      {__DEV__ ? <DevToolsSection /> : null}
     </Screen>
   );
 }

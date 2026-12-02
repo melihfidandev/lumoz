@@ -1,4 +1,5 @@
 import { AppState } from 'react-native';
+import { create } from 'zustand';
 
 import { supabase } from './supabase';
 
@@ -11,8 +12,14 @@ import { supabase } from './supabase';
  * Uygulama ön plana her döndüğünde tekrar denenir.
  */
 
+type SessionState = { userId: string | null };
+
+const useSessionStore = create<SessionState>(() => ({ userId: null }));
+
+/** Oturum hazırsa kullanıcı kimliği, değilse null. Veri sorguları buna göre başlar. */
+export const useUserId = () => useSessionStore((state) => state.userId);
+
 let inFlight: Promise<void> | null = null;
-let hasSession = false;
 
 async function ensureSession(): Promise<void> {
   const { data, error } = await supabase.auth.getSession();
@@ -21,17 +28,18 @@ async function ensureSession(): Promise<void> {
     return;
   }
 
-  if (data.session === null) {
-    const { error: signInError } = await supabase.auth.signInAnonymously();
-    if (signInError) {
-      if (__DEV__) console.warn('[session] anonim giriş başarısız:', signInError.message);
-      return;
-    }
-    if (__DEV__) console.log('[session] yeni anonim hesap açıldı');
-  } else if (__DEV__) {
-    console.log('[session] kayıtlı oturum yüklendi:', data.session.user.id.slice(0, 8));
+  if (data.session) {
+    useSessionStore.setState({ userId: data.session.user.id });
+    return;
   }
-  hasSession = true;
+
+  const { data: signIn, error: signInError } = await supabase.auth.signInAnonymously();
+  if (signInError || !signIn.user) {
+    if (__DEV__) console.warn('[session] anonim giriş başarısız:', signInError?.message);
+    return;
+  }
+  if (__DEV__) console.log('[session] yeni anonim hesap açıldı');
+  useSessionStore.setState({ userId: signIn.user.id });
 }
 
 function ensureSessionOnce(): Promise<void> {
@@ -50,11 +58,11 @@ export function startSession(): void {
 
   void ensureSessionOnce();
 
-  supabase.auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_OUT') hasSession = false;
+  supabase.auth.onAuthStateChange((_event, session) => {
+    useSessionStore.setState({ userId: session?.user.id ?? null });
   });
 
   AppState.addEventListener('change', (state) => {
-    if (state === 'active' && !hasSession) void ensureSessionOnce();
+    if (state === 'active' && useSessionStore.getState().userId === null) void ensureSessionOnce();
   });
 }

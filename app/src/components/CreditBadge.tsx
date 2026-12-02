@@ -6,18 +6,21 @@ import { Icon } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
 import { colors, fonts, space } from '@/theme';
 
-/** Üst bardaki kredi rozeti (şimşek + sayı). Basınca Krediler sekmesi açılır. */
-export function CreditBadge({ balance }: { balance: number }) {
+/**
+ * Üst bardaki kredi rozeti (şimşek + sayı). Basınca Krediler sekmesi açılır.
+ * Bakiye henüz yüklenmediyse (`undefined`) yanıltıcı bir 0 yerine çizgi gösterir.
+ */
+export function CreditBadge({ balance }: { balance: number | undefined }) {
   const { t } = useTranslation();
   return (
     <Pressable
       onPress={() => router.navigate('/credits')}
       accessibilityRole="button"
-      accessibilityLabel={t('credits.badgeLabel', { count: balance })}
+      accessibilityLabel={t('credits.badgeLabel', { count: balance ?? 0 })}
       style={({ pressed }) => [styles.badge, pressed && styles.pressed]}
     >
       <Icon name="bolt" size={16} color={colors.lime} />
-      <Text style={styles.value}>{balance}</Text>
+      <Text style={styles.value}>{balance ?? '–'}</Text>
     </Pressable>
   );
 }

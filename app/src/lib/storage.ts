@@ -10,4 +10,7 @@ export const StorageKeys = {
   language: 'settings.language',
   notifPromptCount: 'notif.promptCount',
   notifPromptLastAt: 'notif.promptLastAt',
+  // Sadece geliştirme sürümü (Profil › Developer)
+  devNextShotFails: 'dev.nextShotFails',
+  devSubscriptionTier: 'dev.subscriptionTier',
 } as const;

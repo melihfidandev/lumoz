@@ -7,3 +7,6 @@ supabase/.temp
 
 # İş stratejisi ve kararlar: public repoya girmez, sadece yerelde
 KARARLAR.md
+
+# Tasarım kanvasının yerel kopyası (kaynak: claude.ai artifact) — referans, repoya girmez
+design/

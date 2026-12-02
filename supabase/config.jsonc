@@ -450,6 +450,12 @@
     }
   },
 
+  // Kullanıcı doğrulamasını fonksiyon kodu yapıyor (getUser); ön JWT kontrolü kapalı.
+  "functions": {
+    "generate": { "verify_jwt": false },
+    "dev-tools": { "verify_jwt": false }
+  },
+
   "edge_runtime": {
     "enabled": true,
     // Supported request policies: `oneshot`, `per_worker`.
