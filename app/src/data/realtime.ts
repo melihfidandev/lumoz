@@ -26,6 +26,14 @@ export function useRealtimeSync(): void {
         { event: '*', schema: 'public', table: 'credit_balances', filter: `user_id=eq.${userId}` },
         () => void queryClient.invalidateQueries({ queryKey: queryKeys.balance(userId) }),
       )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'generations', filter: `user_id=eq.${userId}` },
+        () => {
+          void queryClient.invalidateQueries({ queryKey: queryKeys.myShots(userId) });
+          void queryClient.invalidateQueries({ queryKey: queryKeys.effectUses() });
+        },
+      )
       .subscribe();
 
     return () => {

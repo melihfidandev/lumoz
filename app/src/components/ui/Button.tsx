@@ -1,0 +1,73 @@
+import * as Haptics from 'expo-haptics';
+import type { ReactNode } from 'react';
+import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+
+import { Text } from '@/components/ui/Text';
+import { upper } from '@/i18n';
+import { colors, fonts } from '@/theme';
+
+type ButtonProps = {
+  label: string;
+  onPress: () => void;
+  /** primary = lime (BROWSE ALL LOOKS, USE THIS LOOK) · secondary = koyu yüzey (CLEAR SEARCH). */
+  variant?: 'primary' | 'secondary';
+  /** Tasarımdaki yükseklikler: 48 · 52 · 58. */
+  height?: 48 | 52 | 58;
+  /** Metnin sağındaki ikon (ok vb.). */
+  trailing?: ReactNode;
+  stretch?: boolean;
+  accessibilityLabel?: string;
+  style?: StyleProp<ViewStyle>;
+};
+
+/** Tektur büyük harf düğme. Metin dile duyarlı büyük harfe çevrilir. */
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  height = 52,
+  trailing,
+  stretch = false,
+  accessibilityLabel,
+  style,
+}: ButtonProps) {
+  const primary = variant === 'primary';
+  return (
+    <Pressable
+      onPress={() => {
+        Haptics.selectionAsync();
+        onPress();
+      }}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
+      style={({ pressed }) => [
+        styles.base,
+        { height, borderRadius: height >= 52 ? 16 : 14, paddingHorizontal: height === 48 ? 20 : 22 },
+        primary ? styles.primary : styles.secondary,
+        stretch && styles.stretch,
+        pressed && styles.pressed,
+        style,
+      ]}
+    >
+      <Text
+        style={[
+          styles.label,
+          { fontSize: height === 48 ? 14 : height === 52 ? 15 : 16 },
+          { color: primary ? colors.textOnLime : colors.text },
+        ]}
+      >
+        {upper(label)}
+      </Text>
+      {trailing}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  base: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  primary: { backgroundColor: colors.lime },
+  secondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderStrong },
+  stretch: { flex: 1 },
+  pressed: { opacity: 0.85 },
+  label: { fontFamily: fonts.heading, letterSpacing: 0.6 },
+});

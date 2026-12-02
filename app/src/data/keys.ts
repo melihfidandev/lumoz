@@ -2,4 +2,7 @@
 export const queryKeys = {
   balance: (userId: string | null) => ['credit_balance', userId] as const,
   effects: () => ['effects'] as const,
+  effectUses: () => ['effect_weekly_uses'] as const,
+  saved: (userId: string | null) => ['saved_effects', userId] as const,
+  myShots: (userId: string | null) => ['my_shot_stats', userId] as const,
 };

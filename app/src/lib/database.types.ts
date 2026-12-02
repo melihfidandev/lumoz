@@ -543,6 +543,13 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      effect_weekly_uses: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          effect_id: string;
+          uses: number;
+        }[];
+      };
       fail_generation: {
         Args: { p_error_code: string; p_generation_id: string };
         Returns: {

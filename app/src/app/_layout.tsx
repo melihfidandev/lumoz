@@ -45,7 +45,19 @@ export default function RootLayout() {
           <StatusBar style="light" />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.black } }}>
             <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="new-shot" options={{ presentation: 'formSheet', sheetGrabberVisible: true }} />
+            <Stack.Screen name="looks" />
+            <Stack.Screen name="effect/[slug]" />
+            <Stack.Screen name="shoot/[slug]" />
+            <Stack.Screen
+              name="new-shot"
+              options={{
+                presentation: 'formSheet',
+                sheetGrabberVisible: true,
+                sheetAllowedDetents: 'fitToContents',
+                sheetCornerRadius: 28,
+                contentStyle: { backgroundColor: colors.surface },
+              }}
+            />
             <Stack.Screen name="language" options={{ presentation: 'formSheet', sheetGrabberVisible: true, sheetAllowedDetents: 'fitToContents' }} />
           </Stack>
         </BottomSheetModalProvider>

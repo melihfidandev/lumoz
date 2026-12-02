@@ -7,10 +7,19 @@
     "profile": "Profil"
   },
   "explore": {
-    "trending": "Trend",
+    "trending": "Trend görünümler",
     "saved": "Kaydedilenler",
-    "newLooks": "Yeni efektler",
-    "seeAll": "Tümü"
+    "newLooks": "Yeni görünümler",
+    "seeAll": "Tümü",
+    "kicker": "Yapay zekâ foto görünümleri",
+    "headline": "Tek selfie.\nHer görünüm.",
+    "featured": "Öne çıkan görünüm",
+    "tryIt": "Dene",
+    "savedEmptyTitle": "Henüz kayıtlı görünüm yok",
+    "savedEmptyText": "Bir görünümdeki ♥︎'e dokun, burada dursun.",
+    "errorTitle": "Görünümler yüklenemedi",
+    "errorText": "Bağlantını kontrol edip tekrar dene.",
+    "retry": "Tekrar dene"
   },
   "gallery": {
     "title": "Çekimlerim"
@@ -21,8 +30,13 @@
     "badgeLabel": "{{count}} kredi, krediler sayfasını aç"
   },
   "newShot": {
-    "title": "Yeni çekim",
-    "browseAll": "Tüm efektlere göz at"
+    "title": "Bir görünüm seç",
+    "browseAll": "Tüm görünümlere göz at",
+    "kicker": "Yeni çekim",
+    "lastUsed": "Son kullanılan · {{when}}",
+    "shootAgain": "Yeniden çek",
+    "mostPopular": "Bu haftanın favorisi",
+    "tryIt": "Dene"
   },
   "profile": {
     "title": "Profil",
@@ -42,5 +56,58 @@
   "language": {
     "title": "Dil",
     "system": "Telefonun dili"
+  },
+  "looks": {
+    "allTitle": "Tüm görünümler",
+    "savedTitle": "Kaydedilenler",
+    "newTitle": "Yeni görünümler",
+    "countAll": "{{n}} görünüm",
+    "countSaved": "{{n}} kayıtlı",
+    "countNew": "bu hafta {{n}} yeni",
+    "search": "Görünüm ara",
+    "clearSearch": "Aramayı temizle",
+    "filter": "Görünümleri filtrele",
+    "chipAll": "Tümü",
+    "chipSaved": "Kayıtlı",
+    "chipNew": "Yeni",
+    "mostPopular": "Bu haftanın favorisi",
+    "mostUsed": "En çok kullandığın · {{n}} çekim",
+    "mostUsedOne": "En çok kullandığın · 1 çekim",
+    "justDropped": "Yeni geldi · {{when}}",
+    "noResultsTitle": "\"{{query}}\" için görünüm yok",
+    "noResultsText": "Başka bir kelime dene ya da tüm görünümlere göz at.",
+    "clearSearchButton": "Aramayı temizle",
+    "savedEmptyTitle": "Henüz kayıtlı görünüm yok",
+    "savedEmptyText": "Bir görünümdeki ♥︎'e dokun, seni burada bekler.",
+    "browseAll": "Tüm görünümler",
+    "newEmptyTitle": "Bu hafta yeni görünüm yok",
+    "newEmptyText": "Her hafta yeni görünümler geliyor. Yakında tekrar bak."
+  },
+  "effect": {
+    "back": "Geri",
+    "save": "Favorilere ekle",
+    "unsave": "Favorilerden çıkar",
+    "before": "Önce",
+    "after": "Sonra",
+    "sample": "Örnek",
+    "compare": "Önce ve sonra karşılaştırması",
+    "cost": "Maliyet",
+    "time": "Süre",
+    "timeValue": "~{{n}} sn",
+    "output": "Çıktı",
+    "outputValue": "HD",
+    "takeSelfie": "Selfie çek",
+    "useLook": "Bu görünümü kullan",
+    "notFoundTitle": "Bu görünüm artık yok",
+    "notFoundText": "Kaldırılmış olabilir. Diğer görünümlere göz at.",
+    "costLabel": "{{n}} kredi",
+    "hot": "Popüler",
+    "new": "Yeni"
+  },
+  "time": {
+    "today": "bugün",
+    "yesterday": "dün",
+    "daysAgo": "{{n}} gün önce",
+    "weeksAgo": "{{n}} hafta önce"
   }
 }

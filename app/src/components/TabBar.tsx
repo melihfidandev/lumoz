@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BottomFade } from '@/components/ui/BottomFade';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { colors, radius, size, space } from '@/theme';
 
@@ -47,27 +48,31 @@ export function TabBar({ state, descriptors, navigateToTab }: BottomTabBarProps)
   });
 
   return (
-    <View style={[styles.bar, { bottom: Math.max(insets.bottom, space.xxl) }]}>
-      <View style={styles.row}>
-        {tabs.slice(0, half)}
-        <View style={styles.centerGap} />
-        {tabs.slice(half)}
+    <>
+      {/* İçerik barın arkasında siyaha erir (tasarım: 150px, %62'de tam siyah). */}
+      <BottomFade height={150} solidAt={0.62} />
+      <View style={[styles.bar, { bottom: Math.max(insets.bottom, space.xxl) }]}>
+        <View style={styles.row}>
+          {tabs.slice(0, half)}
+          <View style={styles.centerGap} />
+          {tabs.slice(half)}
+        </View>
+        {/* Bar genişliğinde ayrı katman: "+" her zaman barın tam ortasında kalır. */}
+        <View style={styles.plusLayer} pointerEvents="box-none">
+          <Pressable
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+              router.push('/new-shot');
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={t('tabs.newShot')}
+            style={styles.plus}
+          >
+            <Icon name="plus" size={28} strokeWidth={2.6} color={colors.black} />
+          </Pressable>
+        </View>
       </View>
-      {/* Bar genişliğinde ayrı katman: "+" her zaman barın tam ortasında kalır. */}
-      <View style={styles.plusLayer} pointerEvents="box-none">
-        <Pressable
-          onPress={() => {
-            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-            router.push('/new-shot');
-          }}
-          accessibilityRole="button"
-          accessibilityLabel={t('tabs.newShot')}
-          style={styles.plus}
-        >
-          <Icon name="plus" size={28} strokeWidth={2.6} color={colors.black} />
-        </Pressable>
-      </View>
-    </View>
+    </>
   );
 }
 

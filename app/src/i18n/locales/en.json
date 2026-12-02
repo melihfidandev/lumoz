@@ -7,10 +7,19 @@
     "profile": "Profile"
   },
   "explore": {
-    "trending": "Trending",
-    "saved": "Saved",
+    "trending": "Trending looks",
+    "saved": "Saved looks",
     "newLooks": "New looks",
-    "seeAll": "See all"
+    "seeAll": "See all",
+    "kicker": "AI photo looks",
+    "headline": "One selfie.\nEvery look.",
+    "featured": "Featured look",
+    "tryIt": "Try it",
+    "savedEmptyTitle": "No saved looks yet",
+    "savedEmptyText": "Tap ♥︎ on any look to keep it here.",
+    "errorTitle": "Couldn't load looks",
+    "errorText": "Check your connection and try again.",
+    "retry": "Try again"
   },
   "gallery": {
     "title": "My shots"
@@ -21,8 +30,13 @@
     "badgeLabel": "{{count}} credits, open credits"
   },
   "newShot": {
-    "title": "New shot",
-    "browseAll": "Browse all looks"
+    "title": "Pick a look",
+    "browseAll": "Browse all looks",
+    "kicker": "New shot",
+    "lastUsed": "Last used · {{when}}",
+    "shootAgain": "Shoot again",
+    "mostPopular": "Most popular · this week",
+    "tryIt": "Try it"
   },
   "profile": {
     "title": "Profile",
@@ -42,5 +56,58 @@
   "language": {
     "title": "Language",
     "system": "Phone language"
+  },
+  "looks": {
+    "allTitle": "All looks",
+    "savedTitle": "Saved looks",
+    "newTitle": "New looks",
+    "countAll": "{{n}} looks",
+    "countSaved": "{{n}} saved",
+    "countNew": "{{n}} new this week",
+    "search": "Search looks",
+    "clearSearch": "Clear search",
+    "filter": "Filter looks",
+    "chipAll": "All",
+    "chipSaved": "Saved",
+    "chipNew": "New",
+    "mostPopular": "Most popular · this week",
+    "mostUsed": "Most used · {{n}} shots",
+    "mostUsedOne": "Most used · 1 shot",
+    "justDropped": "Just dropped · {{when}}",
+    "noResultsTitle": "No looks for \"{{query}}\"",
+    "noResultsText": "Try another word, or browse every look.",
+    "clearSearchButton": "Clear search",
+    "savedEmptyTitle": "No saved looks yet",
+    "savedEmptyText": "Tap ♥︎ on any look and it'll wait for you here.",
+    "browseAll": "Browse all looks",
+    "newEmptyTitle": "No new looks this week",
+    "newEmptyText": "Fresh looks drop every week. Check back soon."
+  },
+  "effect": {
+    "back": "Back",
+    "save": "Save to favorites",
+    "unsave": "Remove from favorites",
+    "before": "Before",
+    "after": "After",
+    "sample": "Sample",
+    "compare": "Before and after comparison",
+    "cost": "Cost",
+    "time": "Time",
+    "timeValue": "~{{n}}s",
+    "output": "Output",
+    "outputValue": "HD",
+    "takeSelfie": "Take a selfie",
+    "useLook": "Use this look",
+    "notFoundTitle": "This look is gone",
+    "notFoundText": "It may have been removed. Browse the other looks.",
+    "costLabel": "{{n}} credits",
+    "hot": "Hot",
+    "new": "New"
+  },
+  "time": {
+    "today": "today",
+    "yesterday": "yesterday",
+    "daysAgo": "{{n}} days ago",
+    "weeksAgo": "{{n}} weeks ago"
   }
 }
