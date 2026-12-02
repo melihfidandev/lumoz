@@ -11,9 +11,10 @@ type ButtonProps = {
   onPress: () => void;
   /**
    * primary = lime (BROWSE ALL LOOKS) · secondary = koyu yüzey (CLEAR SEARCH) ·
-   * text = zeminsiz gri metin ("Use a photo from library instead", "Choose another photo").
+   * text = zeminsiz gri metin ("Use a photo from library instead", "Choose another photo") ·
+   * danger = turuncu yıkıcı işlem (10b DELETE).
    */
-  variant?: 'primary' | 'secondary' | 'text';
+  variant?: 'primary' | 'secondary' | 'text' | 'danger';
   /** Tasarımdaki yükseklikler: 48 · 52 · 58. */
   height?: 44 | 48 | 52 | 56 | 58;
   /** Metnin solundaki ikon (TRY AGAIN ↻, SAVE ↓). */
@@ -21,6 +22,8 @@ type ButtonProps = {
   /** Metnin sağındaki ikon (ok vb.). */
   trailing?: ReactNode;
   stretch?: boolean;
+  /** Varsayılan yüksekliğe göre seçilir; panel içindeki ikili düğmeler 15 kullanır. */
+  fontSize?: 14 | 15 | 16;
   accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
 };
@@ -34,10 +37,12 @@ export function Button({
   leading,
   trailing,
   stretch = false,
+  fontSize,
   accessibilityLabel,
   style,
 }: ButtonProps) {
   const primary = variant === 'primary';
+  const onColor = primary || variant === 'danger';
   if (variant === 'text') {
     return (
       <Pressable
@@ -62,7 +67,7 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         { height, borderRadius: height >= 52 ? 16 : 14, paddingHorizontal: height === 48 ? 20 : 22 },
-        primary ? styles.primary : styles.secondary,
+        primary ? styles.primary : variant === 'danger' ? styles.danger : styles.secondary,
         stretch && styles.stretch,
         pressed && styles.pressed,
         style,
@@ -72,8 +77,8 @@ export function Button({
       <Text
         style={[
           styles.label,
-          { fontSize: height <= 48 ? 14 : height === 52 ? 15 : 16 },
-          { color: primary ? colors.textOnLime : colors.text },
+          { fontSize: fontSize ?? (height <= 48 ? 14 : height === 52 ? 15 : 16) },
+          { color: onColor ? colors.textOnLime : colors.text },
         ]}
       >
         {upper(label)}
@@ -86,6 +91,7 @@ export function Button({
 const styles = StyleSheet.create({
   base: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   primary: { backgroundColor: colors.lime },
+  danger: { backgroundColor: colors.orange },
   secondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.borderStrong },
   stretch: { flex: 1 },
   pressed: { opacity: 0.85 },

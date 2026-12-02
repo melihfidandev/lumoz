@@ -22,7 +22,20 @@
     "retry": "Tekrar dene"
   },
   "gallery": {
-    "title": "Çekimlerim"
+    "title": "Çekimlerim",
+    "kicker": "Hafıza kartı",
+    "statShots": "Çekim",
+    "statLooks": "Görünüm",
+    "statUsed": "Harcanan",
+    "emptyTitle": "Kartın boş",
+    "emptyText": "Yaptığın her çekim buraya düşer,\nkaydetmeye ya da paylaşmaya hazır.",
+    "emptyCta": "İlk çekimini yap",
+    "developing": "İşleniyor",
+    "new": "Yeni",
+    "refunded": "İade edildi",
+    "shotLabel": "{{name}} çekimi, {{date}}",
+    "developingLabel": "{{name}}, işleniyor, yüzde {{n}}",
+    "failedLabel": "{{name}}, çekim tutmadı, kredi iade edildi"
   },
   "credits": {
     "title": "Krediler",
@@ -114,7 +127,9 @@
   "common": {
     "notNow": "Şimdi değil",
     "openSettings": "Ayarları aç",
-    "close": "Kapat"
+    "close": "Kapat",
+    "ok": "Tamam",
+    "cancel": "Vazgeç"
   },
   "store": {
     "buyCredits": "Kredi al",
@@ -240,5 +255,47 @@
     "share": "Paylaş",
     "tryAgain": "Tekrar dene, {{n}} kredi",
     "anotherLook": "Aynı foto, başka görünüm"
+  },
+  "shot": {
+    "back": "Çekimlerim'e dön",
+    "more": "Diğer seçenekler",
+    "useAgain": "Bu görünümü yeni fotoğrafta kullan",
+    "save": "{{name}} favorilere ekle",
+    "unsave": "{{name}} favorilerden çıkar"
+  },
+  "shotMenu": {
+    "title": "Fotoğraf bilgisi",
+    "date": "Tarih",
+    "size": "Boyut",
+    "cost": "Maliyet",
+    "report": "Bu görseli bildir",
+    "reportText": "Rahatsız edici ya da hatalı bir şey mi var? Bize söyle.",
+    "delete": "Fotoğrafı sil",
+    "deleteText": "Çekimlerim'den ve sunucularımızdan kaldırılır.",
+    "back": "Fotoğrafa dön"
+  },
+  "report": {
+    "title": "Bu görseli bildir",
+    "text": "Sorun ne, anlat. Bildirimler gizlidir.",
+    "reason": "Sebep",
+    "offensive": "Rahatsız edici ya da müstehcen",
+    "offensiveText": "Çıplaklık, şiddet ya da nefret içeriği",
+    "harmful": "Zararlı ya da tehlikeli",
+    "harmfulText": "Birine zarar verebilir ya da yasaya aykırı",
+    "someones_photo": "Başkasının fotoğrafı",
+    "someones_photoText": "İzni olmadan kullanılmış",
+    "other": "Başka bir şey",
+    "otherText": "İnceleyeceğiz",
+    "send": "Bildirimi gönder",
+    "failed": "Bildirim gönderilemedi. Bağlantını kontrol edip tekrar dene.",
+    "sentTitle": "Söylediğin için teşekkürler",
+    "sentText": "Ekibimiz her bildirimi genelde bir gün içinde inceler.",
+    "deleteToo": "Bu fotoğrafı da sil"
+  },
+  "deleteShot": {
+    "title": "Bu çekim silinsin mi?",
+    "text": "Çekimlerim'den ve sunucularımızdan kaldırılır. Bu işlem geri alınamaz.",
+    "confirm": "Sil",
+    "failed": "Silinemedi. Bağlantını kontrol edip tekrar dene."
   }
 }

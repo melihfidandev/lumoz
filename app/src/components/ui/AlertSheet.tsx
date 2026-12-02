@@ -1,16 +1,6 @@
-import { type ReactNode, useEffect, useState } from "react";
-import {
-  Modal,
-  Pressable,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from "react-native";
-import {
-  Gesture,
-  GestureDetector,
-  GestureHandlerRootView,
-} from "react-native-gesture-handler";
+import { type ReactNode, useEffect, useState } from 'react';
+import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {
   Easing,
   interpolate,
@@ -18,14 +8,14 @@ import Animated, {
   useSharedValue,
   withSpring,
   withTiming,
-} from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { scheduleOnRN } from "react-native-worklets";
+} from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 
-import { Icon, type IconName } from "@/components/ui/Icon";
-import { Text } from "@/components/ui/Text";
-import { upper } from "@/i18n";
-import { colors, fonts } from "@/theme";
+import { Icon, type IconName } from '@/components/ui/Icon';
+import { Text } from '@/components/ui/Text';
+import { upper } from '@/i18n';
+import { colors, fonts } from '@/theme';
 
 type AlertSheetProps = {
   open: boolean;
@@ -45,12 +35,7 @@ const DISMISS_VELOCITY = 900;
  * Tasarım: #161618 zemin, 28 köşe, üstte 40x5 tutamaç, arkada %74 karartma.
  * RN Modal üzerinde çalışır: tam ekran modallerin (kamera) üstünde de açılır.
  */
-export function AlertSheet({
-  open,
-  onClose,
-  accessibilityLabel,
-  children,
-}: AlertSheetProps) {
+export function AlertSheet({ open, onClose, accessibilityLabel, children }: AlertSheetProps) {
   const insets = useSafeAreaInsets();
   const { height: screenHeight } = useWindowDimensions();
   const [mounted, setMounted] = useState(open);
@@ -70,13 +55,9 @@ export function AlertSheet({
       );
     } else {
       progress.set(
-        withTiming(
-          0,
-          { duration: CLOSE_MS, easing: Easing.in(Easing.cubic) },
-          (finished) => {
-            if (finished) scheduleOnRN(setMounted, false);
-          },
-        ),
+        withTiming(0, { duration: CLOSE_MS, easing: Easing.in(Easing.cubic) }, (finished) => {
+          if (finished) scheduleOnRN(setMounted, false);
+        }),
       );
     }
   }, [open, progress, drag]);
@@ -87,17 +68,14 @@ export function AlertSheet({
       drag.set(Math.max(0, e.translationY));
     })
     .onEnd((e) => {
-      if (e.translationY > DISMISS_DISTANCE || e.velocityY > DISMISS_VELOCITY)
-        scheduleOnRN(onClose);
+      if (e.translationY > DISMISS_DISTANCE || e.velocityY > DISMISS_VELOCITY) scheduleOnRN(onClose);
       else drag.set(withSpring(0, { damping: 20, stiffness: 260 }));
     });
 
   const sheetStyle = useAnimatedStyle(() => ({
     transform: [
       {
-        translateY:
-          interpolate(progress.value, [0, 1], [screenHeight * 0.6, 0]) +
-          drag.value,
+        translateY: interpolate(progress.value, [0, 1], [screenHeight * 0.6, 0]) + drag.value,
       },
     ],
   }));
@@ -108,20 +86,10 @@ export function AlertSheet({
   if (!mounted) return null;
 
   return (
-    <Modal
-      visible
-      transparent
-      animationType="none"
-      statusBarTranslucent
-      onRequestClose={onClose}
-    >
+    <Modal visible transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
       <GestureHandlerRootView style={styles.root}>
         <Animated.View style={[styles.backdrop, backdropStyle]}>
-          <Pressable
-            style={StyleSheet.absoluteFill}
-            onPress={onClose}
-            accessible={false}
-          />
+          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessible={false} />
         </Animated.View>
         <GestureDetector gesture={pan}>
           <Animated.View
@@ -133,14 +101,7 @@ export function AlertSheet({
             <View style={styles.handleArea}>
               <View style={styles.handle} />
             </View>
-            <View
-              style={[
-                styles.content,
-                { paddingBottom: Math.max(insets.bottom, 34) },
-              ]}
-            >
-              {children}
-            </View>
+            <View style={[styles.content, { paddingBottom: Math.max(insets.bottom, 34) }]}>{children}</View>
           </Animated.View>
         </GestureDetector>
       </GestureHandlerRootView>
@@ -160,15 +121,7 @@ type AlertHeaderProps = {
 };
 
 /** 56px ikon kutusu + başlık + gri açıklama. */
-export function AlertHeader({
-  icon,
-  iconColor,
-  iconFilled,
-  badge,
-  title,
-  text,
-  titleSize = 22,
-}: AlertHeaderProps) {
+export function AlertHeader({ icon, iconColor, iconFilled, badge, title, text, titleSize = 22 }: AlertHeaderProps) {
   return (
     <View style={styles.header}>
       <View style={styles.iconBox}>
@@ -180,13 +133,7 @@ export function AlertHeader({
         ) : null}
       </View>
       <View style={styles.headerText}>
-        <Text
-          style={[
-            styles.title,
-            { fontSize: titleSize, lineHeight: titleSize * 1.1 },
-          ]}
-          accessibilityRole="header"
-        >
+        <Text style={[styles.title, { fontSize: titleSize, lineHeight: titleSize * 1.1 }]} accessibilityRole="header">
           {upper(title)}
         </Text>
         <Text style={styles.text}>{text}</Text>
@@ -195,29 +142,18 @@ export function AlertHeader({
   );
 }
 
-/** "Not now" gibi ikincil metin düğmesi (44px, gri). */
-export function SheetTextButton({
-  label,
-  onPress,
-}: {
-  label: string;
-  onPress: () => void;
-}) {
+/** "Not now" gibi ikincil metin düğmesi (44px, gri; yıkıcıysa turuncu). */
+export function SheetTextButton({ label, onPress, color }: { label: string; onPress: () => void; color?: string }) {
   return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      style={styles.textButton}
-      hitSlop={4}
-    >
-      <Text style={styles.textButtonLabel}>{label}</Text>
+    <Pressable onPress={onPress} accessibilityRole="button" style={styles.textButton} hitSlop={4}>
+      <Text style={[styles.textButtonLabel, color ? { color } : null]}>{label}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, justifyContent: "flex-end" },
-  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: "#000" },
+  root: { flex: 1, justifyContent: 'flex-end' },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: '#000' },
   sheet: {
     backgroundColor: colors.surface,
     borderTopLeftRadius: 28,
@@ -225,10 +161,10 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderColor: colors.borderStrong,
   },
-  handleArea: { paddingTop: 12, alignItems: "center" },
-  handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: "#3A3A3F" },
+  handleArea: { paddingTop: 12, alignItems: 'center' },
+  handle: { width: 40, height: 5, borderRadius: 3, backgroundColor: '#3A3A3F' },
   content: { paddingHorizontal: 20, paddingTop: 18, gap: 18 },
-  header: { flexDirection: "row", alignItems: "center", gap: 14 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   iconBox: {
     width: 56,
     height: 56,
@@ -236,18 +172,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.black,
     borderWidth: 1,
     borderColor: colors.borderStrong,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   badge: {
-    position: "absolute",
+    position: 'absolute',
     right: -6,
     top: -6,
     width: 22,
     height: 22,
     borderRadius: 11,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   badgeText: {
     fontFamily: fonts.label,
@@ -266,8 +202,8 @@ const styles = StyleSheet.create({
   textButton: {
     height: 44,
     marginTop: -8,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   textButtonLabel: {
     fontFamily: fonts.bodyMedium,

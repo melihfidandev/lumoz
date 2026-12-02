@@ -10,14 +10,14 @@ import { Icon } from '@/components/ui/Icon';
 import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
 import type { Effect } from '@/data/effects';
-import { useSignedUrl } from '@/data/generation';
+import { privateImage, useSignedUrl } from '@/data/generation';
 import { upper } from '@/i18n';
 import { links } from '@/lib/links';
 import { useShootDraft } from '@/lib/shoot/draft';
 import type { Generation } from '@/lib/shoot/generate';
 import { colors, fonts, space } from '@/theme';
 
-import { BalancePill, CornerBrackets } from './parts';
+import { BalancePill, CornerBrackets, Stripes } from './parts';
 import { useStartShot } from './useStartShot';
 
 /**
@@ -54,7 +54,12 @@ export function FailureView({ generation, effect }: { generation: Generation; ef
         {rejected ? (
           <>
             {originalUrl ? (
-              <Image source={{ uri: originalUrl }} style={StyleSheet.absoluteFill} contentFit="cover" blurRadius={40} />
+              <Image
+                source={privateImage('originals', generation.input_path, originalUrl)}
+                style={StyleSheet.absoluteFill}
+                contentFit="cover"
+                blurRadius={40}
+              />
             ) : null}
             <View style={styles.dim} />
             <View style={styles.center}>
@@ -133,17 +138,6 @@ function Tag({ text }: { text: string }) {
   );
 }
 
-/** Tasarımdaki yatay tarama çizgileri (3px aralıklı). */
-function Stripes() {
-  return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      {Array.from({ length: 60 }, (_, i) => (
-        <View key={i} style={[styles.stripe, { top: i * 6 + 3 }]} />
-      ))}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.black, paddingHorizontal: space.xl, gap: 20 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
@@ -157,7 +151,6 @@ const styles = StyleSheet.create({
   },
   artJammed: { backgroundColor: '#141416' },
   artRejected: { backgroundColor: '#1A1918' },
-  stripe: { position: 'absolute', left: 0, right: 0, height: 3, backgroundColor: '#1A1A1D' },
   jamBar: {
     position: 'absolute',
     left: 0,

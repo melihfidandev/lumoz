@@ -1,35 +1,28 @@
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
-import * as MediaLibrary from 'expo-media-library';
 import { router } from 'expo-router';
-import * as Sharing from 'expo-sharing';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EffectImage } from '@/components/effects/EffectImage';
-import { NotifPromptSheet } from '@/components/sheets/NotifPromptSheet';
-import { SaveDeniedSheet } from '@/components/sheets/SaveDeniedSheet';
-import { Icon } from '@/components/ui/Icon';
 import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
 import { type Catalog, type Effect } from '@/data/effects';
-import { useSignedUrl } from '@/data/generation';
+import { privateImage, useSignedUrl } from '@/data/generation';
 import { upper } from '@/i18n';
 import { localized } from '@/lib/localized';
-import { recordNotifPromptShown, shouldShowNotifPrompt } from '@/lib/notifPrompt';
-import { composeShot } from '@/lib/shoot/compose';
 import { useShootDraft } from '@/lib/shoot/draft';
 import type { Generation } from '@/lib/shoot/generate';
-import { supabase } from '@/lib/supabase';
+import { markShotSeen } from '@/lib/shots/seen';
 import { colors, fonts, space } from '@/theme';
 
 import { BalancePill } from './parts';
+import { SaveButton } from './SaveButton';
 import { StrengthSlider } from './StrengthSlider';
+import { commitStrength, useShotExport } from './useShotExport';
 import { useStartShot } from './useStartShot';
-
-type Sheet = 'none' | 'saveDenied' | 'notif';
 
 /** 06 · Sonuç / 06b · Kaydedildi. */
 export function ResultView({
@@ -49,62 +42,22 @@ export function ResultView({
   const { start, sheets: shotSheets } = useStartShot();
 
   const [strength, setStrength] = useState(generation.effect_strength);
-  const [saved, setSaved] = useState(false);
-  const [working, setWorking] = useState<'save' | 'share' | null>(null);
-  const [sheet, setSheet] = useState<Sheet>('none');
-
-  const ready = !!resultUrl && !!originalUrl;
+  const {
+    ready,
+    saved,
+    working,
+    save,
+    share,
+    sheets: exportSheets,
+  } = useShotExport({
+    id: generation.id,
+    originalUrl,
+    resultUrl,
+    strength,
+  });
   const sameInput = { uri: originalUrl ?? '', width: 0, height: 0, inputPath: generation.input_path };
 
-  const commitStrength = (value: number) => {
-    void supabase
-      .from('generations')
-      .update({ effect_strength: value })
-      .eq('id', generation.id)
-      .then(({ error }) => error && console.warn('[strength]', error));
-  };
-
-  const render = () => {
-    if (!resultUrl || !originalUrl) throw new Error('not_ready');
-    return composeShot({ id: generation.id, originalUri: originalUrl, resultUri: resultUrl, strength });
-  };
-
-  const save = async () => {
-    if (!ready || working) return;
-    setWorking('save');
-    try {
-      const permission = await MediaLibrary.requestPermissionsAsync(true);
-      if (!permission.granted) {
-        if (Platform.OS === 'ios') setSheet('saveDenied');
-        return;
-      }
-      await MediaLibrary.Asset.create(await render());
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-      setSaved(true);
-      // İlk SAVE sonrası mutlu an: bildirim ön ekranı (kurallar notifPrompt.ts'de).
-      if (await shouldShowNotifPrompt()) {
-        recordNotifPromptShown();
-        setTimeout(() => setSheet('notif'), 700);
-      }
-    } catch (error) {
-      console.warn('[save]', error);
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-    } finally {
-      setWorking(null);
-    }
-  };
-
-  const share = async () => {
-    if (!ready || working) return;
-    setWorking('share');
-    try {
-      await Sharing.shareAsync(await render(), { mimeType: 'image/jpeg', UTI: 'public.jpeg' });
-    } catch (error) {
-      console.warn('[share]', error);
-    } finally {
-      setWorking(null);
-    }
-  };
+  useEffect(() => markShotSeen(generation.id), [generation.id]);
 
   const others = catalog ? catalog.trending.filter((e) => e.id !== generation.effect_id) : [];
   const name = effect ? localized(effect.name, i18n.language) : '';
@@ -122,11 +75,22 @@ export function ResultView({
         <BalancePill />
       </View>
 
-      <View style={styles.photo} accessible accessibilityRole="image" accessibilityLabel={t('result.photoLabel', { name })}>
-        {originalUrl ? <Image source={{ uri: originalUrl }} style={StyleSheet.absoluteFill} contentFit="cover" /> : null}
+      <View
+        style={styles.photo}
+        accessible
+        accessibilityRole="image"
+        accessibilityLabel={t('result.photoLabel', { name })}
+      >
+        {originalUrl ? (
+          <Image
+            source={privateImage('originals', generation.input_path, originalUrl)}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+          />
+        ) : null}
         {resultUrl ? (
           <Image
-            source={{ uri: resultUrl }}
+            source={privateImage('results', generation.output_path, resultUrl)}
             style={[StyleSheet.absoluteFill, { opacity: strength / 100 }]}
             contentFit="cover"
             transition={250}
@@ -140,40 +104,15 @@ export function ResultView({
         </View>
       </View>
 
-      <StrengthSlider
-        value={strength}
-        onChange={(v) => {
-          setStrength(v);
-          setSaved(false);
-        }}
-        onCommit={commitStrength}
-      />
+      <StrengthSlider value={strength} onChange={setStrength} onCommit={(v) => commitStrength(generation.id, v)} />
 
       <View style={styles.actions}>
-        <Pressable
-          onPress={() => void save()}
+        <SaveButton
+          saved={saved}
+          busy={working === 'save'}
           disabled={!ready || working !== null}
-          accessibilityRole="button"
-          accessibilityLabel={t(saved ? 'result.saved' : 'result.save')}
-          accessibilityLiveRegion="polite"
-          style={({ pressed }) => [styles.save, saved ? styles.saved : styles.saveIdle, pressed && styles.pressed]}
-        >
-          {working === 'save' ? (
-            <ActivityIndicator color={colors.black} />
-          ) : (
-            <>
-              <Icon
-                name={saved ? 'tickBold' : 'download'}
-                size={20}
-                strokeWidth={saved ? 2.4 : 2.2}
-                color={saved ? colors.lime : colors.black}
-              />
-              <Text style={[styles.saveText, { color: saved ? colors.lime : colors.black }]}>
-                {upper(t(saved ? 'result.saved' : 'result.save'))}
-              </Text>
-            </>
-          )}
-        </Pressable>
+          onPress={() => void save()}
+        />
         <IconButton
           icon="sliders"
           size={58}
@@ -202,7 +141,12 @@ export function ResultView({
       {others.length > 0 ? (
         <View style={styles.another}>
           <Text style={styles.anotherTitle}>{upper(t('result.anotherLook'))}</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.rowScroll} contentContainerStyle={styles.row}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.rowScroll}
+            contentContainerStyle={styles.row}
+          >
             {others.map((e) => (
               <Pressable
                 key={e.id}
@@ -225,12 +169,7 @@ export function ResultView({
         </View>
       ) : null}
 
-      <SaveDeniedSheet open={sheet === 'saveDenied'} onClose={() => setSheet('none')} />
-      <NotifPromptSheet
-        open={sheet === 'notif'}
-        onClose={() => setSheet('none')}
-        newestLook={localized(catalog?.newest.at(0)?.name ?? null, i18n.language) || 'Lumoz'}
-      />
+      {exportSheets}
       {shotSheets}
     </View>
   );
@@ -254,18 +193,6 @@ const styles = StyleSheet.create({
   },
   photoTagText: { fontFamily: fonts.label, fontSize: 13, lineHeight: 15, letterSpacing: 1.3, color: colors.text },
   actions: { flexDirection: 'row', gap: 10 },
-  save: {
-    flex: 1,
-    height: 58,
-    borderRadius: 16,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-  },
-  saveIdle: { backgroundColor: colors.lime },
-  saved: { backgroundColor: '#12140C', borderWidth: 1.5, borderColor: colors.lime },
-  saveText: { fontFamily: fonts.heading, fontSize: 16, lineHeight: 19, letterSpacing: 0.64 },
   pressed: { opacity: 0.88 },
   another: { gap: 10 },
   anotherTitle: { fontFamily: fonts.heading, fontSize: 14, lineHeight: 17, letterSpacing: 0.56, color: colors.text },

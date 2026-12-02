@@ -7,5 +7,7 @@ export const queryKeys = {
   myShots: (userId: string | null) => ['my_shot_stats', userId] as const,
   generations: () => ['generation'] as const,
   generation: (id: string) => ['generation', id] as const,
+  /** Galeri listesi; 'generation' önekiyle Realtime geçersiz kılmasına dahil. */
+  gallery: (userId: string | null) => ['generation', 'list', userId] as const,
   signedUrl: (bucket: string, path: string) => ['signed_url', bucket, path] as const,
 };

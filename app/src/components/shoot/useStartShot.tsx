@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -5,6 +6,7 @@ import { useState } from 'react';
 import { NoCreditsSheet } from '@/components/sheets/NoCreditsSheet';
 import { OfflineSheet } from '@/components/sheets/OfflineSheet';
 import { useCreditBalance } from '@/data/balance';
+import { queryKeys } from '@/data/keys';
 import type { Effect } from '@/data/effects';
 import { getUserId } from '@/lib/session';
 import { type DraftPhoto, useShootDraft } from '@/lib/shoot/draft';
@@ -21,6 +23,7 @@ type Sheet = 'none' | 'noCredits' | 'offline';
  */
 export function useStartShot() {
   const { data: balance } = useCreditBalance();
+  const queryClient = useQueryClient();
   const markUploaded = useShootDraft((s) => s.markUploaded);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -54,6 +57,10 @@ export function useStartShot() {
       const result = await startGeneration(effect.id, inputPath);
       if (result.ok) {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+        // Realtime'ı beklemeden: galeri, sayaçlar ve bakiye hemen tazelensin.
+        void queryClient.invalidateQueries({ queryKey: queryKeys.generations() });
+        void queryClient.invalidateQueries({ queryKey: queryKeys.myShots(userId) });
+        void queryClient.invalidateQueries({ queryKey: queryKeys.balance(userId) });
         router.replace({ pathname: '/shot/[id]', params: { id: result.generation.id } });
         return;
       }

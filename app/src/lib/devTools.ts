@@ -22,13 +22,16 @@ export async function runDevAction(action: DevAction): Promise<void> {
   if (error) throw error;
 }
 
-/** Bir sonraki çekimin sahte sonucu: reddedildi (05c) ya da teknik hata (05b). Tek seferlik. */
-export type SimulatedFailure = 'content_filtered' | 'model_error';
+/**
+ * Bir sonraki çekimin sahte davranışı: reddedildi (05c), teknik hata (05b) ya da
+ * yavaş (40 sn; işleniyor ekranı/galeri kartını denemek için). Tek seferlik.
+ */
+export type SimulatedFailure = 'content_filtered' | 'model_error' | 'slow';
 
-const FAILURE_CYCLE: readonly (SimulatedFailure | null)[] = [null, 'content_filtered', 'model_error'];
+const FAILURE_CYCLE: readonly (SimulatedFailure | null)[] = [null, 'content_filtered', 'model_error', 'slow'];
 
 const isFailure = (value: string | undefined): value is SimulatedFailure =>
-  value === 'content_filtered' || value === 'model_error';
+  value === 'content_filtered' || value === 'model_error' || value === 'slow';
 
 export function nextShotFailure(): SimulatedFailure | null {
   const value = storage.getString(StorageKeys.devNextShotFails);
@@ -39,7 +42,7 @@ export function clearNextShotFailure(): void {
   storage.remove(StorageKeys.devNextShotFails);
 }
 
-/** Geliştirici menüsü: OFF → REJECT → ERROR → OFF. */
+/** Geliştirici menüsü: OFF → REJECT → ERROR → SLOW → OFF. */
 export function useNextShotFailure(): [SimulatedFailure | null, () => void] {
   const [value, setValue] = useMMKVString(StorageKeys.devNextShotFails, storage);
   const current = isFailure(value) ? value : null;

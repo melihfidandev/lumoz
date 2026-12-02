@@ -22,7 +22,20 @@
     "retry": "Try again"
   },
   "gallery": {
-    "title": "My shots"
+    "title": "My shots",
+    "kicker": "Memory card",
+    "statShots": "Shots",
+    "statLooks": "Looks",
+    "statUsed": "Used",
+    "emptyTitle": "Your card is empty",
+    "emptyText": "Every shot you make lands here,\nready to save or share.",
+    "emptyCta": "Make your first shot",
+    "developing": "Developing",
+    "new": "New",
+    "refunded": "Refunded",
+    "shotLabel": "{{name}} shot, {{date}}",
+    "developingLabel": "{{name}}, developing, {{n}} percent",
+    "failedLabel": "{{name}}, didn't develop, credits refunded"
   },
   "credits": {
     "title": "Credits",
@@ -114,7 +127,9 @@
   "common": {
     "notNow": "Not now",
     "openSettings": "Open settings",
-    "close": "Close"
+    "close": "Close",
+    "ok": "OK",
+    "cancel": "Cancel"
   },
   "store": {
     "buyCredits": "Buy credits",
@@ -240,5 +255,47 @@
     "share": "Share",
     "tryAgain": "Try again, costs {{n}} credits",
     "anotherLook": "Same photo, another look"
+  },
+  "shot": {
+    "back": "Back to My shots",
+    "more": "More options",
+    "useAgain": "Use this look on a new photo",
+    "save": "Save {{name}} to favorites",
+    "unsave": "Remove {{name}} from favorites"
+  },
+  "shotMenu": {
+    "title": "Photo info",
+    "date": "Date",
+    "size": "Size",
+    "cost": "Cost",
+    "report": "Report this image",
+    "reportText": "Something offensive or wrong? Tell us.",
+    "delete": "Delete photo",
+    "deleteText": "Removed from My shots and our servers.",
+    "back": "Back to photo"
+  },
+  "report": {
+    "title": "Report this image",
+    "text": "Tell us what's wrong. Reports are private.",
+    "reason": "Reason",
+    "offensive": "Offensive or explicit",
+    "offensiveText": "Nudity, violence or hateful content",
+    "harmful": "Harmful or unsafe",
+    "harmfulText": "Could hurt someone or break the law",
+    "someones_photo": "Uses someone's photo",
+    "someones_photoText": "Without their permission",
+    "other": "Something else",
+    "otherText": "We will look into it",
+    "send": "Send report",
+    "failed": "Couldn't send the report. Check your connection and try again.",
+    "sentTitle": "Thanks for telling us",
+    "sentText": "Our team reviews every report, usually within a day.",
+    "deleteToo": "Delete this photo too"
+  },
+  "deleteShot": {
+    "title": "Delete this shot?",
+    "text": "It's removed from My shots and our servers. This can't be undone.",
+    "confirm": "Delete",
+    "failed": "Couldn't delete it. Check your connection and try again."
   }
 }

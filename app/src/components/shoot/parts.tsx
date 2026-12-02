@@ -39,14 +39,36 @@ export function SelectedLook({ effect }: { effect: Effect }) {
 }
 
 /** Dört köşe çerçeve işareti (vizör). */
-export function CornerBrackets({ color, inset, size, width = 2 }: { color: string; inset: number; size: number; width?: number }) {
+export function CornerBrackets({
+  color,
+  inset,
+  size,
+  width = 2,
+}: {
+  color: string;
+  inset: number;
+  size: number;
+  width?: number;
+}) {
   const base = { position: 'absolute' as const, width: size, height: size, borderColor: color };
   return (
     <>
-      <View pointerEvents="none" style={[base, { left: inset, top: inset, borderLeftWidth: width, borderTopWidth: width }]} />
-      <View pointerEvents="none" style={[base, { right: inset, top: inset, borderRightWidth: width, borderTopWidth: width }]} />
-      <View pointerEvents="none" style={[base, { left: inset, bottom: inset, borderLeftWidth: width, borderBottomWidth: width }]} />
-      <View pointerEvents="none" style={[base, { right: inset, bottom: inset, borderRightWidth: width, borderBottomWidth: width }]} />
+      <View
+        pointerEvents="none"
+        style={[base, { left: inset, top: inset, borderLeftWidth: width, borderTopWidth: width }]}
+      />
+      <View
+        pointerEvents="none"
+        style={[base, { right: inset, top: inset, borderRightWidth: width, borderTopWidth: width }]}
+      />
+      <View
+        pointerEvents="none"
+        style={[base, { left: inset, bottom: inset, borderLeftWidth: width, borderBottomWidth: width }]}
+      />
+      <View
+        pointerEvents="none"
+        style={[base, { right: inset, bottom: inset, borderRightWidth: width, borderBottomWidth: width }]}
+      />
     </>
   );
 }
@@ -69,10 +91,18 @@ export function GenerateButton({ cost, onPress, disabled, busy }: GenerateButton
       disabled={disabled || busy}
       accessibilityRole="button"
       accessibilityState={{ disabled, busy }}
-      accessibilityLabel={disabled ? t('shoot.generateDisabledLabel', { n: cost }) : t('shoot.generateLabel', { n: cost })}
-      style={({ pressed }) => [styles.generate, active ? styles.generateOn : styles.generateOff, pressed && styles.pressed]}
+      accessibilityLabel={
+        disabled ? t('shoot.generateDisabledLabel', { n: cost }) : t('shoot.generateLabel', { n: cost })
+      }
+      style={({ pressed }) => [
+        styles.generate,
+        active ? styles.generateOn : styles.generateOff,
+        pressed && styles.pressed,
+      ]}
     >
-      <Text style={[styles.generateText, { color: active ? colors.textOnLime : '#5A5A60' }]}>{upper(t('shoot.generate'))}</Text>
+      <Text style={[styles.generateText, { color: active ? colors.textOnLime : '#5A5A60' }]}>
+        {upper(t('shoot.generate'))}
+      </Text>
       <View style={styles.costBox}>
         {busy ? (
           <ActivityIndicator color={colors.lime} />
@@ -87,7 +117,19 @@ export function GenerateButton({ cost, onPress, disabled, busy }: GenerateButton
   );
 }
 
+/** "Film sıkıştı" ve galeri işleniyor kartındaki 3px yatay tarama çizgileri. */
+export function Stripes({ color = '#1A1A1D', count = 60 }: { color?: string; count?: number }) {
+  return (
+    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+      {Array.from({ length: count }, (_, i) => (
+        <View key={i} style={[styles.stripe, { top: i * 6 + 3, backgroundColor: color }]} />
+      ))}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  stripe: { position: 'absolute', left: 0, right: 0, height: 3 },
   pill: {
     height: 44,
     paddingHorizontal: 12,

@@ -1,13 +1,19 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { ListGroup, ListRow } from '@/components/ui/ListRow';
 import { Text } from '@/components/ui/Text';
 import { useCreditBalance } from '@/data/balance';
 import { queryKeys } from '@/data/keys';
-import { type DevAction, runDevAction, useNextShotFailure } from '@/lib/devTools';
-import { useUserId } from '@/lib/session';
+import { type DevAction, runDevAction, type SimulatedFailure, useNextShotFailure } from '@/lib/devTools';
+import { devHasPreviousAccount, devRestorePreviousAccount, devSwitchToNewGuest, useUserId } from '@/lib/session';
 import { setMockSubscriptionTier, type SubscriptionTier, useSubscriptionTier } from '@/lib/subscription';
+
+const NEXT_SHOT_LABEL: Record<SimulatedFailure, string> = {
+  content_filtered: 'REJECT',
+  model_error: 'ERROR',
+  slow: 'SLOW 40s',
+};
 
 /**
  * Profil › DEVELOPER. Sadece geliştirme sürümünde görünür (`__DEV__`).
@@ -20,6 +26,25 @@ export function DevToolsSection() {
   const tier = useSubscriptionTier();
   const [nextFailure, cycleNextFailure] = useNextShotFailure();
   const [busy, setBusy] = useState(false);
+  const [hasPrevious, setHasPrevious] = useState(false);
+
+  useEffect(() => {
+    void devHasPreviousAccount().then(setHasPrevious);
+  }, [userId]);
+
+  const switchAccount = async (restore: boolean) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (restore) await devRestorePreviousAccount();
+      else await devSwitchToNewGuest();
+    } catch (error) {
+      console.warn('[dev-tools] account', error);
+    } finally {
+      setHasPrevious(await devHasPreviousAccount());
+      setBusy(false);
+    }
+  };
 
   const run = async (action: DevAction, nextTier?: SubscriptionTier) => {
     if (busy) return;
@@ -44,11 +69,24 @@ export function DevToolsSection() {
         <ListRow label="+100 credits" value={credits} onPress={() => void run('add_credits')} />
         <ListRow label="Reset credits to 0" onPress={() => void run('reset_credits')} />
         <ListRow
-          label="Next shot fails"
-          value={nextFailure === 'content_filtered' ? 'REJECT' : nextFailure === 'model_error' ? 'ERROR' : 'OFF'}
+          label="Next shot"
+          value={nextFailure ? NEXT_SHOT_LABEL[nextFailure] : 'OFF'}
           onPress={cycleNextFailure}
           last
         />
+      </ListGroup>
+
+      <Text variant="label">Developer · account</Text>
+      <ListGroup>
+        <ListRow
+          label="New guest account"
+          value={userId ? userId.slice(0, 8) : '…'}
+          onPress={() => void switchAccount(false)}
+          last={!hasPrevious}
+        />
+        {hasPrevious ? (
+          <ListRow label="Back to previous account" onPress={() => void switchAccount(true)} last />
+        ) : null}
       </ListGroup>
 
       <Text variant="label">Developer · subscription</Text>

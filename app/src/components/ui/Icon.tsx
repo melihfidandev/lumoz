@@ -48,7 +48,9 @@ const icons = {
       <Circle cx={12} cy={13} r={4} />
     </>
   ),
-  wifiOff: () => <Path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.7-2.2M15 10.6a10 10 0 0 1 4 1.9M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18" />,
+  wifiOff: () => (
+    <Path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.7-2.2M15 10.6a10 10 0 0 1 4 1.9M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18" />
+  ),
   /** Seçim listesi tiki (ListRow) dışında kalan iki tasarım tiki. */
   tick: () => <Path d="M20 6 9 17l-5-5" />,
   tickBold: () => <Path d="m5 12 5 5 9-10" />,
@@ -75,6 +77,16 @@ const icons = {
     </>
   ),
   share: () => <Path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5" />,
+  trash: () => <Path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />,
+  flag: () => <Path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
+  /** "More options" (07b): üç nokta. */
+  more: () => (
+    <>
+      <Circle cx={5} cy={12} r={1} />
+      <Circle cx={12} cy={12} r={1} />
+      <Circle cx={19} cy={12} r={1} />
+    </>
+  ),
   download: () => <Path d="M12 3v12M7 10l5 5 5-5M5 21h14" />,
   /** Tekrar dene (saat yönünde). */
   retry: () => <Path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" />,
@@ -112,7 +124,14 @@ export function Icon({ name, color, size = 22, strokeWidth = 2, filled = false }
       } satisfies CommonPathProps);
 
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" {...stroke} accessibilityElementsHidden importantForAccessibility="no">
+    <Svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      {...stroke}
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+    >
       <Shape />
     </Svg>
   );

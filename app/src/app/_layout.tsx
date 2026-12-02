@@ -1,16 +1,16 @@
-import "@/i18n";
+import '@/i18n';
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
-import * as SplashScreen from "expo-splash-screen";
-import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useFonts } from 'expo-font';
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { useRealtimeSync } from "@/data/realtime";
-import { startSession } from "@/lib/session";
-import { colors, fontAssets } from "@/theme";
+import { useRealtimeSync } from '@/data/realtime';
+import { startSession } from '@/lib/session';
+import { colors, fontAssets } from '@/theme';
 
 // Fontlar yüklenene kadar splash ekranda kalsın (modül seviyesinde çağrılmalı).
 SplashScreen.preventAutoHideAsync();
@@ -54,21 +54,19 @@ export default function RootLayout() {
           <Stack.Screen
             name="camera"
             options={{
-              presentation: "fullScreenModal",
-              contentStyle: { backgroundColor: "#000" },
+              presentation: 'fullScreenModal',
+              contentStyle: { backgroundColor: '#000' },
             }}
           />
           <Stack.Screen name="shot/[id]" />
-          <Stack.Screen
-            name="edit/[id]"
-            options={{ presentation: "fullScreenModal" }}
-          />
+          <Stack.Screen name="shots/[id]" />
+          <Stack.Screen name="edit/[id]" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen
             name="new-shot"
             options={{
-              presentation: "formSheet",
+              presentation: 'formSheet',
               sheetGrabberVisible: true,
-              sheetAllowedDetents: "fitToContents",
+              sheetAllowedDetents: 'fitToContents',
               sheetCornerRadius: 28,
               contentStyle: { backgroundColor: colors.surface },
             }}
@@ -76,9 +74,9 @@ export default function RootLayout() {
           <Stack.Screen
             name="language"
             options={{
-              presentation: "formSheet",
+              presentation: 'formSheet',
               sheetGrabberVisible: true,
-              sheetAllowedDetents: "fitToContents",
+              sheetAllowedDetents: 'fitToContents',
             }}
           />
         </Stack>

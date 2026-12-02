@@ -1,3 +1,5 @@
+import { isAuthRetryableFetchError } from '@supabase/supabase-js';
+import * as SecureStore from 'expo-secure-store';
 import { AppState } from 'react-native';
 import { create } from 'zustand';
 
@@ -68,4 +70,44 @@ export function startSession(): void {
   AppState.addEventListener('change', (state) => {
     if (state === 'active' && useSessionStore.getState().userId === null) void ensureSessionOnce();
   });
+}
+
+// ---------------------------------------------------------------------------
+// SADECE GELİŞTİRME (Profil › Developer): ilk açılış hâllerini (boş galeri vb.) denemek için
+// geçici yeni misafir hesabına geçip eski hesaba dönmek. Eski hesabın yenileme anahtarı
+// Keychain'de saklanır.
+// DİKKAT: signOut KULLANILMAZ — scope 'local' bile sunucuda anahtarı iptal eder ve eski
+// hesaba bir daha dönülemez. Yeni oturum, saklanan oturumun üzerine yazılır.
+// ---------------------------------------------------------------------------
+
+const DEV_PREVIOUS_KEY = 'dev.previousRefreshToken';
+
+export async function devHasPreviousAccount(): Promise<boolean> {
+  return (await SecureStore.getItemAsync(DEV_PREVIOUS_KEY)) !== null;
+}
+
+export async function devSwitchToNewGuest(): Promise<void> {
+  const { data } = await supabase.auth.getSession();
+  // Zaten geçici hesaptaysak asıl hesabın anahtarını ezme.
+  if (data.session && !(await devHasPreviousAccount())) {
+    await SecureStore.setItemAsync(DEV_PREVIOUS_KEY, data.session.refresh_token);
+  }
+  const { error } = await supabase.auth.signInAnonymously();
+  if (error) throw error;
+  await supabase.realtime.setAuth();
+}
+
+export async function devRestorePreviousAccount(): Promise<void> {
+  const refreshToken = await SecureStore.getItemAsync(DEV_PREVIOUS_KEY);
+  if (!refreshToken) return;
+  const { error } = await supabase.auth.refreshSession({ refresh_token: refreshToken });
+  if (error) {
+    // Anahtar sunucuda geçersizse saklamanın anlamı yok; ağ hatasında sakla, tekrar denenir.
+    if (!isAuthRetryableFetchError(error)) await SecureStore.deleteItemAsync(DEV_PREVIOUS_KEY);
+    // Reddedilen yenileme o anki oturumu da siler; kullanıcı oturumsuz kalmasın.
+    if (getUserId() === null) await ensureSessionOnce();
+    throw error;
+  }
+  await supabase.realtime.setAuth();
+  await SecureStore.deleteItemAsync(DEV_PREVIOUS_KEY);
 }

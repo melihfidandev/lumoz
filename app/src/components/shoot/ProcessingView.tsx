@@ -1,80 +1,40 @@
-import { Image } from "expo-image";
-import { router } from "expo-router";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { type LayoutChangeEvent, StyleSheet, View } from "react-native";
-import Animated, {
-  Easing,
-  useAnimatedStyle,
-  useSharedValue,
-  withRepeat,
-  withTiming,
-} from "react-native-reanimated";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Image } from 'expo-image';
+import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Icon } from "@/components/ui/Icon";
-import { IconButton } from "@/components/ui/IconButton";
-import { Text } from "@/components/ui/Text";
-import type { Effect } from "@/data/effects";
-import { useSignedUrl } from "@/data/generation";
-import { upper } from "@/i18n";
-import { localized } from "@/lib/localized";
-import type { Generation } from "@/lib/shoot/generate";
-import { colors, fonts, space } from "@/theme";
+import { Icon } from '@/components/ui/Icon';
+import { IconButton } from '@/components/ui/IconButton';
+import { Text } from '@/components/ui/Text';
+import type { Effect } from '@/data/effects';
+import { privateImage, useSignedUrl } from '@/data/generation';
+import { upper } from '@/i18n';
+import { localized } from '@/lib/localized';
+import type { Generation } from '@/lib/shoot/generate';
+import { estimateProgress, useNow } from '@/lib/shoot/progress';
+import { colors, fonts, space } from '@/theme';
 
-import { CornerBrackets } from "./parts";
+import { CornerBrackets } from './parts';
 
-/** Bitmeden %95'te bekler; gerçek bitiş Realtime ile gelir. */
-const MAX_FAKE = 95;
-const STEPS = ["scan", "light", "look", "finish"] as const;
-
-/** Geçen süreye göre tahmini ilerleme (sağlayıcı yüzde vermiyor). */
-function useProgress(startedAt: string, estSeconds: number) {
-  const [percent, setPercent] = useState(0);
-  useEffect(() => {
-    const started = new Date(startedAt).getTime();
-    const update = () => {
-      const elapsed = (Date.now() - started) / 1000;
-      // Yavaşlayan eğri: tahmini sürede ~%80, sonra %95'e yaklaşır.
-      const value =
-        MAX_FAKE * (1 - Math.exp((-1.6 * elapsed) / Math.max(estSeconds, 1)));
-      setPercent(Math.round(value));
-    };
-    update();
-    const timer = setInterval(update, 250);
-    return () => clearInterval(timer);
-  }, [startedAt, estSeconds]);
-  return percent;
-}
+const STEPS = ['scan', 'light', 'look', 'finish'] as const;
 
 /** 05 · İşleniyor. Kullanıcı çıkabilir; çekim galeriye düşer. */
-export function ProcessingView({
-  generation,
-  effect,
-}: {
-  generation: Generation;
-  effect: Effect | undefined;
-}) {
+export function ProcessingView({ generation, effect }: { generation: Generation; effect: Effect | undefined }) {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { data: originalUrl } = useSignedUrl(
-    "originals",
-    generation.input_path,
-  );
+  const { data: originalUrl } = useSignedUrl('originals', generation.input_path);
   const est = effect?.est_seconds ?? 15;
-  const percent = useProgress(generation.created_at, est);
+  const now = useNow();
+  const percent = estimateProgress(generation.created_at, est, now);
   const stepIndex = Math.min(3, Math.floor(percent / 25));
 
   const [frameHeight, setFrameHeight] = useState(0);
   const scan = useSharedValue(0);
   useEffect(() => {
-    scan.set(
-      withRepeat(
-        withTiming(1, { duration: 2400, easing: Easing.inOut(Easing.quad) }),
-        -1,
-        true,
-      ),
-    );
+    scan.set(withRepeat(withTiming(1, { duration: 2400, easing: Easing.inOut(Easing.quad) }), -1, true));
   }, [scan]);
   const lineStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: scan.value * frameHeight }],
@@ -95,27 +55,18 @@ export function ProcessingView({
     >
       <View style={styles.header}>
         <View style={styles.headText}>
-          <Text style={styles.kicker}>● {upper(t("processing.kicker"))}</Text>
+          <Text style={styles.kicker}>● {upper(t('processing.kicker'))}</Text>
           <Text style={styles.title} accessibilityRole="header">
-            {upper(t("processing.title"))}
+            {upper(t('processing.title'))}
           </Text>
         </View>
-        <IconButton
-          icon="close"
-          onPress={() => router.back()}
-          accessibilityLabel={t("processing.leave")}
-        />
+        <IconButton icon="close" onPress={() => router.back()} accessibilityLabel={t('processing.leave')} />
       </View>
 
-      <View
-        style={styles.frame}
-        onLayout={(e: LayoutChangeEvent) =>
-          setFrameHeight(e.nativeEvent.layout.height)
-        }
-      >
+      <View style={styles.frame} onLayout={(e: LayoutChangeEvent) => setFrameHeight(e.nativeEvent.layout.height)}>
         {originalUrl ? (
           <Image
-            source={{ uri: originalUrl }}
+            source={privateImage('originals', generation.input_path, originalUrl)}
             style={StyleSheet.absoluteFill}
             contentFit="cover"
             transition={200}
@@ -132,15 +83,10 @@ export function ProcessingView({
 
       <View style={styles.status}>
         <View style={styles.lookBox}>
-          <Text style={styles.lookLabel}>{upper(t("processing.look"))}</Text>
-          <Text style={styles.lookName}>
-            {effect ? localized(effect.name, i18n.language) : ""}
-          </Text>
+          <Text style={styles.lookLabel}>{upper(t('processing.look'))}</Text>
+          <Text style={styles.lookName}>{effect ? localized(effect.name, i18n.language) : ''}</Text>
         </View>
-        <Text
-          style={styles.percent}
-          accessibilityLabel={t("processing.percentLabel", { n: percent })}
-        >
+        <Text style={styles.percent} accessibilityLabel={t('processing.percentLabel', { n: percent })}>
           {percent}
           <Text style={styles.percentSign}>%</Text>
         </Text>
@@ -154,14 +100,10 @@ export function ProcessingView({
           {STEPS.map((step, i) => {
             const done = i < stepIndex;
             const current = i === stepIndex;
-            const color = done
-              ? colors.lime
-              : current
-                ? colors.text
-                : "#8A8A90";
+            const color = done ? colors.lime : current ? colors.text : '#8A8A90';
             return (
               <Text key={step} style={[styles.step, { color }]}>
-                {done ? "✓ " : current ? "● " : ""}
+                {done ? '✓ ' : current ? '● ' : ''}
                 {upper(t(`processing.step_${step}`))}
               </Text>
             );
@@ -171,7 +113,7 @@ export function ProcessingView({
 
       <View style={styles.tip}>
         <Icon name="bolt" size={22} color={colors.lime} />
-        <Text style={styles.tipText}>{t("processing.tip", { n: est })}</Text>
+        <Text style={styles.tipText}>{t('processing.tip', { n: est })}</Text>
       </View>
     </View>
   );
@@ -185,9 +127,9 @@ const styles = StyleSheet.create({
     gap: 20,
   },
   header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
   },
   headText: { gap: 4 },
   kicker: {
@@ -208,20 +150,20 @@ const styles = StyleSheet.create({
     flex: 1,
     maxHeight: 360,
     borderRadius: 20,
-    overflow: "hidden",
+    overflow: 'hidden',
     borderWidth: 1,
     borderColor: colors.borderStrong,
-    backgroundColor: "#2A2A2E",
+    backgroundColor: '#2A2A2E',
   },
   developed: {
-    position: "absolute",
+    position: 'absolute',
     left: 0,
     right: 0,
     top: 0,
-    backgroundColor: "rgba(245,245,240,0.14)",
+    backgroundColor: 'rgba(245,245,240,0.14)',
   },
   line: {
-    position: "absolute",
+    position: 'absolute',
     left: 0,
     right: 0,
     top: -1.5,
@@ -230,11 +172,11 @@ const styles = StyleSheet.create({
     boxShadow: `0 0 18px ${colors.lime}`,
   },
   rec: {
-    position: "absolute",
+    position: 'absolute',
     left: 40,
     top: 16,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 6,
   },
   recDot: {
@@ -250,9 +192,9 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   status: {
-    flexDirection: "row",
-    alignItems: "flex-end",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
   },
   lookBox: { gap: 4 },
   lookLabel: {
@@ -280,10 +222,10 @@ const styles = StyleSheet.create({
     height: 10,
     borderRadius: 5,
     backgroundColor: colors.surfaceMuted,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
-  barFill: { height: "100%", borderRadius: 5, backgroundColor: colors.lime },
-  steps: { flexDirection: "row", justifyContent: "space-between" },
+  barFill: { height: '100%', borderRadius: 5, backgroundColor: colors.lime },
+  steps: { flexDirection: 'row', justifyContent: 'space-between' },
   step: {
     fontFamily: fonts.label,
     fontSize: 13,
@@ -291,9 +233,9 @@ const styles = StyleSheet.create({
     letterSpacing: 0.78,
   },
   tip: {
-    marginTop: "auto",
-    flexDirection: "row",
-    alignItems: "center",
+    marginTop: 'auto',
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 12,
     paddingVertical: 14,
     paddingHorizontal: 16,

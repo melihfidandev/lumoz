@@ -20,13 +20,14 @@ type Generation = {
   created_at: string;
 };
 
-// Geliştirici menüsünden "sonraki çekim başarısız" (sadece lumoz-dev'de geçerli).
-const SIMULATED_FAILURES = ['content_filtered', 'model_error'] as const;
-type SimulatedFailure = (typeof SIMULATED_FAILURES)[number];
+// Geliştirici menüsünden "sonraki çekim": başarısız (05c/05b) ya da yavaş (işleniyor
+// hâllerini denemek için). Sadece lumoz-dev'de geçerli.
+const SIMULATIONS = ['content_filtered', 'model_error', 'slow'] as const;
+type Simulation = (typeof SIMULATIONS)[number];
 
-function parseSimulate(value: unknown): SimulatedFailure | null {
+function parseSimulate(value: unknown): Simulation | null {
   if (!devToolsEnabled) return null;
-  return SIMULATED_FAILURES.find((f) => f === value) ?? null;
+  return SIMULATIONS.find((f) => f === value) ?? null;
 }
 
 const STATUS_BY_DB_ERROR: Record<string, number> = {
@@ -39,7 +40,7 @@ const STATUS_BY_DB_ERROR: Record<string, number> = {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function runProvider(gen: Generation, simulate: SimulatedFailure | null): Promise<void> {
+async function runProvider(gen: Generation, simulate: Simulation | null): Promise<void> {
   try {
     const { data: secret, error: secretError } = await admin
       .from('effect_secrets')
@@ -56,9 +57,9 @@ async function runProvider(gen: Generation, simulate: SimulatedFailure | null): 
     if (marked.error) throw new Error(dbErrorCode(marked.error));
 
     // Gerçek model süresini taklit et.
-    await sleep(8000);
+    await sleep(simulate === 'slow' ? 40_000 : 8000);
 
-    if (simulate) {
+    if (simulate && simulate !== 'slow') {
       await admin.rpc('fail_generation', { p_generation_id: gen.id, p_error_code: simulate });
       return;
     }
