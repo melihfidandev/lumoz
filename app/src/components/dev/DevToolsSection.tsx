@@ -3,11 +3,13 @@ import { useEffect, useState } from 'react';
 
 import { ListGroup, ListRow } from '@/components/ui/ListRow';
 import { Text } from '@/components/ui/Text';
+import { useDevAppGate } from '@/data/appConfig';
 import { useCreditBalance } from '@/data/balance';
 import { queryKeys } from '@/data/keys';
 import { type DevAction, runDevAction, type SimulatedFailure, useNextShotFailure } from '@/lib/devTools';
 import { devDisconnectAccount, useLinkedProvider } from '@/lib/account';
 import { devHasPreviousAccount, devRestorePreviousAccount, devSwitchToNewGuest, useUserId } from '@/lib/session';
+import { storage, StorageKeys } from '@/lib/storage';
 import { useNextPurchaseResult } from '@/lib/store';
 import { type PlanTier, setMockSubscription, useIntroEligible, useSubscription } from '@/lib/subscription';
 
@@ -31,6 +33,7 @@ export function DevToolsSection() {
   const [nextFailure, cycleNextFailure] = useNextShotFailure();
   const [busy, setBusy] = useState(false);
   const provider = useLinkedProvider();
+  const [appGate, cycleAppGate] = useDevAppGate();
   const [hasPrevious, setHasPrevious] = useState(false);
 
   useEffect(() => {
@@ -115,6 +118,25 @@ export function DevToolsSection() {
           label="Next purchase"
           value={nextPurchase === 'cancel' ? 'CANCEL' : nextPurchase === 'fail' ? 'FAIL' : 'OK'}
           onPress={cycleNextPurchase}
+          last
+        />
+      </ListGroup>
+
+      <Text variant="label">Developer · system</Text>
+      <ListGroup>
+        <ListRow
+          label="Replay first launch"
+          value="01 → 10d"
+          onPress={() => {
+            // Onboarding'i ve sessiz Gold kontrolünü baştan oynat (abonelik varsa 10d çıkar).
+            storage.remove(StorageKeys.goldChecked);
+            storage.remove(StorageKeys.onboardingDone);
+          }}
+        />
+        <ListRow
+          label="App gate (local)"
+          value={appGate === 'update' ? 'UPDATE 11a' : appGate === 'maintenance' ? 'MAINTENANCE 11b' : 'OFF'}
+          onPress={cycleAppGate}
           last
         />
       </ListGroup>

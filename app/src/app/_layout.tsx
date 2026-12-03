@@ -5,11 +5,16 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useMMKVBoolean } from 'react-native-mmkv';
 
+import { FirstLaunchGoldCheck } from '@/components/sheets/WelcomeBackSheet';
+import { ForceUpdateScreen, MaintenanceScreen } from '@/components/system/GateScreens';
+import { useAppGate } from '@/data/appConfig';
 import { useRealtimeSync } from '@/data/realtime';
 import { startSession } from '@/lib/session';
+import { storage, StorageKeys } from '@/lib/storage';
 import { colors, fontAssets } from '@/theme';
 
 // Fontlar yüklenene kadar splash ekranda kalsın (modül seviyesinde çağrılmalı).
@@ -26,9 +31,30 @@ function RealtimeSync() {
   return null;
 }
 
+/** 11a/11b cevabı en fazla bu kadar beklenir; gelmezse uygulama açılır (internet yok vb.). */
+const GATE_WAIT_MS = 3000;
+
 export default function RootLayout() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.black }}>
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    </GestureHandlerRootView>
+  );
+}
+
+function App() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
-  const ready = fontsLoaded || fontError !== null;
+  const gate = useAppGate();
+  const [waited, setWaited] = useState(false);
+  const [onboarded] = useMMKVBoolean(StorageKeys.onboardingDone, storage);
+  const ready = (fontsLoaded || fontError !== null) && (gate.settled || waited);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setWaited(true), GATE_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (ready) SplashScreen.hide();
@@ -36,17 +62,36 @@ export default function RootLayout() {
 
   if (!ready) return null;
 
-  return (
-    <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.black }}>
-      <QueryClientProvider client={queryClient}>
-        <RealtimeSync />
+  // 11a / 11b tam ekran, kapanmaz: uygulamanın yerine geçer.
+  if (gate.gate !== null) {
+    return (
+      <>
         <StatusBar style="light" />
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: colors.black },
-          }}
-        >
+        {gate.gate === 'update' ? (
+          <ForceUpdateScreen config={gate.config} />
+        ) : (
+          <MaintenanceScreen config={gate.config} checking={gate.checking} onRetry={gate.retry} />
+        )}
+      </>
+    );
+  }
+
+  const done = onboarded === true;
+  return (
+    <>
+      <RealtimeSync />
+      <StatusBar style="light" />
+      {done ? <FirstLaunchGoldCheck /> : null}
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.black },
+        }}
+      >
+        <Stack.Protected guard={!done}>
+          <Stack.Screen name="onboarding" options={{ animation: 'fade', gestureEnabled: false }} />
+        </Stack.Protected>
+        <Stack.Protected guard={done}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="looks" />
           <Stack.Screen name="effect/[slug]" />
@@ -83,8 +128,8 @@ export default function RootLayout() {
               sheetAllowedDetents: 'fitToContents',
             }}
           />
-        </Stack>
-      </QueryClientProvider>
-    </GestureHandlerRootView>
+        </Stack.Protected>
+      </Stack>
+    </>
   );
 }

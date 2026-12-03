@@ -12,7 +12,7 @@ import { CornerBrackets } from '@/components/shoot/parts';
 import { Icon } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
 import { useCatalog } from '@/data/effects';
-import { upper } from '@/i18n';
+import { upper, upperName } from '@/i18n';
 import { localized } from '@/lib/localized';
 import { useShootDraft } from '@/lib/shoot/draft';
 import { pickFromLibrary } from '@/lib/shoot/pick';
@@ -173,7 +173,7 @@ function Viewfinder({ onLibrary }: { onLibrary: () => void }) {
           {effect ? (
             <View style={styles.lookPill}>
               <View style={styles.lookDot} />
-              <Text style={styles.lookText}>{upper(localized(effect.name, i18n.language))}</Text>
+              <Text style={styles.lookText}>{upperName(localized(effect.name, i18n.language))}</Text>
             </View>
           ) : null}
           <RoundButton
@@ -193,7 +193,12 @@ function Viewfinder({ onLibrary }: { onLibrary: () => void }) {
       </View>
 
       <View style={[styles.controls, { bottom: Math.max(insets.bottom, 20) + 20 }]}>
-        <Pressable onPress={onLibrary} accessibilityRole="button" accessibilityLabel={t('camera.openLibrary')} style={styles.library}>
+        <Pressable
+          onPress={onLibrary}
+          accessibilityRole="button"
+          accessibilityLabel={t('camera.openLibrary')}
+          style={styles.library}
+        >
           {draft ? <Image source={{ uri: draft.uri }} style={styles.libraryImage} contentFit="cover" /> : null}
           <View style={styles.libraryBadge}>
             <Icon name="gallery" size={12} color={colors.text} />
@@ -224,7 +229,13 @@ function Viewfinder({ onLibrary }: { onLibrary: () => void }) {
   );
 }
 
-function RoundButton(props: { icon: 'close' | 'bolt'; label: string; onPress: () => void; color?: string; selected?: boolean }) {
+function RoundButton(props: {
+  icon: 'close' | 'bolt';
+  label: string;
+  onPress: () => void;
+  color?: string;
+  selected?: boolean;
+}) {
   return (
     <Pressable
       onPress={props.onPress}
@@ -255,7 +266,14 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 28,
     backgroundColor: '#1A1A1A',
   },
-  topBar: { position: 'absolute', left: 20, right: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  topBar: {
+    position: 'absolute',
+    left: 20,
+    right: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
   round: {
     width: 44,
     height: 44,
@@ -279,7 +297,14 @@ const styles = StyleSheet.create({
   countdownText: { fontFamily: fonts.heading, fontSize: 120, lineHeight: 130, color: colors.cream },
   modes: { marginTop: 16, flexDirection: 'row', justifyContent: 'center', gap: 22 },
   mode: { fontFamily: fonts.label, fontSize: 13, lineHeight: 15, letterSpacing: 1.56 },
-  controls: { position: 'absolute', left: 32, right: 32, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  controls: {
+    position: 'absolute',
+    left: 32,
+    right: 32,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
   library: {
     width: 52,
     height: 52,

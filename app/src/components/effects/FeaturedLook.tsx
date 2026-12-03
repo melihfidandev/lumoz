@@ -6,7 +6,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Icon } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
 import type { Effect } from '@/data/effects';
-import { upper } from '@/i18n';
+import { upper, upperName } from '@/i18n';
 import { localized } from '@/lib/localized';
 import { colors, fonts } from '@/theme';
 
@@ -18,7 +18,7 @@ export function FeaturedLook({ effect }: { effect: Effect }) {
   const name = localized(effect.name, i18n.language);
   const tagline = localized(effect.tagline, i18n.language);
   // Tasarımda her kelime ayrı satırda: POCKET / FLASH
-  const stackedName = upper(name).split(' ').join('\n');
+  const stackedName = upperName(name).split(' ').join('\n');
 
   return (
     <Pressable

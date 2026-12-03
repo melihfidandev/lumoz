@@ -10,7 +10,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
 import { type Catalog, type Effect } from '@/data/effects';
 import { useSignedUrl } from '@/data/generation';
-import { upper } from '@/i18n';
+import { upper, upperName } from '@/i18n';
 import { parseAdjustments } from '@/lib/edit/adjustments';
 import { localized } from '@/lib/localized';
 import { useShootDraft } from '@/lib/shoot/draft';
@@ -96,7 +96,7 @@ export function ResultView({
         {!ready ? <ActivityIndicator style={StyleSheet.absoluteFill} color={colors.lime} /> : null}
         <View style={styles.photoTag}>
           <Text style={styles.photoTagText}>
-            {upper(name)} · {t('effect.outputValue')}
+            {upperName(name)} · {t('effect.outputValue')}
           </Text>
         </View>
       </View>

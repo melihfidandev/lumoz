@@ -488,5 +488,49 @@
     "includedLooks": "Every look, including new drops",
     "manage": "Manage subscription",
     "footnote": "Opens your App Store settings. Unused weekly credits don't roll over.\nCredits from packs and codes never expire."
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "continue": "Continue",
+    "start": "Start exploring",
+    "step": "Step {{n}} / 02",
+    "stepLabel": "Step {{n}} of {{total}}",
+    "title1": "Same face.\nNew light.",
+    "text1": "Pick a look, drop in a selfie and Lumoz relights it in seconds. You still look like you.",
+    "title2": "Pick a look.\nWe do the rest.",
+    "text2": "Flash, film, golden light, old digicams. New looks drop every week.",
+    "before": "Before · your selfie",
+    "after": "After · Golden Hour",
+    "artBeforeAfter": "Your selfie before, and after with the Golden Hour look",
+    "artLooks": "Four looks: Pocket Flash, Golden Hour, Red Room and 2003 Digicam",
+    "looks": {
+      "pocketFlash": "Pocket Flash",
+      "goldenHour": "Golden Hour",
+      "redRoom": "Red Room",
+      "digicam": "2003 Digicam"
+    }
+  },
+  "gate": {
+    "updateKicker": "Update required",
+    "updateTitle": "Time for an\nupdate",
+    "updateText": "This version of Lumoz is too old to keep running. Update to keep shooting, your shots and credits are safe.",
+    "yourVersion": "You · {{v}}",
+    "newVersion": "New · {{v}}",
+    "updateNow": "Update now",
+    "maintenanceKicker": "Back soon",
+    "maintenanceTitle": "We're tuning\nthe lab",
+    "maintenanceText": "Lumoz is getting a quick upgrade. Your shots and credits are safe and waiting.",
+    "backIn": "Back in about",
+    "minutes": "{{n}} min",
+    "hours": "{{n}} hr",
+    "tryAgain": "Try again"
+  },
+  "welcomeBack": {
+    "title": "Welcome back",
+    "text": "We found your {{plan}} plan on this {{account}}.",
+    "appleId": "Apple ID",
+    "googleAccount": "Google account",
+    "weekLabel": "This week: {{n}} credits",
+    "note": "Shots from your old phone stay there unless you connected Apple or Google."
   }
 }

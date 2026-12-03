@@ -488,5 +488,49 @@
     "includedLooks": "Yeniler dahil tüm görünümler",
     "manage": "Aboneliği yönet",
     "footnote": "App Store ayarlarını açar. Kullanılmayan haftalık kredi devretmez.\nPaket ve kod kredilerinin süresi dolmaz."
+  },
+  "onboarding": {
+    "skip": "Geç",
+    "continue": "Devam",
+    "start": "Keşfetmeye başla",
+    "step": "Adım {{n}} / 02",
+    "stepLabel": "Adım {{n}} / {{total}}",
+    "title1": "Aynı yüz.\nYeni ışık.",
+    "text1": "Bir görünüm seç, selfie'ni ekle; Lumoz saniyeler içinde ışığını yeniden kursun. Yine sen gibi görünürsün.",
+    "title2": "Görünümü seç.\nGerisi bizde.",
+    "text2": "Flaş, film, altın ışık, eski dijital makineler. Her hafta yeni görünümler geliyor.",
+    "before": "Önce · selfie'n",
+    "after": "Sonra · Golden Hour",
+    "artBeforeAfter": "Önce selfie'n, sonra Golden Hour görünümüyle",
+    "artLooks": "Dört görünüm: Pocket Flash, Golden Hour, Red Room ve 2003 Digicam",
+    "looks": {
+      "pocketFlash": "Pocket Flash",
+      "goldenHour": "Golden Hour",
+      "redRoom": "Red Room",
+      "digicam": "2003 Digicam"
+    }
+  },
+  "gate": {
+    "updateKicker": "Güncelleme gerekli",
+    "updateTitle": "Güncelleme\nzamanı",
+    "updateText": "Lumoz'un bu sürümü artık çalışmıyor. Çekmeye devam etmek için güncelle; fotoğrafların ve kredilerin güvende.",
+    "yourVersion": "Sende · {{v}}",
+    "newVersion": "Yeni · {{v}}",
+    "updateNow": "Şimdi güncelle",
+    "maintenanceKicker": "Birazdan dönüyoruz",
+    "maintenanceTitle": "Laboratuvarı\nayarlıyoruz",
+    "maintenanceText": "Lumoz kısa bir bakımda. Fotoğrafların ve kredilerin güvende, seni bekliyor.",
+    "backIn": "Tahmini dönüş:",
+    "minutes": "{{n}} dk",
+    "hours": "{{n}} sa",
+    "tryAgain": "Tekrar dene"
+  },
+  "welcomeBack": {
+    "title": "Tekrar hoş geldin",
+    "text": "Bu {{account}} üzerinde {{plan}} planını bulduk.",
+    "appleId": "Apple kimliği",
+    "googleAccount": "Google hesabı",
+    "weekLabel": "Bu hafta: {{n}} kredi",
+    "note": "Eski telefonundaki fotoğraflar, Apple ya da Google bağlamadıysan orada kalır."
   }
 }

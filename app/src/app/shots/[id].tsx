@@ -28,7 +28,7 @@ import { type Effect, useCatalog } from '@/data/effects';
 import { reportShot, type Shot, useDeleteShot, useGallery } from '@/data/gallery';
 import { useGeneration, useSignedUrl } from '@/data/generation';
 import { useMyShotStats } from '@/data/myShots';
-import { upper } from '@/i18n';
+import { upperName } from '@/i18n';
 import { parseAdjustments } from '@/lib/edit/adjustments';
 import { localized } from '@/lib/localized';
 import { useShootDraft } from '@/lib/shoot/draft';
@@ -109,7 +109,7 @@ export default function ShotDetailScreen() {
         <View style={styles.titleBox} accessible accessibilityRole="header">
           <Text style={styles.counter}>{current ? `${index + 1} / ${total}` : ''}</Text>
           <Text style={styles.title} numberOfLines={1}>
-            {upper(name)}
+            {upperName(name)}
           </Text>
         </View>
         <IconButton icon="more" onPress={() => setSheet('menu')} accessibilityLabel={t('shot.more')} />

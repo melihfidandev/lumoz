@@ -136,7 +136,8 @@ type AlertHeaderProps = {
   iconColor: string;
   iconFilled?: boolean;
   /** İkon kutusunun sağ üstündeki yuvarlak rozet ("0", "!"). */
-  badge?: { text: string; background: string };
+  /** Köşe rozeti: tek karakter daire, `pill` ise yazılı hap (10d "GOLD"). */
+  badge?: { text: string; background: string; pill?: boolean };
   title: string;
   text: string;
   titleSize?: 22 | 24;
@@ -149,8 +150,8 @@ export function AlertHeader({ icon, iconColor, iconFilled, badge, title, text, t
       <View style={styles.iconBox}>
         <Icon name={icon} size={26} color={iconColor} filled={iconFilled} />
         {badge ? (
-          <View style={[styles.badge, { backgroundColor: badge.background }]}>
-            <Text style={styles.badgeText}>{badge.text}</Text>
+          <View style={[badge.pill ? styles.pill : styles.badge, { backgroundColor: badge.background }]}>
+            <Text style={badge.pill ? styles.pillText : styles.badgeText}>{badge.text}</Text>
           </View>
         ) : null}
       </View>
@@ -207,6 +208,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  pill: { position: 'absolute', right: -8, top: -7, paddingVertical: 2, paddingHorizontal: 5, borderRadius: 5 },
+  pillText: { fontFamily: fonts.label, fontSize: 10, lineHeight: 12, letterSpacing: 0.8, color: colors.black },
   badgeText: {
     fontFamily: fonts.label,
     fontSize: 14,

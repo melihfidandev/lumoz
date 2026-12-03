@@ -15,7 +15,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { type Effect, useCatalog } from '@/data/effects';
-import { upper } from '@/i18n';
+import { upper, upperName } from '@/i18n';
 import { localized } from '@/lib/localized';
 import { colors, fonts, space } from '@/theme';
 
@@ -78,7 +78,7 @@ function Detail({ effect, back }: { effect: Effect; back: ReactNode }) {
         <View style={styles.titleBox}>
           {series ? <Text style={styles.series}>{upper(series)}</Text> : null}
           <Text style={styles.name} numberOfLines={1} accessibilityRole="header">
-            {upper(localized(effect.name, lang))}
+            {upperName(localized(effect.name, lang))}
           </Text>
         </View>
         <IconButton

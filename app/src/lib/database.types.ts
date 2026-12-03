@@ -11,8 +11,11 @@ export type Database = {
       app_config: {
         Row: {
           id: boolean;
+          latest_app_version_android: string | null;
+          latest_app_version_ios: string | null;
           maintenance_message: Json | null;
           maintenance_mode: boolean;
+          maintenance_until: string | null;
           min_app_version_android: string;
           min_app_version_ios: string;
           updated_at: string;
@@ -20,19 +23,44 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           id?: boolean;
+          latest_app_version_android?: string | null;
+          latest_app_version_ios?: string | null;
           maintenance_message?: Json | null;
           maintenance_mode?: boolean;
+          maintenance_until?: string | null;
           min_app_version_android?: string;
           min_app_version_ios?: string;
           updated_at?: string;
         };
         Update: {
           id?: boolean;
+          latest_app_version_android?: string | null;
+          latest_app_version_ios?: string | null;
           maintenance_message?: Json | null;
           maintenance_mode?: boolean;
+          maintenance_until?: string | null;
           min_app_version_android?: string;
           min_app_version_ios?: string;
           updated_at?: string;
+        };
+        Relationships: [];
+      };
+      code_attempts: {
+        Row: {
+          created_at: string;
+          id: number;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: never;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: never;
+          user_id?: string;
         };
         Relationships: [];
       };

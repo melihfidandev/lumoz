@@ -156,6 +156,20 @@ const icons = {
       <Path d="M12 7v5l3 2" />
     </>
   ),
+  /** 11a güncelleme. */
+  arrowUpCircle: () => (
+    <>
+      <Circle cx={12} cy={12} r={9} />
+      <Path d="M12 16V8M8.5 11.5 12 8l3.5 3.5" />
+    </>
+  ),
+  /** 11b bakım. */
+  wrench: () => (
+    <>
+      <Path d="M14.7 6.3a4 4 0 0 0 5 5l-8.4 8.4a2.1 2.1 0 0 1-3-3z" />
+      <Path d="M14.7 6.3 17 4l3 3-2.3 2.3" />
+    </>
+  ),
   /** Hesap silme (10c). */
   userX: () => (
     <>

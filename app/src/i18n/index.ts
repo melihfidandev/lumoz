@@ -43,9 +43,7 @@ export function currentLanguage(): Language {
 }
 
 i18n.use(initReactI18next).init({
-  resources: Object.fromEntries(
-    Object.entries(languages).map(([code, l]) => [code, { translation: l.resources }]),
-  ),
+  resources: Object.fromEntries(Object.entries(languages).map(([code, l]) => [code, { translation: l.resources }])),
   lng: detectLanguage(),
   fallbackLng: fallback,
   interpolation: { escapeValue: false },
@@ -65,6 +63,14 @@ export function setLanguage(code: Language | null) {
  */
 export function upper(text: string, lang: string = i18n.language) {
   return text.toLocaleUpperCase(lang);
+}
+
+/**
+ * Görünüm (efekt) adları marka adıdır ve her dilde aynı yazılır ("2003 Digicam"): Türkçe
+ * kuralıyla "DİGİCAM" olmasın diye İngilizce büyük harf.
+ */
+export function upperName(name: string) {
+  return name.toLocaleUpperCase('en');
 }
 
 export default i18n;
