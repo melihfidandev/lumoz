@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -22,9 +22,12 @@ import { colors, fonts } from '@/theme';
 /**
  * 08b · Modal paywall (rozet, GO GOLD, Profil). Ücretsiz: plan seçimi + START GOLD;
  * teklife uygun değilse "first week" yazılmaz (08b-3). Abone: haftalık kredi + Gold Max'e
- * yükseltme (08b-2). Plan alınınca 08c, paket alınınca panel kapanır.
+ * yükseltme (08b-2). Plan alınınca 08c, paket alınınca panel kapanır. 04c'den açıldıysa
+ * (`resume=1`) her alımda kapanır ve çekim kaldığı yerden devam eder.
  */
 export default function PaywallScreen() {
+  // 04c'den gelindiyse satın alınca 08c gösterilmez: geri dönülür, üretim kendiliğinden başlar.
+  const { resume } = useLocalSearchParams<{ resume?: string }>();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const balance = useCreditBalance();
@@ -35,7 +38,8 @@ export default function PaywallScreen() {
   const [restoreResult, setRestoreResult] = useState<RestoreResult | null>(null);
 
   const purchase = usePurchase((request: PurchaseRequest) => {
-    if (request.kind === 'plan') router.replace({ pathname: '/gold-welcome', params: { tier: request.tier } });
+    if (request.kind === 'plan' && resume !== '1')
+      router.replace({ pathname: '/gold-welcome', params: { tier: request.tier } });
     else router.back();
   });
   const busy = purchase.pending !== null || restoring;

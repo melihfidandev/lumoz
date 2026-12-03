@@ -67,6 +67,14 @@ async function mockPaymentSheet(): Promise<PurchaseOutcome> {
   return value === 'cancel' ? 'cancelled' : 'purchased';
 }
 
+let completedPurchases = 0;
+
+/**
+ * Bu oturumda biten satın alma sayısı. Paywall'a gidip dönen ekran, sayının artıp artmadığına
+ * bakarak işine (ör. 04c'den sonra üretim) kendiliğinden devam eder.
+ */
+export const purchaseCount = () => completedPurchases;
+
 /**
  * GEÇİCİ taklit satın alma (sadece lumoz-dev'de çalışır). Gerçeği: RevenueCat → webhook → kredi.
  * Bakiye Realtime ile güncellenir.
@@ -75,6 +83,7 @@ export async function purchasePack(pack: CreditPack): Promise<PurchaseOutcome> {
   const outcome = await mockPaymentSheet();
   if (outcome === 'purchased') {
     await runDevAction(pack.credits === 30 ? 'buy_pack_30' : pack.credits === 80 ? 'buy_pack_80' : 'buy_pack_200');
+    completedPurchases += 1;
   }
   return outcome;
 }
@@ -86,6 +95,7 @@ export async function purchasePlan(tier: PlanTier): Promise<PurchaseOutcome> {
     await runDevAction(tier === 'gold' ? 'set_gold' : 'set_gold_max');
     setMockSubscription(tier);
     markIntroUsed();
+    completedPurchases += 1;
   }
   return outcome;
 }

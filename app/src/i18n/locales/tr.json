@@ -186,7 +186,8 @@
     "perWeek": "{{price}}/hafta",
     "refillsIn": "{{plan}} · dolum",
     "onDay": "{{day}}",
-    "refillLabel": "{{plan}} {{when}} sonra dolar: {{day}} günü {{n}} kredi"
+    "refillLabel": "{{plan}} {{when}} sonra dolar: {{day}} günü {{n}} kredi",
+    "goGoldHint": "Gold planlarını açar"
   },
   "saveDenied": {
     "title": "Henüz kaydedilemiyor",

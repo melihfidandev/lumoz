@@ -186,7 +186,8 @@
     "perWeek": "{{price}}/wk",
     "refillsIn": "{{plan}} · refills in",
     "onDay": "on {{day}}",
-    "refillLabel": "{{plan}} refills in {{when}}: {{n}} credits on {{day}}"
+    "refillLabel": "{{plan}} refills in {{when}}: {{n}} credits on {{day}}",
+    "goGoldHint": "Opens Gold plans"
   },
   "saveDenied": {
     "title": "Can't save yet",

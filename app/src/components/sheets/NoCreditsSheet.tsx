@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { BuyCredits } from '@/components/BuyCredits';
 import { PurchaseFailedContent } from '@/components/sheets/PurchaseSheets';
@@ -23,6 +23,8 @@ type NoCreditsSheetProps = {
   subCredits: number;
   /** Satın alma bitti: panel kapanır, çağıran üretimi kendiliğinden başlatır (KARARLAR §5). */
   onPurchased: () => void;
+  /** GO GOLD: abonelik koşulları paywall'da gösterilir (Apple 3.1.2), oradan dönülünce devam. */
+  onGoGold: () => void;
 };
 
 /**
@@ -30,7 +32,15 @@ type NoCreditsSheetProps = {
  * 04c-2: abonede GO GOLD yerine dolum kartı · 04c-3: teklif kullanılmışsa "first week" yok.
  * Satın alma hatasında aynı panelin içeriği 10f olur.
  */
-export function NoCreditsSheet({ open, onClose, cost, balance, subCredits, onPurchased }: NoCreditsSheetProps) {
+export function NoCreditsSheet({
+  open,
+  onClose,
+  cost,
+  balance,
+  subCredits,
+  onPurchased,
+  onGoGold,
+}: NoCreditsSheetProps) {
   const { t } = useTranslation();
   const { tier, renewsAt } = useSubscription();
   const [introEligible] = useIntroEligible();
@@ -70,12 +80,7 @@ export function NoCreditsSheet({ open, onClose, cost, balance, subCredits, onPur
           {subscribed ? (
             <RefillCard tier={tier} renewsAt={renewsAt} plan={plan} />
           ) : (
-            <GoGoldOffer
-              introEligible={introEligible}
-              busy={purchase.pending?.kind === 'plan'}
-              disabled={busy}
-              onPress={() => purchase.buy({ kind: 'plan', tier: 'gold' })}
-            />
+            <GoGoldOffer introEligible={introEligible} disabled={busy} onPress={onGoGold} />
           )}
 
           <BuyCredits
@@ -91,10 +96,10 @@ export function NoCreditsSheet({ open, onClose, cost, balance, subCredits, onPur
   );
 }
 
-type GoGoldOfferProps = { introEligible: boolean; busy: boolean; disabled: boolean; onPress: () => void };
+type GoGoldOfferProps = { introEligible: boolean; disabled: boolean; onPress: () => void };
 
-/** 04c / 04c-3 · GO GOLD kartı: basınca doğrudan abonelik ödemesi. */
-function GoGoldOffer({ introEligible, busy, disabled, onPress }: GoGoldOfferProps) {
+/** 04c / 04c-3 · GO GOLD kartı → 08b paywall (plan koşulları orada). */
+function GoGoldOffer({ introEligible, disabled, onPress }: GoGoldOfferProps) {
   const { t } = useTranslation();
   const gold = plans.gold;
   const intro = introEligible ? gold.introPrice : null;
@@ -107,14 +112,11 @@ function GoGoldOffer({ introEligible, busy, disabled, onPress }: GoGoldOfferProp
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${t('noCredits.goGold')}. ${title}. ${left}, ${right}`}
+      accessibilityHint={t('noCredits.goGoldHint')}
       style={({ pressed }) => [styles.gold, pressed && styles.dim]}
     >
       <View style={styles.bestValue}>
-        {busy ? (
-          <ActivityIndicator size="small" color={colors.lime} />
-        ) : (
-          <Text style={styles.bestValueText}>{upper(t('noCredits.bestValue'))}</Text>
-        )}
+        <Text style={styles.bestValueText}>{upper(t('noCredits.bestValue'))}</Text>
       </View>
       <Text style={styles.goldKicker}>{upper(t('noCredits.goGold'))}</Text>
       <Text style={styles.goldTitle}>{title}</Text>
@@ -162,8 +164,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: 14,
     top: 14,
-    minWidth: 40,
-    alignItems: 'center',
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 6,

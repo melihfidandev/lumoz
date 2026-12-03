@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useRef, useState } from 'react';
 
 import { NoCreditsSheet } from '@/components/sheets/NoCreditsSheet';
 import { OfflineSheet } from '@/components/sheets/OfflineSheet';
@@ -9,6 +9,7 @@ import { useCreditBalance } from '@/data/balance';
 import { queryKeys } from '@/data/keys';
 import type { Effect } from '@/data/effects';
 import { getUserId } from '@/lib/session';
+import { purchaseCount } from '@/lib/store';
 import { type DraftPhoto, useShootDraft } from '@/lib/shoot/draft';
 import { startGeneration } from '@/lib/shoot/generate';
 import { uploadOriginal } from '@/lib/shoot/upload';
@@ -29,6 +30,8 @@ export function useStartShot() {
   const [failed, setFailed] = useState(false);
   const [sheet, setSheet] = useState<Sheet>('none');
   const [pending, setPending] = useState<Pending | null>(null);
+  // 04c → paywall'a gidildiğinde o anki satın alma sayısı; dönüşte artmışsa çekim sürer.
+  const paywallMark = useRef<number | null>(null);
 
   const run = async (effect: Effect, photo: DraftPhoto, skipBalanceCheck = false) => {
     if (busy) return;
@@ -77,6 +80,17 @@ export function useStartShot() {
 
   const close = () => setSheet('none');
 
+  useFocusEffect(
+    useCallback(() => {
+      const mark = paywallMark.current;
+      if (mark === null) return;
+      paywallMark.current = null;
+      if (purchaseCount() > mark && pending) void run(pending.effect, pending.photo, true);
+      // `run` her çizimde yeniden oluşuyor; sadece odak dönüşünde çalışmalı.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [pending]),
+  );
+
   const sheets = (
     <>
       <NoCreditsSheet
@@ -89,6 +103,11 @@ export function useStartShot() {
           close();
           // Satın alma sunucuda bitti; önbellekteki bakiye henüz eski olabilir.
           if (pending) void run(pending.effect, pending.photo, true);
+        }}
+        onGoGold={() => {
+          close();
+          paywallMark.current = purchaseCount();
+          router.push({ pathname: '/paywall', params: { resume: '1' } });
         }}
       />
       <OfflineSheet
