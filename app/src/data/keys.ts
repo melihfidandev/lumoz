@@ -1,6 +1,8 @@
 /** TanStack Query anahtarları. Kullanıcıya ait veriler kullanıcı kimliğiyle ayrışır. */
 export const queryKeys = {
   balance: (userId: string | null) => ['credit_balance', userId] as const,
+  /** Kredi geçmişi; bakiye önekiyle aynı: bakiye değişince (Realtime) o da tazelenir. */
+  creditHistory: (userId: string | null) => ['credit_balance', userId, 'history'] as const,
   effects: () => ['effects'] as const,
   effectUses: () => ['effect_weekly_uses'] as const,
   saved: (userId: string | null) => ['saved_effects', userId] as const,

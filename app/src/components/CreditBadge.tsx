@@ -7,14 +7,14 @@ import { Text } from '@/components/ui/Text';
 import { colors, fonts, space } from '@/theme';
 
 /**
- * Üst bardaki kredi rozeti (şimşek + sayı). Basınca Krediler sekmesi açılır.
+ * Üst bardaki kredi rozeti (şimşek + sayı). Basınca 08b paywall açılır (KARARLAR §5).
  * Bakiye henüz yüklenmediyse (`undefined`) yanıltıcı bir 0 yerine çizgi gösterir.
  */
 export function CreditBadge({ balance }: { balance: number | undefined }) {
   const { t } = useTranslation();
   return (
     <Pressable
-      onPress={() => router.navigate('/credits')}
+      onPress={() => router.push('/paywall')}
       accessibilityRole="button"
       accessibilityLabel={t('credits.badgeLabel', { count: balance ?? 0 })}
       style={({ pressed }) => [styles.badge, pressed && styles.pressed]}

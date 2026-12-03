@@ -40,10 +40,42 @@
     "quickEditText": "No AI, no credits · grain, glow, fade"
   },
   "credits": {
-    "title": "Credits",
+    "title": "Your credits",
     "balance": "Credit balance",
-    "badgeLabel": "{{count}} credits, open credits",
-    "balanceLabel": "{{n}} credits"
+    "badgeLabel": "{{count}} credits, open plans",
+    "balanceLabel": "{{n}} credits",
+    "kicker": "Credits",
+    "freePlan": "Free plan",
+    "thisWeek": "This week",
+    "refillsIn": "Refills in",
+    "weekLabel": "{{plan}}: {{n}} of {{max}} credits left this week, refills in {{when}}",
+    "countdownDays": "{{d}}D {{h}}H",
+    "countdownHours": "{{h}}H {{m}}M",
+    "packCredits": "Pack credits",
+    "managePlan": "Manage plan →",
+    "goldIntroPrice": "First week {{intro}}, then {{price}}/wk",
+    "goldPrice": "{{price}}/wk · Cancel anytime",
+    "history": "History",
+    "lastDays": "Last {{n}} days",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "historyEmptyTitle": "Nothing here yet",
+    "historyEmptyText": "Shots, refunds and purchases from the last 30 days show up here.",
+    "historyErrorTitle": "Couldn't load history",
+    "reason": {
+      "look": "Look",
+      "refund": "Failed shot refund",
+      "pack": "Credit pack",
+      "refill": "Gold weekly refill",
+      "refillMax": "Gold Max weekly refill",
+      "expire": "Weekly credits reset",
+      "code": "Code used",
+      "storeRefund": "Store refund",
+      "adjust": "Credit adjustment"
+    },
+    "restore": "Restore",
+    "terms": "Terms",
+    "privacy": "Privacy"
   },
   "newShot": {
     "title": "Pick a look",
@@ -147,7 +179,14 @@
     "goldCredits": "{{n}} credits every week",
     "firstWeek": "First week {{price}}",
     "then": "then {{price}}/wk",
-    "bestValue": "Best value"
+    "bestValue": "Best value",
+    "weeklyTitle": "Weekly credits used",
+    "weeklyText": "You've used all {{n}} {{plan}} credits this week.",
+    "cancelAnytime": "Cancel anytime",
+    "perWeek": "{{price}}/wk",
+    "refillsIn": "{{plan}} · refills in",
+    "onDay": "on {{day}}",
+    "refillLabel": "{{plan}} refills in {{when}}: {{n}} credits on {{day}}"
   },
   "saveDenied": {
     "title": "Can't save yet",
@@ -328,5 +367,55 @@
     "text": "It's removed from My shots and our servers. This can't be undone.",
     "confirm": "Delete",
     "failed": "Couldn't delete it. Check your connection and try again."
+  },
+  "plans": {
+    "gold": "Gold",
+    "goldMax": "Gold Max",
+    "maxTag": "Max"
+  },
+  "paywall": {
+    "left": "{{n}} left",
+    "kicker": "Lumoz Gold",
+    "title": "Never run\nout of flash.",
+    "activeKicker": "{{plan}} active",
+    "activeTitle": "Need a few\nmore shots?",
+    "featureCredits": "{{n}} credits every week",
+    "featureLooks": "Every look unlocked, new ones weekly",
+    "featureRefund": "Failed shots refund your credits",
+    "mostPopular": "Most popular",
+    "perWeekCredits": "{{n}} credits / week",
+    "firstWeek": "first week",
+    "perWeek": "per week",
+    "startGold": "Start Gold",
+    "startGoldMax": "Start Gold Max",
+    "legalIntro": "First week {{intro}}, then {{price}}/week. Renews automatically unless cancelled at least 24 hours before the period ends. Cancel anytime in App Store settings.",
+    "legal": "{{price}}/week. Renews automatically unless cancelled at least 24 hours before the period ends. Cancel anytime in App Store settings.",
+    "upgrade": "Upgrade",
+    "upgradeText": "{{n}} credits every week · {{price}}/wk"
+  },
+  "goldWelcome": {
+    "memberCard": "Member card",
+    "perWeek": "/ week",
+    "since": "Since {{date}}",
+    "cardLabel": "{{plan}} member card, {{n}} credits a week, since {{since}}",
+    "kicker": "Payment done",
+    "title": "Welcome\nto {{plan}}",
+    "text": "Your {{n}} credits for this week are already in. They refill every week.",
+    "perkCredits": "+{{n}} credits\nthis week",
+    "perkLooks": "Every\nlook",
+    "perkCancel": "Cancel\nanytime",
+    "start": "Start shooting"
+  },
+  "purchase": {
+    "failedTitle": "Purchase didn't go through",
+    "failedText": "You weren't charged. Check your payment method in App Store settings, then try again.",
+    "tryAgain": "Try again"
+  },
+  "restore": {
+    "doneTitle": "Purchases restored",
+    "doneText": "{{plan}} is active on this phone again.",
+    "noneTitle": "Nothing to restore",
+    "noneText": "We couldn't find any purchases on this Apple ID.",
+    "noneHint": "Bought Gold with another Apple ID? Sign in to it in your iPhone Settings, then try again."
   }
 }

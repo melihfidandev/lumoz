@@ -1,7 +1,8 @@
 import * as Haptics from 'expo-haptics';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
+import { Icon } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
 import { upper } from '@/i18n';
 import { type CreditPack, creditPacks } from '@/lib/store';
@@ -10,13 +11,17 @@ import { colors, fonts } from '@/theme';
 type BuyCreditsProps = {
   onBuy: (pack: CreditPack) => void;
   disabled?: boolean;
+  /** Ödemesi süren paket: fiyatın yerinde dönen gösterge. */
+  pendingId?: string;
+  /** Az önce alınan paket: fiyatın yerinde tik (toast yok, geri bildirim düğmede). */
+  doneId?: string;
 };
 
 /**
  * Standart "BUY CREDITS" bloğu (KARARLAR §3): başlık + tek satır 3 kutu.
  * Basınca doğrudan ödeme açılır; seçili durum yok. Ortadakinde POPULAR.
  */
-export function BuyCredits({ onBuy, disabled = false }: BuyCreditsProps) {
+export function BuyCredits({ onBuy, disabled = false, pendingId, doneId }: BuyCreditsProps) {
   const { t } = useTranslation();
   return (
     <View style={styles.root}>
@@ -35,7 +40,7 @@ export function BuyCredits({ onBuy, disabled = false }: BuyCreditsProps) {
             }}
             accessibilityRole="button"
             accessibilityLabel={t('store.packLabel', { n: pack.credits, price: pack.price })}
-            style={({ pressed }) => [styles.box, (pressed || disabled) && styles.dim]}
+            style={({ pressed }) => [styles.box, (pressed || (disabled && pendingId !== pack.id)) && styles.dim]}
           >
             {pack.popular ? (
               <View style={styles.popular}>
@@ -45,7 +50,13 @@ export function BuyCredits({ onBuy, disabled = false }: BuyCreditsProps) {
             <Text style={styles.count}>{pack.credits}</Text>
             <Text style={styles.unit}>{upper(t('store.credits'))}</Text>
             <View style={styles.price}>
-              <Text style={styles.priceText}>{pack.price}</Text>
+              {pendingId === pack.id ? (
+                <ActivityIndicator size="small" color={colors.textOnLime} />
+              ) : doneId === pack.id ? (
+                <Icon name="check" size={18} strokeWidth={2.6} color={colors.textOnLime} />
+              ) : (
+                <Text style={styles.priceText}>{pack.price}</Text>
+              )}
             </View>
           </Pressable>
         ))}

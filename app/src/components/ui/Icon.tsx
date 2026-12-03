@@ -108,6 +108,27 @@ const icons = {
   retry: () => <Path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5" />,
   /** Kredi iadesi (saat yönünün tersine). */
   refund: () => <Path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />,
+  /** Kredi paketi (08 HISTORY). */
+  pack: () => (
+    <>
+      <Path d="M3 7l9-4 9 4-9 4z" />
+      <Path d="M3 7v10l9 4 9-4V7M12 11v10" />
+    </>
+  ),
+  /** Ödeme kartı (10f). */
+  card: () => (
+    <>
+      <Rect x={2.5} y={5} width={19} height={14} rx={2.5} />
+      <Path d="M2.5 10h19M6 15h4" />
+    </>
+  ),
+  /** Bulunamadı (10a-2). */
+  searchMinus: () => (
+    <>
+      <Circle cx={11} cy={11} r={7} />
+      <Path d="m20 20-4-4M8.5 11h5" />
+    </>
+  ),
   globe: () => (
     <>
       <Circle cx={12} cy={12} r={9} />

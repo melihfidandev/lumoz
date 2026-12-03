@@ -84,6 +84,7 @@ export function useStartShot() {
         onClose={close}
         cost={pending?.effect.cost ?? 0}
         balance={balance?.total ?? 0}
+        subCredits={balance?.subCredits ?? 0}
         onPurchased={() => {
           close();
           // Satın alma sunucuda bitti; önbellekteki bakiye henüz eski olabilir.

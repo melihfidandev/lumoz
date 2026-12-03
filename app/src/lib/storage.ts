@@ -13,5 +13,8 @@ export const StorageKeys = {
   seenShots: 'shots.seen',
   // Sadece geliştirme sürümü (Profil › Developer)
   devNextShotFails: 'dev.nextShotFails',
-  devSubscriptionTier: 'dev.subscriptionTier',
+  // GEÇİCİ taklit mağaza (RevenueCat gelene kadar)
+  devSubscription: 'dev.subscription',
+  devIntroUsed: 'dev.introUsed',
+  devNextPurchase: 'dev.nextPurchase',
 } as const;

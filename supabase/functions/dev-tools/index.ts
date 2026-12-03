@@ -71,12 +71,15 @@ async function run(userId: string, action: Action): Promise<void> {
 
   // Abonelik kredisi (Gold 150 / Gold Max 350 / bitti 0). Abonelik durumunun kendisi
   // RevenueCat bağlanana kadar uygulamada taklit edilir.
-  const amount = action === 'set_gold' ? 150 : action === 'set_gold_max' ? 350 : 0;
+  // `tier` HISTORY satırının adı için ("Gold weekly refill" / "Gold Max weekly refill");
+  // RevenueCat webhook'u da aynı alanı yazacak.
+  const tier = action === 'set_gold' ? 'gold' : action === 'set_gold_max' ? 'gold_max' : null;
+  const amount = tier === 'gold' ? 150 : tier === 'gold_max' ? 350 : 0;
   const { error } = await admin.rpc('set_subscription_credits', {
     p_user_id: userId,
     p_amount: amount,
     p_idempotency_key: `dev:${action}:${crypto.randomUUID()}`,
-    p_metadata: metadata,
+    p_metadata: tier ? { ...metadata, tier } : metadata,
   });
   if (error) throw new Error(dbErrorCode(error));
 }

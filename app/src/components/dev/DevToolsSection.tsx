@@ -7,7 +7,8 @@ import { useCreditBalance } from '@/data/balance';
 import { queryKeys } from '@/data/keys';
 import { type DevAction, runDevAction, type SimulatedFailure, useNextShotFailure } from '@/lib/devTools';
 import { devHasPreviousAccount, devRestorePreviousAccount, devSwitchToNewGuest, useUserId } from '@/lib/session';
-import { setMockSubscriptionTier, type SubscriptionTier, useSubscriptionTier } from '@/lib/subscription';
+import { useNextPurchaseResult } from '@/lib/store';
+import { type PlanTier, setMockSubscription, useIntroEligible, useSubscription } from '@/lib/subscription';
 
 const NEXT_SHOT_LABEL: Record<SimulatedFailure, string> = {
   content_filtered: 'REJECT',
@@ -23,7 +24,9 @@ export function DevToolsSection() {
   const userId = useUserId();
   const queryClient = useQueryClient();
   const { data: balance } = useCreditBalance();
-  const tier = useSubscriptionTier();
+  const { tier } = useSubscription();
+  const [introEligible, setIntroEligible] = useIntroEligible();
+  const [nextPurchase, cycleNextPurchase] = useNextPurchaseResult();
   const [nextFailure, cycleNextFailure] = useNextShotFailure();
   const [busy, setBusy] = useState(false);
   const [hasPrevious, setHasPrevious] = useState(false);
@@ -46,12 +49,12 @@ export function DevToolsSection() {
     }
   };
 
-  const run = async (action: DevAction, nextTier?: SubscriptionTier) => {
+  const run = async (action: DevAction, nextTier?: PlanTier | null) => {
     if (busy) return;
     setBusy(true);
     try {
       await runDevAction(action);
-      if (nextTier) setMockSubscriptionTier(nextTier);
+      if (nextTier !== undefined) setMockSubscription(nextTier);
       await queryClient.invalidateQueries({ queryKey: queryKeys.balance(userId) });
     } catch (error) {
       console.warn('[dev-tools]', action, error);
@@ -91,12 +94,22 @@ export function DevToolsSection() {
 
       <Text variant="label">Developer · subscription</Text>
       <ListGroup>
-        <ListRow label="Free" selected={tier === 'free'} onPress={() => void run('end_gold', 'free')} />
+        <ListRow label="Free" selected={tier === 'free'} onPress={() => void run('end_gold', null)} />
         <ListRow label="Gold (150 / week)" selected={tier === 'gold'} onPress={() => void run('set_gold', 'gold')} />
         <ListRow
           label="Gold Max (350 / week)"
           selected={tier === 'gold_max'}
           onPress={() => void run('set_gold_max', 'gold_max')}
+        />
+        <ListRow
+          label="First-week offer"
+          value={introEligible ? 'AVAILABLE' : 'USED'}
+          onPress={() => setIntroEligible(!introEligible)}
+        />
+        <ListRow
+          label="Next purchase"
+          value={nextPurchase === 'cancel' ? 'CANCEL' : nextPurchase === 'fail' ? 'FAIL' : 'OK'}
+          onPress={cycleNextPurchase}
           last
         />
       </ListGroup>

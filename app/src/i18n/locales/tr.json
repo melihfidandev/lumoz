@@ -40,10 +40,42 @@
     "quickEditText": "AI yok, kredi yok · gren, ışıltı, soldurma"
   },
   "credits": {
-    "title": "Krediler",
+    "title": "Kredilerin",
     "balance": "Kredi bakiyesi",
-    "badgeLabel": "{{count}} kredi, krediler sayfasını aç",
-    "balanceLabel": "{{n}} kredi"
+    "badgeLabel": "{{count}} kredi, planları aç",
+    "balanceLabel": "{{n}} kredi",
+    "kicker": "Krediler",
+    "freePlan": "Ücretsiz plan",
+    "thisWeek": "Bu hafta",
+    "refillsIn": "Dolum",
+    "weekLabel": "{{plan}}: bu hafta {{max}} krediden {{n}} kaldı, {{when}} sonra dolar",
+    "countdownDays": "{{d}}G {{h}}S",
+    "countdownHours": "{{h}}S {{m}}DK",
+    "packCredits": "Paket kredisi",
+    "managePlan": "Planı yönet →",
+    "goldIntroPrice": "İlk hafta {{intro}}, sonra {{price}}/hafta",
+    "goldPrice": "{{price}}/hafta · İstediğin an iptal et",
+    "history": "Geçmiş",
+    "lastDays": "Son {{n}} gün",
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "historyEmptyTitle": "Henüz bir şey yok",
+    "historyEmptyText": "Son 30 gündeki çekimler, iadeler ve satın almalar burada görünür.",
+    "historyErrorTitle": "Geçmiş yüklenemedi",
+    "reason": {
+      "look": "Görünüm",
+      "refund": "Başarısız çekim iadesi",
+      "pack": "Kredi paketi",
+      "refill": "Gold haftalık dolum",
+      "refillMax": "Gold Max haftalık dolum",
+      "expire": "Haftalık kredi sıfırlandı",
+      "code": "Kod kullanıldı",
+      "storeRefund": "Mağaza iadesi",
+      "adjust": "Kredi düzeltmesi"
+    },
+    "restore": "Geri yükle",
+    "terms": "Koşullar",
+    "privacy": "Gizlilik"
   },
   "newShot": {
     "title": "Bir görünüm seç",
@@ -147,7 +179,14 @@
     "goldCredits": "Her hafta {{n}} kredi",
     "firstWeek": "İlk hafta {{price}}",
     "then": "sonra {{price}}/hafta",
-    "bestValue": "En avantajlı"
+    "bestValue": "En avantajlı",
+    "weeklyTitle": "Haftalık kredi bitti",
+    "weeklyText": "Bu haftaki {{n}} {{plan}} kredinin hepsini kullandın.",
+    "cancelAnytime": "İstediğin an iptal et",
+    "perWeek": "{{price}}/hafta",
+    "refillsIn": "{{plan}} · dolum",
+    "onDay": "{{day}}",
+    "refillLabel": "{{plan}} {{when}} sonra dolar: {{day}} günü {{n}} kredi"
   },
   "saveDenied": {
     "title": "Henüz kaydedilemiyor",
@@ -328,5 +367,55 @@
     "text": "Çekimlerim'den ve sunucularımızdan kaldırılır. Bu işlem geri alınamaz.",
     "confirm": "Sil",
     "failed": "Silinemedi. Bağlantını kontrol edip tekrar dene."
+  },
+  "plans": {
+    "gold": "Gold",
+    "goldMax": "Gold Max",
+    "maxTag": "Max"
+  },
+  "paywall": {
+    "left": "{{n}} kaldı",
+    "kicker": "Lumoz Gold",
+    "title": "Flaşın\nhiç bitmesin.",
+    "activeKicker": "{{plan}} aktif",
+    "activeTitle": "Birkaç çekim\ndaha mı lazım?",
+    "featureCredits": "Her hafta {{n}} kredi",
+    "featureLooks": "Tüm görünümler açık, her hafta yenileri",
+    "featureRefund": "Başarısız çekimde kredin iade edilir",
+    "mostPopular": "En popüler",
+    "perWeekCredits": "Haftada {{n}} kredi",
+    "firstWeek": "ilk hafta",
+    "perWeek": "haftalık",
+    "startGold": "Gold'u başlat",
+    "startGoldMax": "Gold Max'i başlat",
+    "legalIntro": "İlk hafta {{intro}}, sonra haftalık {{price}}. Dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir. App Store ayarlarından istediğin an iptal edebilirsin.",
+    "legal": "Haftalık {{price}}. Dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir. App Store ayarlarından istediğin an iptal edebilirsin.",
+    "upgrade": "Yükselt",
+    "upgradeText": "Her hafta {{n}} kredi · {{price}}/hafta"
+  },
+  "goldWelcome": {
+    "memberCard": "Üye kartı",
+    "perWeek": "/ hafta",
+    "since": "{{date}} itibarıyla",
+    "cardLabel": "{{plan}} üye kartı, haftada {{n}} kredi, {{since}} itibarıyla",
+    "kicker": "Ödeme tamam",
+    "title": "{{plan}}'a\nhoş geldin",
+    "text": "Bu haftanın {{n}} kredisi hesabında. Her hafta yeniden dolar.",
+    "perkCredits": "Bu hafta\n+{{n}} kredi",
+    "perkLooks": "Tüm\ngörünümler",
+    "perkCancel": "İstediğin an\niptal",
+    "start": "Çekime başla"
+  },
+  "purchase": {
+    "failedTitle": "Satın alma tamamlanmadı",
+    "failedText": "Ücret alınmadı. App Store ayarlarından ödeme yöntemini kontrol edip tekrar dene.",
+    "tryAgain": "Tekrar dene"
+  },
+  "restore": {
+    "doneTitle": "Satın alımlar geri yüklendi",
+    "doneText": "{{plan}} bu telefonda yeniden aktif.",
+    "noneTitle": "Geri yüklenecek bir şey yok",
+    "noneText": "Bu Apple Kimliği'nde satın alım bulamadık.",
+    "noneHint": "Gold'u başka bir Apple Kimliği ile mi aldın? iPhone Ayarlar'dan o hesaba girip tekrar dene."
   }
 }
