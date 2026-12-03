@@ -1,6 +1,6 @@
 import { FlashList } from '@shopify/flash-list';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -40,6 +40,9 @@ export default function GalleryScreen() {
   );
   const { catalog } = useCatalog();
   const { shots } = gallery;
+  // Yenileme göstergesi sadece kullanıcı aşağı çektiğinde döner. Sekmeye dönüşteki arka plan
+  // yenilemesi de `isRefetching` yapar; göstergeye bağlansaydı iOS listeyi aşağı itip geri çekerdi.
+  const [pulling, setPulling] = useState(false);
 
   const padding = {
     paddingTop: insets.top,
@@ -70,8 +73,11 @@ export default function GalleryScreen() {
       stats={stats}
       fetchedAt={gallery.dataUpdatedAt}
       padding={padding}
-      refreshing={gallery.isRefetching && !gallery.isFetchingNextPage}
-      onRefresh={() => void gallery.refetch()}
+      refreshing={pulling}
+      onRefresh={() => {
+        setPulling(true);
+        void gallery.refetch().finally(() => setPulling(false));
+      }}
       onEndReached={() => {
         if (gallery.hasNextPage && !gallery.isFetchingNextPage) void gallery.fetchNextPage();
       }}

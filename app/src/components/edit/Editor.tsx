@@ -63,7 +63,8 @@ export function Editor(props: EditorProps) {
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, space.xl) }]}>
       <View style={styles.header}>
         <IconButton icon="close" onPress={onClose} accessibilityLabel={t('common.cancel')} />
-        <View style={styles.titleBox} accessible accessibilityRole="header">
+        {/* Başlık ekranın tam ortasında; sağdaki düğme (SAVE → SAVED) genişlese de kaymaz. */}
+        <View style={styles.titleBox} pointerEvents="none" accessible accessibilityRole="header">
           <Text style={styles.changes}>{upper(t('edit.changes', { count: countChanges(adjustments) }))}</Text>
           <Text style={styles.title}>{upper(t('edit.title'))}</Text>
         </View>
@@ -135,7 +136,7 @@ export function Editor(props: EditorProps) {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.black, paddingHorizontal: space.xl, gap: 16 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  titleBox: { alignItems: 'center', gap: 2 },
+  titleBox: { position: 'absolute', left: 0, right: 0, alignItems: 'center', gap: 2 },
   changes: { fontFamily: fonts.label, fontSize: 13, lineHeight: 15, letterSpacing: 1.56, color: colors.textMuted },
   title: { fontFamily: fonts.heading, fontSize: 17, lineHeight: 20, letterSpacing: 0.68, color: colors.text },
   photo: { flex: 1, maxHeight: 430, borderRadius: 20, overflow: 'hidden', backgroundColor: colors.surfaceMuted },
