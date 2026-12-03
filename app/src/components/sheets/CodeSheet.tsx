@@ -365,15 +365,21 @@ const styles = StyleSheet.create({
   ticketTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   ticketSmall: { fontFamily: fonts.label, fontSize: 13, lineHeight: 15, letterSpacing: 1.56, color: colors.textOnLime },
   ticketLogo: { fontFamily: fonts.logo, fontSize: 17, lineHeight: 20, color: colors.textOnLime },
-  ticketValue: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
+  // "+100" ve "CREDITS" taban çizgisinde hizalı (tasarımda alt kenarları aynı hizada).
+  ticketValue: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   ticketNumber: {
     fontFamily: fonts.heading,
     fontSize: 84,
-    lineHeight: 76,
+    // Tasarımda line-height 0.8 (67px): tam satır yüksekliği + negatif kenar boşluğu, çünkü
+    // iOS satır yüksekliği yazı boyundan küçükse harfleri kutu içinde kaydırıyor.
+    lineHeight: 84,
+    // Kutu toplamı 67px; harfler tasarımdaki gibi kodla barkodun ortasına gelsin diye aşağı kaydırıldı.
+    marginTop: 2,
+    marginBottom: -19,
     letterSpacing: -1.68,
     color: colors.textOnLime,
   },
-  ticketUnit: { paddingBottom: 6, fontFamily: fonts.heading, fontSize: 17, lineHeight: 18, color: colors.textOnLime },
+  ticketUnit: { fontFamily: fonts.heading, fontSize: 17, lineHeight: 18, color: colors.textOnLime },
   ticketBottom: { height: 16, flexDirection: 'row', alignItems: 'flex-end', gap: 2 },
   bar: { height: '100%', backgroundColor: colors.black },
   ticketNo: {
