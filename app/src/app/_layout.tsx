@@ -11,6 +11,7 @@ import { useMMKVBoolean } from 'react-native-mmkv';
 
 import { FirstLaunchGoldCheck } from '@/components/sheets/WelcomeBackSheet';
 import { ForceUpdateScreen, MaintenanceScreen } from '@/components/system/GateScreens';
+import { SplashTransition } from '@/components/system/Splash';
 import { useAppGate } from '@/data/appConfig';
 import { useRealtimeSync } from '@/data/realtime';
 import { startSession } from '@/lib/session';
@@ -62,25 +63,28 @@ function App() {
 
   if (!ready) return null;
 
-  // 11a / 11b tam ekran, kapanmaz: uygulamanın yerine geçer.
-  if (gate.gate !== null) {
-    return (
-      <>
-        <StatusBar style="light" />
-        {gate.gate === 'update' ? (
-          <ForceUpdateScreen config={gate.config} />
-        ) : (
-          <MaintenanceScreen config={gate.config} checking={gate.checking} onRetry={gate.retry} />
-        )}
-      </>
-    );
-  }
-
   const done = onboarded === true;
   return (
     <>
-      <RealtimeSync />
       <StatusBar style="light" />
+      <SplashTransition>
+        {/* 11a / 11b tam ekran, kapanmaz: uygulamanın yerine geçer. */}
+        {gate.gate === 'update' ? (
+          <ForceUpdateScreen config={gate.config} />
+        ) : gate.gate === 'maintenance' ? (
+          <MaintenanceScreen config={gate.config} checking={gate.checking} onRetry={gate.retry} />
+        ) : (
+          <AppStack done={done} />
+        )}
+      </SplashTransition>
+    </>
+  );
+}
+
+function AppStack({ done }: { done: boolean }) {
+  return (
+    <>
+      <RealtimeSync />
       {done ? <FirstLaunchGoldCheck /> : null}
       <Stack
         screenOptions={{

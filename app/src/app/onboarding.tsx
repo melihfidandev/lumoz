@@ -13,6 +13,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BeforeAfterArt, LookGridArt } from '@/components/onboarding/OnboardingArt';
+import { LogoAnchor } from '@/components/system/Splash';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
@@ -56,7 +57,9 @@ export default function OnboardingScreen() {
       style={[styles.root, { paddingTop: Math.max(insets.top, 20) + 6, paddingBottom: Math.max(insets.bottom, 40) }]}
     >
       <View style={styles.header}>
-        <Text style={styles.logo}>Lumoz</Text>
+        <LogoAnchor>
+          <Text style={styles.logo}>Lumoz</Text>
+        </LogoAnchor>
         <Pressable onPress={finish} accessibilityRole="button" hitSlop={8} style={styles.skip}>
           <Text style={styles.skipText}>{upper(t('onboarding.skip'))}</Text>
         </Pressable>

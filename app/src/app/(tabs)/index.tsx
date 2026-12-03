@@ -9,6 +9,7 @@ import { LoadError } from '@/components/effects/LoadError';
 import { SavedEmptyRow } from '@/components/effects/SavedEmpty';
 import { SectionHeader } from '@/components/effects/SectionHeader';
 import { useSavedToggle } from '@/components/effects/useSavedToggle';
+import { LogoAnchor } from '@/components/system/Splash';
 import { Screen } from '@/components/ui/Screen';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
@@ -33,7 +34,9 @@ export default function ExploreScreen() {
   return (
     <Screen gap={18}>
       <View style={styles.header}>
-        <Text variant="logo">Lumoz</Text>
+        <LogoAnchor>
+          <Text variant="logo">Lumoz</Text>
+        </LogoAnchor>
         <CreditBadge balance={balance?.total} />
       </View>
       <View style={styles.hero}>
@@ -66,7 +69,12 @@ function Sections({ catalog }: { catalog: Catalog }) {
   const saved = savedIds.flatMap((id) => catalog.byId(id) ?? []);
 
   const row = (effects: Effect[]) => (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.rowScroll} contentContainerStyle={styles.row}>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={styles.rowScroll}
+      contentContainerStyle={styles.row}
+    >
       {effects.slice(0, ROW_COUNT).map((e) => (
         <EffectCard
           key={e.id}

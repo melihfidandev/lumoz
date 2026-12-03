@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { LogoAnchor } from '@/components/system/Splash';
 import { Button } from '@/components/ui/Button';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
@@ -41,7 +42,9 @@ function GateLayout({ icon, tint, kicker, title, text, children, action }: GateL
     >
       {/* SADECE GELİŞTİRME: logoya uzun basmak Developer'daki yerel kapıyı ilerletir (11a → 11b → kapalı). */}
       <Pressable onLongPress={__DEV__ ? devNextGate : undefined} accessible={false} style={styles.logoBox}>
-        <Text style={styles.logo}>Lumoz</Text>
+        <LogoAnchor>
+          <Text style={styles.logo}>Lumoz</Text>
+        </LogoAnchor>
       </Pressable>
       <View style={styles.iconBox}>
         <Icon name={icon} size={56} strokeWidth={1.6} color={tint} />
