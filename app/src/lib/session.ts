@@ -72,6 +72,17 @@ export function startSession(): void {
   });
 }
 
+/**
+ * Hesap silindikten sonra (10c): yeni misafir hesabı açılır. Eski oturum zaten geçersiz;
+ * yeni oturum saklananın üzerine yazılır.
+ */
+export async function startFreshGuest(): Promise<void> {
+  const { data, error } = await supabase.auth.signInAnonymously();
+  if (error || !data.user) throw error ?? new Error('anonymous_sign_in_failed');
+  useSessionStore.setState({ userId: data.user.id });
+  await supabase.realtime.setAuth();
+}
+
 // ---------------------------------------------------------------------------
 // SADECE GELİŞTİRME (Profil › Developer): ilk açılış hâllerini (boş galeri vb.) denemek için
 // geçici yeni misafir hesabına geçip eski hesaba dönmek. Eski hesabın yenileme anahtarı

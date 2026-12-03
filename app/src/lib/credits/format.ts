@@ -33,3 +33,9 @@ export function historyTime(iso: string, t: TFunction, lang: string, now: number
   const month = date.toLocaleDateString(lang, { month: 'short' }).replace('.', '');
   return `${pad(date.getDate())} ${month} · ${time}`;
 }
+
+/** "17 NOV" gibi gün + kısa ay (09e yenileme tarihi). Büyük harfe çağıran çevirir. */
+export function shortDay(date: Date, lang: string): string {
+  const month = date.toLocaleDateString(lang, { month: 'short' }).replace('.', '');
+  return `${pad(date.getDate())} ${month}`;
+}

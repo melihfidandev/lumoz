@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { Icon } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
@@ -17,15 +17,32 @@ type ListRowProps = {
   icon?: ReactNode;
   /** Seçim listelerinde: ok yerine lime onay işareti. */
   selected?: boolean;
+  /** Anahtarlı satır: satır bütünüyle "switch" olarak okunur (anahtar `trailing`'de, dokunuşsuz). */
+  checked?: boolean;
+  /** Ok yerine özel öğe (↗, anahtar). */
+  trailing?: ReactNode;
+  /** İşlem sürüyor: ok yerine dönen gösterge, satır basılamaz. */
+  busy?: boolean;
   last?: boolean;
 };
 
-export function ListRow({ label, onPress, value, icon, selected, last = false }: ListRowProps) {
+export function ListRow({
+  label,
+  onPress,
+  value,
+  icon,
+  selected,
+  checked,
+  trailing,
+  busy = false,
+  last = false,
+}: ListRowProps) {
   return (
     <Pressable
       onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={selected === undefined ? undefined : { selected }}
+      disabled={busy}
+      accessibilityRole={checked === undefined ? 'button' : 'switch'}
+      accessibilityState={checked !== undefined ? { checked } : selected === undefined ? { busy } : { selected }}
       style={({ pressed }) => [styles.row, !last && styles.divider, pressed && styles.pressed]}
     >
       <View style={styles.left}>
@@ -34,7 +51,11 @@ export function ListRow({ label, onPress, value, icon, selected, last = false }:
       </View>
       <View style={styles.right}>
         {value ? <Text variant="bodySmall">{value}</Text> : null}
-        {selected === undefined ? (
+        {busy ? (
+          <ActivityIndicator size="small" color={colors.textMuted} />
+        ) : trailing ? (
+          trailing
+        ) : selected === undefined ? (
           <Icon name="chevronRight" size={18} color={colors.textMuted} />
         ) : selected ? (
           <Icon name="check" size={20} strokeWidth={2.4} color={colors.lime} />

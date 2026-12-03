@@ -11,10 +11,14 @@ export const StorageKeys = {
   notifPromptCount: 'notif.promptCount',
   notifPromptLastAt: 'notif.promptLastAt',
   seenShots: 'shots.seen',
+  /** Profil › New look alerts (izin verilmişse bile kullanıcı kapatabilir). */
+  newLookAlerts: 'notif.newLooks',
   // Sadece geliştirme sürümü (Profil › Developer)
   devNextShotFails: 'dev.nextShotFails',
   // GEÇİCİ taklit mağaza (RevenueCat gelene kadar)
   devSubscription: 'dev.subscription',
   devIntroUsed: 'dev.introUsed',
   devNextPurchase: 'dev.nextPurchase',
+  // GEÇİCİ taklit Apple/Google bağlama (gerçek entegrasyon fazına kadar)
+  devLinkedProvider: 'dev.linkedProvider',
 } as const;

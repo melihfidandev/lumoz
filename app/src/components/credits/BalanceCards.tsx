@@ -1,4 +1,4 @@
-import * as WebBrowser from 'expo-web-browser';
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -6,7 +6,6 @@ import { Icon } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
 import { upper } from '@/i18n';
 import { refillCountdown } from '@/lib/credits/format';
-import { links } from '@/lib/links';
 import { nextRefill, type PlanTier, weeklyCredits } from '@/lib/subscription';
 import { useNow } from '@/lib/useNow';
 import { colors, fonts } from '@/theme';
@@ -105,18 +104,11 @@ export function GoldPlanCard({ tier, subCredits, packCredits, renewsAt, variant 
   );
 }
 
-/**
- * "Manage plan →". GEÇİCİ: 09e Aboneliğim (Faz 6) gelene kadar mağazanın abonelik sayfası.
- */
+/** "Manage plan →" → 09e Aboneliğim. */
 function ManagePlanLink() {
   const { t } = useTranslation();
   return (
-    <Pressable
-      onPress={() => void WebBrowser.openBrowserAsync(links.manageSubscriptions)}
-      accessibilityRole="link"
-      hitSlop={10}
-      style={styles.manage}
-    >
+    <Pressable onPress={() => router.push('/my-plan')} accessibilityRole="link" hitSlop={10} style={styles.manage}>
       {({ pressed }) => (
         <Text style={[styles.manageText, pressed && styles.pressedText]}>{t('credits.managePlan')}</Text>
       )}

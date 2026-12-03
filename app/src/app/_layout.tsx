@@ -62,6 +62,7 @@ export default function RootLayout() {
           <Stack.Screen name="shots/[id]" />
           <Stack.Screen name="edit/[id]" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="quick-edit" options={{ presentation: 'fullScreenModal' }} />
+          <Stack.Screen name="my-plan" />
           <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal' }} />
           <Stack.Screen name="gold-welcome" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
           <Stack.Screen

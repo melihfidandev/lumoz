@@ -6,6 +6,7 @@ import { Text } from '@/components/ui/Text';
 import { useCreditBalance } from '@/data/balance';
 import { queryKeys } from '@/data/keys';
 import { type DevAction, runDevAction, type SimulatedFailure, useNextShotFailure } from '@/lib/devTools';
+import { devDisconnectAccount, useLinkedProvider } from '@/lib/account';
 import { devHasPreviousAccount, devRestorePreviousAccount, devSwitchToNewGuest, useUserId } from '@/lib/session';
 import { useNextPurchaseResult } from '@/lib/store';
 import { type PlanTier, setMockSubscription, useIntroEligible, useSubscription } from '@/lib/subscription';
@@ -29,6 +30,7 @@ export function DevToolsSection() {
   const [nextPurchase, cycleNextPurchase] = useNextPurchaseResult();
   const [nextFailure, cycleNextFailure] = useNextShotFailure();
   const [busy, setBusy] = useState(false);
+  const provider = useLinkedProvider();
   const [hasPrevious, setHasPrevious] = useState(false);
 
   useEffect(() => {
@@ -85,10 +87,13 @@ export function DevToolsSection() {
           label="New guest account"
           value={userId ? userId.slice(0, 8) : '…'}
           onPress={() => void switchAccount(false)}
-          last={!hasPrevious}
+          last={!hasPrevious && !provider}
         />
         {hasPrevious ? (
-          <ListRow label="Back to previous account" onPress={() => void switchAccount(true)} last />
+          <ListRow label="Back to previous account" onPress={() => void switchAccount(true)} last={!provider} />
+        ) : null}
+        {provider ? (
+          <ListRow label="Disconnect (mock)" value={provider.toUpperCase()} onPress={devDisconnectAccount} last />
         ) : null}
       </ListGroup>
 

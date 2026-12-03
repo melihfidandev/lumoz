@@ -95,11 +95,17 @@
     "restore": "Satın alımları geri yükle",
     "useCode": "Kod kullan",
     "language": "Dil",
-    "newLookAlerts": "Yeni efekt bildirimleri",
+    "newLookAlerts": "Yeni görünüm bildirimleri",
     "privacy": "Gizlilik ve şartlar",
     "help": "Yardım ve iletişim",
     "rate": "Lumoz'u puanla",
-    "deleteAccount": "Hesabı sil"
+    "deleteAccount": "Hesabı sil",
+    "appleAccount": "Apple hesabı",
+    "googleAccount": "Google hesabı",
+    "connectTitle": "Apple ya da Google'a bağla",
+    "connectText": "Misafir · bu telefona bağlı",
+    "buyExtra": "Ek kredi al",
+    "legal": "Gizlilik ve koşullar"
   },
   "language": {
     "title": "Dil",
@@ -418,5 +424,69 @@
     "noneTitle": "Geri yüklenecek bir şey yok",
     "noneText": "Bu Apple Kimliği'nde satın alım bulamadık.",
     "noneHint": "Gold'u başka bir Apple Kimliği ile mi aldın? iPhone Ayarlar'dan o hesaba girip tekrar dene."
+  },
+  "connect": {
+    "title": "Hesabını bağla",
+    "text": "Fotoğraflarını ve {{n}} kredini yeni telefonuna taşı.",
+    "apple": "Apple ile devam et",
+    "google": "Google ile devam et",
+    "legalPrefix": "Devam ederek ",
+    "legalAnd": " ve ",
+    "privacyPolicy": "Gizlilik Politikası",
+    "legalSuffix": "'nı kabul etmiş olursun."
+  },
+  "deleteAccount": {
+    "title": "Hesabın silinsin mi?",
+    "text": "Tüm çekimlerin ve kredilerin kalıcı olarak silinir. Bu geri alınamaz.",
+    "notePrefix": "Bu işlem Gold'u iptal etmez. Önce ",
+    "noteStore": "App Store ayarlarından",
+    "noteSuffix": " iptal et.",
+    "failed": "Hesap silinemedi. Bağlantını kontrol edip tekrar dene.",
+    "delete": "Sil"
+  },
+  "code": {
+    "title": "Kodunu gir",
+    "kicker": "Kodun mu var?",
+    "fieldLabel": "Kodu gir",
+    "paste": "Yapıştır",
+    "hint": "Kodlar Lumoz'dan, içerik üreticilerinden ya da destekten gelir.",
+    "apply": "Kodu uygula",
+    "error": {
+      "invalid_code": "Bu kod geçersiz ya da süresi dolmuş.",
+      "code_used_up": "Bu kodun kullanım hakkı bitti.",
+      "code_already_used": "Bu kodu zaten kullandın.",
+      "too_many_attempts": "Çok fazla deneme. Biraz bekleyip tekrar dene.",
+      "network": "Kod kontrol edilemedi. Bağlantını kontrol et."
+    },
+    "ticketLabel": "Bilet: artı {{n}} kredi, kod {{code}}",
+    "codeLabel": "Kod",
+    "credits": "Kredi",
+    "applied": "Uygulandı",
+    "admit": "Giriş · Lumoz",
+    "addedTitle": "Krediler eklendi",
+    "appliedTitle": "Kod uygulandı",
+    "addedText": "Bakiyene eklendi, süresi hiç dolmaz.",
+    "appliedText": "Teşekkürler! Kodun hesabına bağlandı.",
+    "balanceLabel": "Kredi: {{from}} → {{to}}",
+    "credit": "Kredi",
+    "backToProfile": "Profile dön"
+  },
+  "myPlan": {
+    "back": "Profile dön",
+    "title": "Planım",
+    "noneTitle": "Aktif plan yok",
+    "noneText": "Her hafta yeni kredi için Gold'a geç.",
+    "cardLabel": "{{plan}} aktif, haftalık {{price}}, {{date}} yenilenir",
+    "active": "Aktif",
+    "price": "{{price}}/hafta",
+    "weekly": "Haftalık plan",
+    "renews": "Yenilenme {{date}}",
+    "creditsLeft": "kalan kredi",
+    "refillsTo": "{{n}} krediye dolum:",
+    "included": "Dahil",
+    "includedCredits": "Her hafta yenilenen {{n}} kredi",
+    "includedLooks": "Yeniler dahil tüm görünümler",
+    "manage": "Aboneliği yönet",
+    "footnote": "App Store ayarlarını açar. Kullanılmayan haftalık kredi devretmez.\nPaket ve kod kredilerinin süresi dolmaz."
   }
 }

@@ -99,7 +99,13 @@
     "privacy": "Privacy & terms",
     "help": "Help & contact",
     "rate": "Rate Lumoz",
-    "deleteAccount": "Delete account"
+    "deleteAccount": "Delete account",
+    "appleAccount": "Apple account",
+    "googleAccount": "Google account",
+    "connectTitle": "Connect Apple or Google",
+    "connectText": "Guest · tied to this phone",
+    "buyExtra": "Buy extra credits",
+    "legal": "Privacy & terms"
   },
   "language": {
     "title": "Language",
@@ -418,5 +424,69 @@
     "noneTitle": "Nothing to restore",
     "noneText": "We couldn't find any purchases on this Apple ID.",
     "noneHint": "Bought Gold with another Apple ID? Sign in to it in your iPhone Settings, then try again."
+  },
+  "connect": {
+    "title": "Connect your account",
+    "text": "Bring your shots and {{n}} credits to any new phone.",
+    "apple": "Continue with Apple",
+    "google": "Continue with Google",
+    "legalPrefix": "By continuing you agree to our ",
+    "legalAnd": " and ",
+    "privacyPolicy": "Privacy Policy",
+    "legalSuffix": "."
+  },
+  "deleteAccount": {
+    "title": "Delete your account?",
+    "text": "All your shots and credits are erased for good. This can't be undone.",
+    "notePrefix": "Gold isn't cancelled by this. Cancel it in your ",
+    "noteStore": "App Store settings",
+    "noteSuffix": " first.",
+    "failed": "Couldn't delete your account. Check your connection and try again.",
+    "delete": "Delete"
+  },
+  "code": {
+    "title": "Enter your code",
+    "kicker": "Got a code?",
+    "fieldLabel": "Enter code",
+    "paste": "Paste",
+    "hint": "Codes come from Lumoz, creators or our support.",
+    "apply": "Apply code",
+    "error": {
+      "invalid_code": "This code doesn't work or has expired.",
+      "code_used_up": "This code has run out.",
+      "code_already_used": "You've already used this code.",
+      "too_many_attempts": "Too many tries. Wait a bit, then try again.",
+      "network": "Couldn't check the code. Check your connection."
+    },
+    "ticketLabel": "Ticket: plus {{n}} credits, code {{code}}",
+    "codeLabel": "Code",
+    "credits": "Credits",
+    "applied": "Applied",
+    "admit": "Admit · Lumoz",
+    "addedTitle": "Credits added",
+    "appliedTitle": "Code applied",
+    "addedText": "They're in your balance now and never expire.",
+    "appliedText": "Thanks! Your code is linked to your account.",
+    "balanceLabel": "Credits: {{from}} to {{to}}",
+    "credit": "Credit",
+    "backToProfile": "Back to profile"
+  },
+  "myPlan": {
+    "back": "Back to profile",
+    "title": "My plan",
+    "noneTitle": "No active plan",
+    "noneText": "Go Gold for fresh credits every week.",
+    "cardLabel": "{{plan}} active, {{price}} a week, renews {{date}}",
+    "active": "Active",
+    "price": "{{price}}/wk",
+    "weekly": "Weekly plan",
+    "renews": "Renews {{date}}",
+    "creditsLeft": "credits left",
+    "refillsTo": "Refills to {{n}} in",
+    "included": "Included",
+    "includedCredits": "{{n}} credits, refilled every week",
+    "includedLooks": "Every look, including new drops",
+    "manage": "Manage subscription",
+    "footnote": "Opens your App Store settings. Unused weekly credits don't roll over.\nCredits from packs and codes never expire."
   }
 }

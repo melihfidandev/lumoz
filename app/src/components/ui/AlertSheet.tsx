@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useState } from 'react';
-import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Keyboard, KeyboardAvoidingView, Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {
   Easing,
@@ -22,6 +22,13 @@ type AlertSheetProps = {
   onClose: () => void;
   accessibilityLabel: string;
   children: ReactNode;
+  /**
+   * Klavyeli panel (09b): panel klavyenin üstüne çıkar; açık klavyede dışarı ilk dokunuş
+   * sadece klavyeyi kapatır.
+   */
+  keyboard?: boolean;
+  /** İçerik aralığı; varsayılan 18 (09b'de 16). */
+  gap?: number;
 };
 
 const OPEN_MS = 300;
@@ -35,7 +42,7 @@ const DISMISS_VELOCITY = 900;
  * Tasarım: #161618 zemin, 28 köşe, üstte 40x5 tutamaç, arkada %74 karartma.
  * RN Modal üzerinde çalışır: tam ekran modallerin (kamera) üstünde de açılır.
  */
-export function AlertSheet({ open, onClose, accessibilityLabel, children }: AlertSheetProps) {
+export function AlertSheet({ open, onClose, accessibilityLabel, children, keyboard = false, gap }: AlertSheetProps) {
   const insets = useSafeAreaInsets();
   const { height: screenHeight } = useWindowDimensions();
   const [mounted, setMounted] = useState(open);
@@ -85,25 +92,40 @@ export function AlertSheet({ open, onClose, accessibilityLabel, children }: Aler
 
   if (!mounted) return null;
 
+  const onBackdrop = () => {
+    if (keyboard && Keyboard.isVisible()) Keyboard.dismiss();
+    else onClose();
+  };
+
   return (
     <Modal visible transparent animationType="none" statusBarTranslucent onRequestClose={onClose}>
       <GestureHandlerRootView style={styles.root}>
         <Animated.View style={[styles.backdrop, backdropStyle]}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessible={false} />
+          <Pressable style={StyleSheet.absoluteFill} onPress={onBackdrop} accessible={false} />
         </Animated.View>
-        <GestureDetector gesture={pan}>
-          <Animated.View
-            style={[styles.sheet, sheetStyle]}
-            accessibilityViewIsModal
-            accessibilityLabel={accessibilityLabel}
-            onAccessibilityEscape={onClose}
-          >
-            <View style={styles.handleArea}>
-              <View style={styles.handle} />
-            </View>
-            <View style={[styles.content, { paddingBottom: Math.max(insets.bottom, 34) }]}>{children}</View>
-          </Animated.View>
-        </GestureDetector>
+        <KeyboardAvoidingView behavior="padding" enabled={keyboard} pointerEvents="box-none">
+          <GestureDetector gesture={pan}>
+            <Animated.View
+              style={[styles.sheet, sheetStyle]}
+              accessibilityViewIsModal
+              accessibilityLabel={accessibilityLabel}
+              onAccessibilityEscape={onClose}
+            >
+              <View style={styles.handleArea}>
+                <View style={styles.handle} />
+              </View>
+              <View
+                style={[
+                  styles.content,
+                  { paddingBottom: keyboard ? 20 : Math.max(insets.bottom, 34) },
+                  gap !== undefined && { gap },
+                ]}
+              >
+                {children}
+              </View>
+            </Animated.View>
+          </GestureDetector>
+        </KeyboardAvoidingView>
       </GestureHandlerRootView>
     </Modal>
   );

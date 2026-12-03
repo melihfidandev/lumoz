@@ -24,7 +24,13 @@ export function Screen({ children, scroll = true, gap = space.lg }: ScreenProps)
   };
   if (!scroll) return <View style={[styles.root, styles.content, padding]}>{children}</View>;
   return (
-    <ScrollView style={styles.root} contentContainerStyle={[styles.content, padding]}>
+    // "handled": ekrandaki panellerde (09b) klavye açıkken düğmeye ilk dokunuş yutulmasın;
+    // React dokunuş olayları Modal'dan da bu ScrollView'a kabarcıklanır.
+    <ScrollView
+      style={styles.root}
+      contentContainerStyle={[styles.content, padding]}
+      keyboardShouldPersistTaps="handled"
+    >
       {children}
     </ScrollView>
   );
