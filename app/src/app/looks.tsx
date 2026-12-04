@@ -62,7 +62,6 @@ export default function LooksScreen() {
   );
 
   const promo = catalog && !searching ? promoFor(filter, catalog, list, shots?.shotsByEffect) : null;
-  const grid = promo ? results.filter((e) => e.id !== promo.effect.id) : results;
 
   const kicker =
     filter === 'all'
@@ -189,7 +188,7 @@ export default function LooksScreen() {
         <View style={[styles.empty, { paddingBottom: searching ? 120 : 80 }]}>{empty}</View>
       ) : (
         <FlatList
-          data={grid}
+          data={results}
           keyExtractor={(e) => e.id}
           numColumns={2}
           keyboardDismissMode="on-drag"
