@@ -10,6 +10,8 @@ const EFFECT_COLUMNS =
 
 /** NEW rozeti: son 7 günde yayınlanan efektler ("● 3 NEW THIS WEEK"). */
 const NEW_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+/** NEW LOOKS (Keşfet satırı + Looks › New) en son yayınlanan bu kadar efekti gösterir. */
+const NEWEST_LIMIT = 5;
 
 async function fetchEffects() {
   const { data, error } = await supabase
@@ -49,7 +51,7 @@ export type Catalog = {
   all: Effect[];
   /** Haftalık kullanıma göre; eşitlikte yönetici sırası (sort_order). */
   trending: Effect[];
-  /** Yayın tarihine göre en yeni önce. */
+  /** Yayın tarihine göre en yeni önce, en fazla 5. */
   newest: Effect[];
   /** Keşfet'teki lime FEATURED LOOK kartı. */
   featured: Effect | null;
@@ -57,6 +59,7 @@ export type Catalog = {
   mostPopular: Effect | null;
   /** Son 7 günde yayınlananların sayısı. */
   newThisWeek: number;
+  /** NEW rozeti: sadece en son yayınlanan efekt, o da son 7 gün içindeyse. */
   isNew: (effect: Effect) => boolean;
   /** HOT rozeti: bu haftanın en çok kullanılan efekti (en az 1 kullanım). */
   isHot: (effect: Effect) => boolean;
@@ -80,8 +83,12 @@ export function useCatalog() {
     if (!all) return undefined;
     const usesOf = (e: Effect) => useCounts?.get(e.id) ?? 0;
     const trending = [...all].sort((a, b) => usesOf(b) - usesOf(a));
-    const newest = [...all].sort((a, b) => b.published_at.localeCompare(a.published_at));
-    const isNew = (e: Effect) => fetchedAt - new Date(e.published_at).getTime() < NEW_WINDOW_MS;
+    const byDate = [...all].sort((a, b) => b.published_at.localeCompare(a.published_at));
+    const newest = byDate.slice(0, NEWEST_LIMIT);
+    const inWindow = (e: Effect) => fetchedAt - new Date(e.published_at).getTime() < NEW_WINDOW_MS;
+    const latest = byDate.at(0);
+    const newId = latest && inWindow(latest) ? latest.id : null;
+    const isNew = (e: Effect) => e.id === newId;
     const top = trending.at(0);
     const hotId = top && usesOf(top) > 0 ? top.id : null;
     return {
@@ -90,7 +97,7 @@ export function useCatalog() {
       newest,
       featured: all.find((e) => e.is_featured) ?? null,
       mostPopular: top ?? null,
-      newThisWeek: all.filter(isNew).length,
+      newThisWeek: all.filter(inWindow).length,
       isNew,
       isHot: (e) => e.id === hotId,
       bySlug: (slug) => all.find((e) => e.slug === slug),
