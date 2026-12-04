@@ -63,6 +63,11 @@ export default function LooksScreen() {
 
   const promo = catalog && !searching ? promoFor(filter, catalog, list, shots?.shotsByEffect) : null;
 
+  // Bu hafta yeni efekt yoksa "0 yeni" yerine nötr "son N görünüm".
+  const newKicker =
+    catalog && catalog.newThisWeek === 0
+      ? t('looks.countLatest', { n: catalog.newest.length })
+      : t('looks.countNew', { n: catalog?.newThisWeek ?? 0 });
   const kicker =
     filter === 'all'
       ? { text: t('looks.countAll', { n: catalog?.all.length ?? 0 }), color: colors.lime }
@@ -71,7 +76,7 @@ export default function LooksScreen() {
             text: t('looks.countSaved', { n: savedIds.length }),
             color: savedIds.length > 0 ? SAVED_KICKER : colors.textMuted,
           }
-        : { text: t('looks.countNew', { n: catalog?.newThisWeek ?? 0 }), color: colors.lime };
+        : { text: newKicker, color: colors.lime };
   const title = t(filter === 'all' ? 'looks.allTitle' : filter === 'saved' ? 'looks.savedTitle' : 'looks.newTitle');
 
   const choose = (next: Filter) => {
@@ -92,7 +97,9 @@ export default function LooksScreen() {
           }
           title={t('looks.noResultsTitle', { query: query.trim() })}
           text={t('looks.noResultsText')}
-          action={<Button label={t('looks.clearSearchButton')} onPress={() => setQuery('')} height={48} variant="secondary" />}
+          action={
+            <Button label={t('looks.clearSearchButton')} onPress={() => setQuery('')} height={48} variant="secondary" />
+          }
         />
       );
     if (filter === 'saved')
@@ -238,10 +245,11 @@ function promoFor(
     return effect ? { effect, kicker: (t) => t('looks.mostPopular') } : null;
   }
   if (filter === 'new') {
+    // Son 7 günde geldiyse JUST DROPPED; daha eskiyse "yeni" iddiası olmadan LATEST LOOK.
     const effect = catalog.newest.at(0);
-    return effect
-      ? { effect, kicker: (t) => t('looks.justDropped', { when: relativeDays(effect.published_at, t) }) }
-      : null;
+    if (!effect) return null;
+    const key = catalog.isNew(effect) ? 'looks.justDropped' : 'looks.latestLook';
+    return { effect, kicker: (t) => t(key, { when: relativeDays(effect.published_at, t) }) };
   }
   // Saved: en çok çektiği kayıtlı görünüm; hiç çekmediyse kart yok.
   let best: { effect: Effect; shots: number } | null = null;
