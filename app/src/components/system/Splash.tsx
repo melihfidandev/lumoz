@@ -33,6 +33,10 @@ const FADE_MS = 320;
 /** Ekranda logo yoksa (ör. derin bağlantı) en fazla bu kadar beklenir, sonra sadece solar. */
 const TARGET_WAIT_MS = 800;
 const LOGO_SIZE = 72;
+/** Katman ne olursa olsun en geç bu süre sonra kalkar (bekleme + hareket + solma ~1,4 sn). */
+const SAFETY_MS = TARGET_WAIT_MS + FADE_DELAY_MS + FADE_MS + 200;
+
+const finishSplash = () => useSplashStore.setState({ done: true });
 
 /**
  * Ekrandaki "Lumoz" logosunu sarar: açılış animasyonu logoyu buraya taşır. Animasyon bitene
@@ -73,16 +77,24 @@ export function SplashTransition({ children }: { children: ReactNode }) {
     return () => clearTimeout(timer);
   }, []);
 
+  // Emniyet: animasyon kesilse ya da hiç başlamasa bile katman bu süre sonunda kalkar
+  // (yoksa logo her ekranın üstünde asılı kalır).
+  useEffect(() => {
+    if (done) return;
+    const timer = setTimeout(finishSplash, SAFETY_MS);
+    return () => clearTimeout(timer);
+  }, [done]);
+
   const ready = logo !== null && (target !== null || timedOut);
   useEffect(() => {
     if (!ready || started.current || !logo) return;
     started.current = true;
-    const finish = () => useSplashStore.setState({ done: true });
+    // Kesilen animasyonda da (finished=false) bitir.
     const fadeOut = (delay: number) =>
       withDelay(
         delay,
-        withTiming(0, { duration: FADE_MS, easing: Easing.out(Easing.quad) }, (ok) => {
-          if (ok) scheduleOnRN(finish);
+        withTiming(0, { duration: FADE_MS, easing: Easing.out(Easing.quad) }, () => {
+          scheduleOnRN(finishSplash);
         }),
       );
 
