@@ -2,7 +2,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BuyCredits } from '@/components/BuyCredits';
 import { GoldPlanCard } from '@/components/credits/BalanceCards';
@@ -15,6 +14,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
 import { useCreditBalance } from '@/data/balance';
 import { upper } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { type Plan, plans, restorePurchases } from '@/lib/store';
 import { type PlanTier, useIntroEligible, useSubscription } from '@/lib/subscription';
 import { colors, fonts } from '@/theme';
@@ -29,7 +29,7 @@ export default function PaywallScreen() {
   // 04c'den gelindiyse satın alınca 08c gösterilmez: geri dönülür, üretim kendiliğinden başlar.
   const { resume } = useLocalSearchParams<{ resume?: string }>();
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const balance = useCreditBalance();
   const subscription = useSubscription();
   const [introEligible] = useIntroEligible();

@@ -3,7 +3,6 @@ import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -12,6 +11,7 @@ import { Text } from '@/components/ui/Text';
 import type { Effect } from '@/data/effects';
 import { privateImage, useSignedUrl } from '@/data/generation';
 import { upper } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { links } from '@/lib/links';
 import { useShootDraft } from '@/lib/shoot/draft';
 import type { Generation } from '@/lib/shoot/generate';
@@ -26,7 +26,7 @@ import { useStartShot } from './useStartShot';
  */
 export function FailureView({ generation, effect }: { generation: Generation; effect: Effect | undefined }) {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const rejected = generation.error_code === 'content_filtered';
   const { data: originalUrl } = useSignedUrl('originals', generation.input_path);
   const setPhoto = useShootDraft((s) => s.setPhoto);

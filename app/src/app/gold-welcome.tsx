@@ -4,12 +4,12 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, FadeInDown, ZoomIn } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
 import { upper } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { dateStamp } from '@/lib/shots/format';
 import { useSubscription, weeklyCredits } from '@/lib/subscription';
 import { colors, fonts } from '@/theme';
@@ -21,7 +21,7 @@ import { colors, fonts } from '@/theme';
 export default function GoldWelcomeScreen() {
   const { tier: param } = useLocalSearchParams<{ tier?: string }>();
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const subscription = useSubscription();
   const tier = param === 'gold_max' ? 'gold_max' : 'gold';
   const credits = weeklyCredits[tier];

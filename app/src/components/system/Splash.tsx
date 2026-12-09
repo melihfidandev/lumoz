@@ -1,5 +1,5 @@
 import { type ComponentRef, type ReactNode, useEffect, useRef, useState } from 'react';
-import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
+import { type LayoutChangeEvent, Platform, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   interpolateColor,
@@ -32,7 +32,11 @@ const FADE_DELAY_MS = 220;
 const FADE_MS = 320;
 /** Ekranda logo yoksa (ör. derin bağlantı) en fazla bu kadar beklenir, sonra sadece solar. */
 const TARGET_WAIT_MS = 800;
-const LOGO_SIZE = 72;
+/**
+ * Sistem splash'ındaki yazıyla aynı boy (app.json expo-splash-screen: iOS imageWidth 340, Android 245).
+ * Android 12+ logoyu ortadaki 192dp'lik daireye kırpar; orada yazı daireye sığacak kadar küçük.
+ */
+const LOGO_SIZE = Platform.OS === 'android' ? (72 * 245) / 340 : 72;
 /** Katman ne olursa olsun en geç bu süre sonra kalkar (bekleme + hareket + solma ~1,4 sn). */
 const SAFETY_MS = TARGET_WAIT_MS + FADE_DELAY_MS + FADE_MS + 200;
 

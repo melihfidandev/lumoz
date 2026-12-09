@@ -3,7 +3,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Editor } from '@/components/edit/Editor';
 import { LoadError } from '@/components/effects/LoadError';
@@ -15,6 +14,7 @@ import { useGeneration, useSignedUrl } from '@/data/generation';
 import { saveAdjustments } from '@/data/shotEdits';
 import { parseAdjustments, sameAdjustments } from '@/lib/edit/adjustments';
 import { editSourcesQuery } from '@/lib/edit/sources';
+import { useScreenInsets } from '@/lib/insets';
 import type { Generation } from '@/lib/shoot/generate';
 import { dateStamp } from '@/lib/shots/format';
 import { colors, space } from '@/theme';
@@ -27,7 +27,7 @@ import { colors, space } from '@/theme';
 export default function EditScreen() {
   const { id, strength } = useLocalSearchParams<{ id: string; strength?: string }>();
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const generation = useGeneration(id);
 
   if (generation.data?.status === 'succeeded') {

@@ -44,7 +44,10 @@
         {
           "backgroundColor": "#0B0B0C",
           "image": "./assets/images/splash-logo.png",
-          "imageWidth": 340
+          "imageWidth": 340,
+          "android": {
+            "imageWidth": 245
+          }
         }
       ],
       [

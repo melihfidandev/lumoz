@@ -3,7 +3,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BeforeAfter } from '@/components/effects/BeforeAfter';
 import { LoadError } from '@/components/effects/LoadError';
@@ -16,13 +15,14 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { type Effect, useCatalog } from '@/data/effects';
 import { upper, upperName } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { localized } from '@/lib/localized';
 import { colors, fonts, space } from '@/theme';
 
 /** 03 · Efekt detayı: hazır önce/sonra örneği, açıklama, maliyet/süre/çıktı, kullan. */
 export default function EffectDetailScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const { t } = useTranslation();
   const { catalog, isError, refetch } = useCatalog();
   const effect = catalog?.bySlug(slug);

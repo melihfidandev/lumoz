@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PlanTag, SegmentBar } from '@/components/credits/parts';
 import { PurchaseFailedSheet } from '@/components/sheets/PurchaseSheets';
@@ -15,6 +14,7 @@ import { Text } from '@/components/ui/Text';
 import { useCreditBalance } from '@/data/balance';
 import { upper } from '@/i18n';
 import { refillCountdown, shortDay } from '@/lib/credits/format';
+import { useScreenInsets } from '@/lib/insets';
 import { links } from '@/lib/links';
 import { plans } from '@/lib/store';
 import { nextRefill, useSubscription } from '@/lib/subscription';
@@ -27,7 +27,7 @@ import { colors, fonts } from '@/theme';
  */
 export default function MyPlanScreen() {
   const { t, i18n } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const now = useNow(60_000);
   const balance = useCreditBalance();
   const { tier, renewsAt } = useSubscription();

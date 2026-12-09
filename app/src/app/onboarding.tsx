@@ -10,7 +10,6 @@ import Animated, {
   useAnimatedStyle,
   useScrollOffset,
 } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BeforeAfterArt, LookGridArt } from '@/components/onboarding/OnboardingArt';
 import { LogoAnchor } from '@/components/system/Splash';
@@ -18,6 +17,7 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
 import { upper } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { storage, StorageKeys } from '@/lib/storage';
 import { colors, fonts } from '@/theme';
 
@@ -35,7 +35,7 @@ function finish() {
  */
 export default function OnboardingScreen() {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const { width } = useWindowDimensions();
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const offset = useScrollOffset(scrollRef);

@@ -2,7 +2,6 @@ import * as Haptics from 'expo-haptics';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
@@ -18,6 +17,7 @@ import {
   isBipolar,
   withAdjustment,
 } from '@/lib/edit/adjustments';
+import { useScreenInsets } from '@/lib/insets';
 import { colors, fonts, space } from '@/theme';
 
 import { EditRuler } from './EditRuler';
@@ -49,7 +49,7 @@ type EditorProps = {
 export function Editor(props: EditorProps) {
   const { adjustments, onChange, renderPhoto, stamp, loading, failed, onRetry, onClose, action, footer } = props;
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   // Açılışta ilk değişmiş ayar seçili (yoksa Exposure).
   const [selected, setSelected] = useState<AdjustmentKey>(
     () => ADJUSTMENT_KEYS.find((key) => adjustments[key]) ?? 'exposure',

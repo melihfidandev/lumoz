@@ -12,7 +12,6 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useSavedToggle } from '@/components/effects/useSavedToggle';
 import { ShotSheets, type ShotSheet } from '@/components/gallery/ShotSheets';
@@ -30,6 +29,7 @@ import { useGeneration, useSignedUrl } from '@/data/generation';
 import { useMyShotStats } from '@/data/myShots';
 import { upperName } from '@/i18n';
 import { parseAdjustments } from '@/lib/edit/adjustments';
+import { useScreenInsets } from '@/lib/insets';
 import { localized } from '@/lib/localized';
 import { useShootDraft } from '@/lib/shoot/draft';
 import { dateStamp, shortDate } from '@/lib/shots/format';
@@ -40,7 +40,7 @@ import { colors, fonts, space } from '@/theme';
 export default function ShotDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const { width } = useWindowDimensions();
   const gallery = useGallery();
   const single = useGeneration(id);

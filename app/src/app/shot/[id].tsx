@@ -1,7 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LoadError } from '@/components/effects/LoadError';
 import { FailureView } from '@/components/shoot/FailureView';
@@ -11,6 +10,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useCatalog } from '@/data/effects';
 import { isActive, useGeneration } from '@/data/generation';
+import { useScreenInsets } from '@/lib/insets';
 import { colors, space } from '@/theme';
 
 /** Tek çekimin yaşamı: 05 işleniyor → 06 sonuç ya da 05b/05c başarısız. Galeri de buraya açar. */
@@ -28,7 +28,7 @@ export default function ShotScreen() {
 
 function Placeholder({ error, onRetry }: { error: boolean; onRetry: () => void }) {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   return (
     <View style={[styles.root, { paddingTop: insets.top }]}>
       <IconButton icon="close" onPress={() => router.back()} accessibilityLabel={t('common.close')} />

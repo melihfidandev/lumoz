@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
 import { upper } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { colors, fonts } from '@/theme';
 
 import { CornerBrackets } from './parts';
@@ -30,7 +30,7 @@ type PermissionScreenProps = {
 
 /** 04d / 04e ortak iskeleti: büyük ikon kutusu, başlık, kutu, alt düğmeler. */
 export function PermissionScreen(props: PermissionScreenProps) {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   return (
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, 40) }]}>
       <View style={styles.top}>

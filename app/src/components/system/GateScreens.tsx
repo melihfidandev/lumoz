@@ -2,7 +2,6 @@ import * as StoreReview from 'expo-store-review';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LogoAnchor } from '@/components/system/Splash';
 import { Button } from '@/components/ui/Button';
@@ -10,6 +9,7 @@ import { Icon, type IconName } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
 import type { AppConfig } from '@/data/appConfig';
 import { upper } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { links } from '@/lib/links';
 import { localized } from '@/lib/localized';
 import { storage, StorageKeys } from '@/lib/storage';
@@ -34,7 +34,7 @@ type GateLayoutProps = {
 
 /** 11a / 11b ortak iskelet: logo, 128px ikon kutusu, ortalanmış metin, altta tek düğme. Kapanmaz. */
 function GateLayout({ icon, tint, kicker, title, text, children, action }: GateLayoutProps) {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   return (
     <View
       style={[styles.root, { paddingTop: Math.max(insets.top, 20) + 6, paddingBottom: Math.max(insets.bottom, 40) }]}

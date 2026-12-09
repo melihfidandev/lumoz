@@ -5,7 +5,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState, Linking, Pressable, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PermissionPoints, PermissionScreen, SettingsSteps } from '@/components/shoot/PermissionScreen';
 import { CornerBrackets } from '@/components/shoot/parts';
@@ -13,6 +12,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
 import { useCatalog } from '@/data/effects';
 import { upper, upperName } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { localized } from '@/lib/localized';
 import { useShootDraft } from '@/lib/shoot/draft';
 import { pickFromLibrary } from '@/lib/shoot/pick';
@@ -93,7 +93,7 @@ export default function CameraScreen() {
 
 function Viewfinder({ onLibrary }: { onLibrary: () => void }) {
   const { t, i18n } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const { catalog } = useCatalog();
   const effect = catalog?.bySlug(slug);

@@ -3,7 +3,6 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EffectImage } from '@/components/effects/EffectImage';
 import { IconButton } from '@/components/ui/IconButton';
@@ -12,6 +11,7 @@ import { type Catalog, type Effect } from '@/data/effects';
 import { useSignedUrl } from '@/data/generation';
 import { upper, upperName } from '@/i18n';
 import { parseAdjustments } from '@/lib/edit/adjustments';
+import { useScreenInsets } from '@/lib/insets';
 import { localized } from '@/lib/localized';
 import { useShootDraft } from '@/lib/shoot/draft';
 import type { Generation } from '@/lib/shoot/generate';
@@ -36,7 +36,7 @@ export function ResultView({
   catalog: Catalog | undefined;
 }) {
   const { t, i18n } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const { data: resultUrl } = useSignedUrl('results', generation.output_path);
   const { data: originalUrl } = useSignedUrl('originals', generation.input_path);
   const setPhoto = useShootDraft((s) => s.setPhoto);

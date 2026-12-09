@@ -4,7 +4,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BalancePill, CornerBrackets, GenerateButton, SelectedLook } from '@/components/shoot/parts';
 import { useStartShot } from '@/components/shoot/useStartShot';
@@ -15,6 +14,7 @@ import { Text } from '@/components/ui/Text';
 import { useCreditBalance } from '@/data/balance';
 import { type Effect, useCatalog } from '@/data/effects';
 import { upper } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { useShootDraft } from '@/lib/shoot/draft';
 import { pickFromLibrary } from '@/lib/shoot/pick';
 import { colors, fonts, space } from '@/theme';
@@ -25,7 +25,7 @@ import { colors, fonts, space } from '@/theme';
  */
 export default function ShootScreen() {
   const { slug, source } = useLocalSearchParams<{ slug: string; source?: string }>();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const { t } = useTranslation();
   const { catalog } = useCatalog();
   const effect = catalog?.bySlug(slug);

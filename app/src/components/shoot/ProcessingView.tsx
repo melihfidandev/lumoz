@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/ui/Icon';
 import { IconButton } from '@/components/ui/IconButton';
@@ -12,6 +11,7 @@ import { Text } from '@/components/ui/Text';
 import type { Effect } from '@/data/effects';
 import { privateImage, useSignedUrl } from '@/data/generation';
 import { upper } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { localized } from '@/lib/localized';
 import type { Generation } from '@/lib/shoot/generate';
 import { estimateProgress, useNow } from '@/lib/shoot/progress';
@@ -24,7 +24,7 @@ const STEPS = ['scan', 'light', 'look', 'finish'] as const;
 /** 05 · İşleniyor. Kullanıcı çıkabilir; çekim galeriye düşer. */
 export function ProcessingView({ generation, effect }: { generation: Generation; effect: Effect | undefined }) {
   const { t, i18n } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const { data: originalUrl } = useSignedUrl('originals', generation.input_path);
   const est = effect?.est_seconds ?? 15;
   const now = useNow();

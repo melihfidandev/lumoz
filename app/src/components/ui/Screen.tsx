@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useScreenInsets } from '@/lib/insets';
 import { colors, size, space } from '@/theme';
 
 type ScreenProps = {
@@ -16,7 +16,7 @@ type ScreenProps = {
  * Tasarımdaki 60px üst boşluk durum çubuğunu da içeriyor; telefonda karşılığı güvenli alan.
  */
 export function Screen({ children, scroll = true, gap = space.lg }: ScreenProps) {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const padding = {
     paddingTop: insets.top,
     gap,

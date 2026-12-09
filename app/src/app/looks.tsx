@@ -3,7 +3,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EffectCard } from '@/components/effects/EffectCard';
 import { LoadError } from '@/components/effects/LoadError';
@@ -20,6 +19,7 @@ import { Text } from '@/components/ui/Text';
 import { type Catalog, type Effect, useCatalog } from '@/data/effects';
 import { useMyShotStats } from '@/data/myShots';
 import { upper } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { localized } from '@/lib/localized';
 import { relativeDays } from '@/lib/relativeTime';
 import { colors, fonts, space } from '@/theme';
@@ -36,7 +36,7 @@ const SAVED_KICKER = '#FF8A4C';
 /** 02b / 02c / 02d: tüm görünümler. Aynı ekran, üç filtre + arama. */
 export default function LooksScreen() {
   const { t, i18n } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const params = useLocalSearchParams<{ filter?: string }>();
   const [filter, setFilter] = useState<Filter>(isFilter(params.filter) ? params.filter : 'all');
   const [query, setQuery] = useState('');

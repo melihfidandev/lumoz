@@ -3,7 +3,6 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LoadError } from '@/components/effects/LoadError';
 import { GalleryEmpty } from '@/components/gallery/GalleryEmpty';
@@ -15,6 +14,7 @@ import { type Catalog, useCatalog } from '@/data/effects';
 import { type Shot, useGallery } from '@/data/gallery';
 import { useMyShotStats } from '@/data/myShots';
 import { upper } from '@/i18n';
+import { useScreenInsets } from '@/lib/insets';
 import { localized } from '@/lib/localized';
 import { dayLabel } from '@/lib/shots/format';
 import { buildGalleryRows, type GalleryRow } from '@/lib/shots/layout';
@@ -26,7 +26,7 @@ const NEW_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** 07 · Galeri ("My shots"). Boş (07-2), işleniyor kartı (07-3), yükleniyor ve hata hâlleriyle. */
 export default function GalleryScreen() {
-  const insets = useSafeAreaInsets();
+  const insets = useScreenInsets();
   const { data: stats, refetch: refetchStats } = useMyShotStats();
   const gallery = useGallery();
   const { refetch: refetchGallery } = gallery;
