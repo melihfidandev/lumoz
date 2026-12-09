@@ -28,17 +28,16 @@ const ICONS: Record<AdjustmentKey, IconName> = {
 
 // Karo çerçevesi boyunca dolan halka (56×56, köşe 15, çizgi kenarın üstünde).
 // ±100: üst ortadan başlar, + saat yönü, − ters yön; tam değer = yarım tur.
-// 0–100: alt ortadan saat yönünde; tam değer = tam tur.
+// 0–100: üst ortadan saat yönünün tersine (sola doğru); tam değer = tam tur.
 const RING_CW_TOP = 'M28 1H40A15 15 0 0 1 55 16V40A15 15 0 0 1 40 55H16A15 15 0 0 1 1 40V16A15 15 0 0 1 16 1Z';
 const RING_CCW_TOP = 'M28 1H16A15 15 0 0 0 1 16V40A15 15 0 0 0 16 55H40A15 15 0 0 0 55 40V16A15 15 0 0 0 40 1Z';
-const RING_CW_BOTTOM = 'M28 55H16A15 15 0 0 1 1 40V16A15 15 0 0 1 16 1H40A15 15 0 0 1 55 16V40A15 15 0 0 1 40 55Z';
 /** Yolun uzunluğu: 4 × 24 düz + 4 çeyrek daire (r 15). */
 const RING_LENGTH = 96 + 4 * ((Math.PI * 15) / 2);
 
 function Ring({ adjustment, value }: { adjustment: AdjustmentKey; value: number }) {
   const bipolar = isBipolar(adjustment);
   const fraction = bipolar ? Math.abs(value) / 200 : value / 100;
-  const d = !bipolar ? RING_CW_BOTTOM : value > 0 ? RING_CW_TOP : RING_CCW_TOP;
+  const d = bipolar && value > 0 ? RING_CW_TOP : RING_CCW_TOP;
   return (
     <Svg width={56} height={56} viewBox="0 0 56 56" style={styles.ring} pointerEvents="none">
       <Path
