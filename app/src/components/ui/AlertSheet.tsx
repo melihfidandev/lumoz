@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useEffectEvent, useState } from 'react';
 import { Keyboard, KeyboardAvoidingView, Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {
@@ -20,6 +20,8 @@ import { colors, fonts } from '@/theme';
 type AlertSheetProps = {
   open: boolean;
   onClose: () => void;
+  /** Kapanma animasyonu bitti: ardından başka panel açılabilir (iOS iki Modal'ı üst üste açmaz). */
+  onClosed?: () => void;
   accessibilityLabel: string;
   children: ReactNode;
   /**
@@ -42,7 +44,15 @@ const DISMISS_VELOCITY = 900;
  * Tasarım: #161618 zemin, 28 köşe, üstte 40x5 tutamaç, arkada %74 karartma.
  * RN Modal üzerinde çalışır: tam ekran modallerin (kamera) üstünde de açılır.
  */
-export function AlertSheet({ open, onClose, accessibilityLabel, children, keyboard = false, gap }: AlertSheetProps) {
+export function AlertSheet({
+  open,
+  onClose,
+  onClosed,
+  accessibilityLabel,
+  children,
+  keyboard = false,
+  gap,
+}: AlertSheetProps) {
   const insets = useSafeAreaInsets();
   const { height: screenHeight } = useWindowDimensions();
   const [mounted, setMounted] = useState(open);
@@ -51,6 +61,10 @@ export function AlertSheet({ open, onClose, accessibilityLabel, children, keyboa
 
   // Açılış: önce Modal'ı bağla, sonra kaydır. Kapanış: kaydır, sonra Modal'ı kaldır.
   if (open && !mounted) setMounted(true);
+  const closed = useEffectEvent(() => {
+    setMounted(false);
+    if (mounted) onClosed?.();
+  });
   useEffect(() => {
     if (open) {
       drag.set(0);
@@ -61,9 +75,10 @@ export function AlertSheet({ open, onClose, accessibilityLabel, children, keyboa
         }),
       );
     } else {
+      const unmount = () => closed();
       progress.set(
         withTiming(0, { duration: CLOSE_MS, easing: Easing.in(Easing.cubic) }, (finished) => {
-          if (finished) scheduleOnRN(setMounted, false);
+          if (finished) scheduleOnRN(unmount);
         }),
       );
     }

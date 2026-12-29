@@ -96,6 +96,8 @@
     "useCode": "Use a code",
     "language": "Language",
     "newLookAlerts": "New look alerts",
+    "aiConsent": "AI photo processing",
+    "tryAgain": "Try again",
     "privacy": "Privacy & terms",
     "help": "Help & contact",
     "rate": "Rate Lumoz",
@@ -202,6 +204,20 @@
     "text": "Lumoz needs permission to add photos to your library.",
     "path": "Settings › Lumoz › Photos",
     "value": "Add photos only"
+  },
+  "consent": {
+    "title": "Before your first shot",
+    "sendTitle": "Your photos are sent to AI",
+    "sendText": "fal and Google process them to create your shots.",
+    "faceTitle": "No face recognition",
+    "faceText": "Some looks find where your face is, never who you are.",
+    "deleteTitle": "Delete it any time",
+    "deleteText": "Delete a shot and we remove its photos from Lumoz.",
+    "allowAndGenerate": "Allow & generate",
+    "allow": "Allow",
+    "once": "Allow once and we won't ask again.",
+    "privacy": "Privacy Policy",
+    "failed": "That didn't save. Check your connection and try again."
   },
   "offline": {
     "title": "You're offline",

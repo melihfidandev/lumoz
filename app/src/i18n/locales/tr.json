@@ -96,6 +96,8 @@
     "useCode": "Kod kullan",
     "language": "Dil",
     "newLookAlerts": "Yeni görünüm bildirimleri",
+    "aiConsent": "Yapay zekâ izni",
+    "tryAgain": "Tekrar dene",
     "privacy": "Gizlilik ve şartlar",
     "help": "Yardım ve iletişim",
     "rate": "Lumoz'u puanla",
@@ -202,6 +204,20 @@
     "text": "Lumoz'un fotoğraflarını arşivine ekleyebilmesi için izin gerekiyor.",
     "path": "Ayarlar › Lumoz › Fotoğraflar",
     "value": "Yalnızca ekle"
+  },
+  "consent": {
+    "title": "İlk çekiminden önce",
+    "sendTitle": "Fotoğrafların yapay zekâya gönderilir",
+    "sendText": "Çekimlerini oluşturmak için fal ve Google işler.",
+    "faceTitle": "Yüz tanıma yok",
+    "faceText": "Bazı görünümler yüzünün yerini bulur, kim olduğunu değil.",
+    "deleteTitle": "İstediğin zaman sil",
+    "deleteText": "Çekimi silersen fotoğraflarını Lumoz'dan kaldırırız.",
+    "allowAndGenerate": "İzin ver ve oluştur",
+    "allow": "İzin ver",
+    "once": "İzin verirsen bir daha sormayız.",
+    "privacy": "Gizlilik Politikası",
+    "failed": "Kaydedilemedi. Bağlantını kontrol edip tekrar dene."
   },
   "offline": {
     "title": "İnternet yok",

@@ -9,6 +9,7 @@ import { Linking, StyleSheet } from 'react-native';
 
 import { DevToolsSection } from '@/components/dev/DevToolsSection';
 import { ConnectCard, DeleteAccountRow, ProfileBalanceCard, ProfileHeader } from '@/components/profile/ProfileParts';
+import { AiConsentSheet } from '@/components/sheets/AiConsentSheet';
 import { CodeSheet } from '@/components/sheets/CodeSheet';
 import { ConnectSheet } from '@/components/sheets/ConnectSheet';
 import { DeleteAccountSheet } from '@/components/sheets/DeleteAccountSheet';
@@ -18,6 +19,7 @@ import { ListGroup, ListRow } from '@/components/ui/ListRow';
 import { Screen } from '@/components/ui/Screen';
 import { Switch } from '@/components/ui/Switch';
 import { Text } from '@/components/ui/Text';
+import { useAiConsent, useSetAiConsent } from '@/data/aiConsent';
 import { useCreditBalance } from '@/data/balance';
 import { currentLanguage, languages } from '@/i18n';
 import { deleteAccount, useLinkedProvider, useNewLookAlerts } from '@/lib/account';
@@ -26,7 +28,7 @@ import { restorePurchases } from '@/lib/store';
 import { useSubscription } from '@/lib/subscription';
 import { colors } from '@/theme';
 
-type Sheet = 'none' | 'connect' | 'code' | 'delete';
+type Sheet = 'none' | 'connect' | 'code' | 'consent' | 'delete';
 
 /**
  * 09 / 09-2 · Profil: hesap (misafirse Apple/Google bağla kartı), bakiye ya da haftalık Gold,
@@ -39,6 +41,8 @@ export default function ProfileScreen() {
   const subscription = useSubscription();
   const provider = useLinkedProvider();
   const alerts = useNewLookAlerts(() => void Linking.openSettings());
+  const { data: aiAllowed = false } = useAiConsent();
+  const aiConsent = useSetAiConsent();
   const [sheet, setSheet] = useState<Sheet>('none');
   const [restoring, setRestoring] = useState(false);
   const [restoreResult, setRestoreResult] = useState<RestoreResult | null>(null);
@@ -91,6 +95,19 @@ export default function ProfileScreen() {
           }}
           checked={alerts.enabled}
           trailing={<Switch value={alerts.enabled} />}
+        />
+        <ListRow
+          label={t('profile.aiConsent')}
+          value={aiConsent.isError ? t('profile.tryAgain') : undefined}
+          onPress={() => {
+            Haptics.selectionAsync();
+            // Kapatmak hemen; açmak için önce neye izin verildiği gösterilir.
+            if (aiAllowed) aiConsent.mutate(false);
+            else setSheet('consent');
+          }}
+          checked={aiAllowed}
+          busy={aiConsent.isPending}
+          trailing={<Switch value={aiAllowed} />}
           last
         />
       </ListGroup>
@@ -114,6 +131,7 @@ export default function ProfileScreen() {
 
       <ConnectSheet open={sheet === 'connect'} onClose={close} credits={balance.data?.total ?? 0} />
       <CodeSheet open={sheet === 'code'} onClose={close} />
+      <AiConsentSheet open={sheet === 'consent'} from="profile" onClose={close} onAllowed={close} />
       <DeleteAccountSheet
         open={sheet === 'delete'}
         onClose={close}

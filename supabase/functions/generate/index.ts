@@ -1,7 +1,7 @@
 // POST /functions/v1/generate  { effectId, inputPath, simulate? }
 //
 // 1. Kullanıcıyı doğrular.
-// 2. start_generation: kredi düşer, satır 'pending' (yetersiz kredide 402).
+// 2. start_generation: yapay zekâ izni yoksa 403; kredi düşer, satır 'pending' (yetersiz kredide 402).
 // 3. Hemen 202 + üretim satırını döndürür; uygulama galeriyi Realtime ile izler.
 // 4. Arka planda üretim akışını başlatır (_shared/pipeline.ts); devamını fal-webhook sürdürür.
 import { failGeneration, startPipeline } from '../_shared/pipeline.ts';
@@ -30,6 +30,7 @@ function parseSimulate(value: unknown): Simulation | null {
 
 const STATUS_BY_DB_ERROR: Record<string, number> = {
   insufficient_credits: 402,
+  consent_required: 403,
   effect_not_found: 404,
   input_not_found: 404,
   invalid_input_path: 400,

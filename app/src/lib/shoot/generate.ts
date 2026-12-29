@@ -8,7 +8,7 @@ export type Generation = Tables<'generations'>;
 
 export type StartResult =
   | { ok: true; generation: Generation }
-  | { ok: false; reason: 'insufficient_credits' | 'offline' | 'input_not_found' | 'failed' };
+  | { ok: false; reason: 'insufficient_credits' | 'consent_required' | 'offline' | 'input_not_found' | 'failed' };
 
 async function errorCode(error: FunctionsHttpError): Promise<string | null> {
   try {
@@ -33,6 +33,7 @@ export async function startGeneration(effectId: string, inputPath: string): Prom
   if (error instanceof FunctionsHttpError) {
     const code = await errorCode(error);
     if (code === 'insufficient_credits') return { ok: false, reason: 'insufficient_credits' };
+    if (code === 'consent_required') return { ok: false, reason: 'consent_required' };
     if (code === 'input_not_found') return { ok: false, reason: 'input_not_found' };
     console.warn('[generate]', code);
     return { ok: false, reason: 'failed' };
