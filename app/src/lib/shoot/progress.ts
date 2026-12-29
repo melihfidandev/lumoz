@@ -1,7 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 
 /** Bitmeden %95'te bekler; gerçek bitiş Realtime ile gelir. */
 const MAX_FAKE = 95;
+
+/** Sonuç gelince çubuk bu sürede %100'e dolar, "Bitiş" tiki görünsün diye kısa bir an bekler. */
+const FILL_MS = 500;
+const HOLD_MS = 350;
 
 /**
  * Sağlayıcı yüzde vermediği için geçen süreye göre tahmini ilerleme:
@@ -27,4 +31,27 @@ export function useNow(active = true, intervalMs = 250): number {
     return () => clearInterval(timer);
   }, [active, intervalMs]);
   return now;
+}
+
+/** İş bitince çubuğun kalan kısmını doldurur (0 → 1); dolup kısa beklemeden sonra `onFilled`. */
+export function useFinishFill(finished: boolean, onFilled: () => void): number {
+  const [fill, setFill] = useState(0);
+  const done = useEffectEvent(onFilled);
+  useEffect(() => {
+    if (!finished) return;
+    const startedAt = Date.now();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const tick = () => {
+      const t = Math.min(1, (Date.now() - startedAt) / FILL_MS);
+      setFill(1 - (1 - t) ** 2);
+      if (t < 1) frame = requestAnimationFrame(tick);
+      else timer = setTimeout(() => done(), HOLD_MS);
+    };
+    let frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [finished]);
+  return fill;
 }

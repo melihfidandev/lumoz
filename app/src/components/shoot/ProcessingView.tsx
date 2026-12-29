@@ -9,27 +9,40 @@ import { Icon } from '@/components/ui/Icon';
 import { IconButton } from '@/components/ui/IconButton';
 import { Text } from '@/components/ui/Text';
 import type { Effect } from '@/data/effects';
-import { privateImage, useSignedUrl } from '@/data/generation';
+import { isActive, privateImage, useSignedUrl } from '@/data/generation';
 import { upper } from '@/i18n';
 import { useScreenInsets } from '@/lib/insets';
 import { localized } from '@/lib/localized';
 import type { Generation } from '@/lib/shoot/generate';
-import { estimateProgress, useNow } from '@/lib/shoot/progress';
+import { estimateProgress, useFinishFill, useNow } from '@/lib/shoot/progress';
 import { colors, fonts, space } from '@/theme';
 
 import { CornerBrackets } from './parts';
 
 const STEPS = ['scan', 'light', 'look', 'finish'] as const;
 
+type ProcessingViewProps = {
+  generation: Generation;
+  effect: Effect | undefined;
+  /** Çekim bitti ve çubuk %100'e doldu: sonuç açılabilir. */
+  onFinished: () => void;
+};
+
 /** 05 · İşleniyor. Kullanıcı çıkabilir; çekim galeriye düşer. */
-export function ProcessingView({ generation, effect }: { generation: Generation; effect: Effect | undefined }) {
+export function ProcessingView({ generation, effect, onFinished }: ProcessingViewProps) {
   const { t, i18n } = useTranslation();
   const insets = useScreenInsets();
   const { data: originalUrl } = useSignedUrl('originals', generation.input_path);
   const est = effect?.est_seconds ?? 15;
-  const now = useNow();
-  const percent = estimateProgress(generation.created_at, est, now);
-  const stepIndex = Math.min(3, Math.floor(percent / 25));
+  const finished = !isActive(generation);
+  const now = useNow(!finished);
+  const estimated = estimateProgress(generation.created_at, est, now);
+  const fill = useFinishFill(finished, onFinished);
+  const percent = Math.round(estimated + (100 - estimated) * fill);
+  // %100'de 4 olur: dört adım da tikli.
+  const stepIndex = Math.floor(percent / 25);
+  // Çubuk dolarken sonucun adresi hazırlansın; sonuç ekranı beklemesin.
+  useSignedUrl('results', generation.output_path);
 
   const [frameHeight, setFrameHeight] = useState(0);
   const scan = useSharedValue(0);

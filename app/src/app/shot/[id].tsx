@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -19,9 +20,18 @@ export default function ShotScreen() {
   const { data: generation, isError, refetch } = useGeneration(id);
   const { catalog } = useCatalog();
   const effect = generation ? catalog?.byId(generation.effect_id) : undefined;
+  // İşlenirken izlenen çekim: bitince önce çubuk %100'e dolar, sonra sonuç açılır.
+  // Galeriden açılan bitmiş çekimde sonuç hemen gelir.
+  const [watchedId, setWatchedId] = useState<string | null>(null);
+  const active = !!generation && isActive(generation);
+  if (active && watchedId !== id) setWatchedId(id);
 
   if (!generation) return <Placeholder error={isError} onRetry={() => void refetch()} />;
-  if (isActive(generation)) return <ProcessingView generation={generation} effect={effect} />;
+  if (active || (generation.status === 'succeeded' && watchedId === id)) {
+    return (
+      <ProcessingView key={id} generation={generation} effect={effect} onFinished={() => setWatchedId(null)} />
+    );
+  }
   if (generation.status === 'failed') return <FailureView generation={generation} effect={effect} />;
   return <ResultView generation={generation} effect={effect} catalog={catalog} />;
 }
