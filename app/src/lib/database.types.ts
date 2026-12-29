@@ -10,6 +10,7 @@ export type Database = {
     Tables: {
       app_config: {
         Row: {
+          ai_consent_version: number;
           id: boolean;
           latest_app_version_android: string | null;
           latest_app_version_ios: string | null;
@@ -22,6 +23,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          ai_consent_version?: number;
           id?: boolean;
           latest_app_version_android?: string | null;
           latest_app_version_ios?: string | null;
@@ -33,6 +35,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: {
+          ai_consent_version?: number;
           id?: boolean;
           latest_app_version_android?: string | null;
           latest_app_version_ios?: string | null;
@@ -239,24 +242,36 @@ export type Database = {
       effect_secrets: {
         Row: {
           effect_id: string;
+          helpers: string[];
           model: string;
           params: NonNullable<Json>;
-          prompt: NonNullable<Json>;
+          prompt: string;
+          prompt_no_sky: string | null;
+          step: string | null;
+          step_params: NonNullable<Json>;
           updated_at: string;
         };
         ComputedFields: never;
         Insert: {
           effect_id: string;
+          helpers?: string[];
           model: string;
           params?: NonNullable<Json>;
-          prompt: NonNullable<Json>;
+          prompt: string;
+          prompt_no_sky?: string | null;
+          step?: string | null;
+          step_params?: NonNullable<Json>;
           updated_at?: string;
         };
         Update: {
           effect_id?: string;
+          helpers?: string[];
           model?: string;
           params?: NonNullable<Json>;
-          prompt?: NonNullable<Json>;
+          prompt?: string;
+          prompt_no_sky?: string | null;
+          step?: string | null;
+          step_params?: NonNullable<Json>;
           updated_at?: string;
         };
         Relationships: [
@@ -287,6 +302,7 @@ export type Database = {
           slug: string;
           sort_order: number;
           tagline: NonNullable<Json>;
+          tip: Json | null;
           updated_at: string;
         };
         ComputedFields: never;
@@ -307,6 +323,7 @@ export type Database = {
           slug: string;
           sort_order?: number;
           tagline: NonNullable<Json>;
+          tip?: Json | null;
           updated_at?: string;
         };
         Update: {
@@ -326,9 +343,107 @@ export type Database = {
           slug?: string;
           sort_order?: number;
           tagline?: NonNullable<Json>;
+          tip?: Json | null;
           updated_at?: string;
         };
         Relationships: [];
+      };
+      generation_errors: {
+        Row: {
+          attempt: number;
+          code: string;
+          created_at: string;
+          effect_id: string | null;
+          generation_id: string | null;
+          id: number;
+          message: string | null;
+          provider_request_id: string | null;
+          step: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempt?: number;
+          code: string;
+          created_at?: string;
+          effect_id?: string | null;
+          generation_id?: string | null;
+          id?: never;
+          message?: string | null;
+          provider_request_id?: string | null;
+          step: string;
+        };
+        Update: {
+          attempt?: number;
+          code?: string;
+          created_at?: string;
+          effect_id?: string | null;
+          generation_id?: string | null;
+          id?: never;
+          message?: string | null;
+          provider_request_id?: string | null;
+          step?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'generation_errors_effect_id_fkey';
+            columns: ['effect_id'];
+            isOneToOne: false;
+            referencedRelation: 'effects';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'generation_errors_generation_id_fkey';
+            columns: ['generation_id'];
+            isOneToOne: false;
+            referencedRelation: 'generations';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      generation_steps: {
+        Row: {
+          attempt: number;
+          created_at: string;
+          finished_at: string | null;
+          generation_id: string;
+          output: Json | null;
+          provider_request_id: string | null;
+          status: string;
+          step: string;
+          token: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          attempt?: number;
+          created_at?: string;
+          finished_at?: string | null;
+          generation_id: string;
+          output?: Json | null;
+          provider_request_id?: string | null;
+          status?: string;
+          step: string;
+          token?: string;
+        };
+        Update: {
+          attempt?: number;
+          created_at?: string;
+          finished_at?: string | null;
+          generation_id?: string;
+          output?: Json | null;
+          provider_request_id?: string | null;
+          status?: string;
+          step?: string;
+          token?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'generation_steps_generation_id_fkey';
+            columns: ['generation_id'];
+            isOneToOne: false;
+            referencedRelation: 'generations';
+            referencedColumns: ['id'];
+          },
+        ];
       };
       generations: {
         Row: {
@@ -402,8 +517,32 @@ export type Database = {
           },
         ];
       };
+      helper_models: {
+        Row: {
+          key: string;
+          model: string;
+          params: NonNullable<Json>;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          key: string;
+          model: string;
+          params?: NonNullable<Json>;
+          updated_at?: string;
+        };
+        Update: {
+          key?: string;
+          model?: string;
+          params?: NonNullable<Json>;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
+          ai_consent_at: string | null;
+          ai_consent_version: number | null;
           attribution_code_id: string | null;
           created_at: string;
           id: string;
@@ -411,12 +550,16 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
+          ai_consent_at?: string | null;
+          ai_consent_version?: number | null;
           attribution_code_id?: string | null;
           created_at?: string;
           id: string;
           updated_at?: string;
         };
         Update: {
+          ai_consent_at?: string | null;
+          ai_consent_version?: number | null;
           attribution_code_id?: string | null;
           created_at?: string;
           id?: string;
@@ -501,6 +644,25 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      server_settings: {
+        Row: {
+          daily_generation_limit: number | null;
+          id: boolean;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          daily_generation_limit?: number | null;
+          id?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          daily_generation_limit?: number | null;
+          id?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [];
       };
     };
     Views: {
@@ -607,6 +769,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      give_ai_consent: { Args: { p_version: number }; Returns: string };
       grant_pack_credits: {
         Args: { p_amount: number; p_idempotency_key: string; p_metadata?: Json; p_user_id: string };
         Returns: {
@@ -711,6 +874,7 @@ export type Database = {
           isSetofReturn: false;
         };
       };
+      withdraw_ai_consent: { Args: Record<PropertyKey, never>; Returns: undefined };
     };
     Enums: {
       credit_reason:

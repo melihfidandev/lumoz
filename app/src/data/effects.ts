@@ -6,7 +6,7 @@ import { supabase } from '@/lib/supabase';
 import { queryKeys } from './keys';
 
 const EFFECT_COLUMNS =
-  'id, slug, name, tagline, description, series, cost, est_seconds, cover_path, before_path, after_path, sort_order, is_featured, published_at';
+  'id, slug, name, tagline, description, series, tip, cost, est_seconds, cover_path, before_path, after_path, sort_order, is_featured, published_at';
 
 /** NEW rozeti: son 7 günde yayınlanan efektler ("● 3 NEW THIS WEEK"). */
 const NEW_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
