@@ -23,11 +23,11 @@
   },
   "gallery": {
     "title": "Çekimlerim",
-    "kicker": "Hafıza kartı",
+    "kicker": "Galeri",
     "statShots": "Çekim",
     "statLooks": "Görünüm",
     "statUsed": "Harcanan",
-    "emptyTitle": "Kartın boş",
+    "emptyTitle": "Galerin boş",
     "emptyText": "Yaptığın her çekim buraya düşer,\nkaydetmeye ya da paylaşmaya hazır.",
     "emptyCta": "İlk çekimini yap",
     "developing": "İşleniyor",
@@ -283,7 +283,7 @@
   },
   "processing": {
     "kicker": "İşleniyor",
-    "title": "Banyo ediliyor…",
+    "title": "Hazırlanıyor…",
     "leave": "Çık, işlem devam eder",
     "look": "Görünüm",
     "percentLabel": "yüzde {{n}}",
@@ -291,7 +291,7 @@
     "step_light": "Işık",
     "step_look": "Görünüm",
     "step_finish": "Bitiş",
-    "tip": "Çekimin hazırlanıyor. Yaklaşık {{n}} saniye sürer; çıkabilirsin, Çekimlerim'e kaydederiz."
+    "tip": "Yaklaşık {{n}} saniye sürer. Beklemek zorunda değilsin, bitince Çekimlerim'e kaydederiz."
   },
   "failure": {
     "jammed": "Film sıkıştı",
@@ -536,8 +536,8 @@
     "newVersion": "Yeni · {{v}}",
     "updateNow": "Şimdi güncelle",
     "maintenanceKicker": "Birazdan dönüyoruz",
-    "maintenanceTitle": "Laboratuvarı\nayarlıyoruz",
-    "maintenanceText": "Lumoz kısa bir bakımda. Fotoğrafların ve kredilerin güvende, seni bekliyor.",
+    "maintenanceTitle": "Kısa bir\nbakımdayız",
+    "maintenanceText": "Fotoğrafların ve kredilerin güvende.",
     "backIn": "Tahmini dönüş:",
     "minutes": "{{n}} dk",
     "hours": "{{n}} sa",
