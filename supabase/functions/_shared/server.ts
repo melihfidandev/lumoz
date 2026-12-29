@@ -1,11 +1,7 @@
 // Edge Function'ların ortak yardımcıları: yönetici istemci, kullanıcı doğrulama, JSON yanıt.
 import { createClient, type SupabaseClient, type User } from 'npm:@supabase/supabase-js@2';
 
-function requireEnv(name: string): string {
-  const value = Deno.env.get(name);
-  if (!value) throw new Error(`Eksik ortam değişkeni: ${name}`);
-  return value;
-}
+import { requireEnv } from './env.ts';
 
 /** RLS'i aşan sunucu istemcisi. Sadece fonksiyon içinde kullanılır, asla dışarı verilmez. */
 export const admin: SupabaseClient = createClient(
@@ -14,8 +10,17 @@ export const admin: SupabaseClient = createClient(
   { auth: { persistSession: false, autoRefreshToken: false } },
 );
 
-/** Geliştirici araçları sadece lumoz-dev'de açık: `supabase secrets set LUMOZ_DEV_TOOLS=true`. */
-export const devToolsEnabled = Deno.env.get('LUMOZ_DEV_TOOLS') === 'true';
+/**
+ * Geliştirici araçlarının anahtarı. Sadece lumoz-dev'de tanımlı (`LUMOZ_DEV_TOOLS_KEY` sırrı);
+ * tanımlı değilse araçlar kapalıdır. Aynı değer git dışındaki `app/.env.local`'da durur.
+ */
+const devToolsKey = Deno.env.get('LUMOZ_DEV_TOOLS_KEY');
+export const devToolsEnabled = Boolean(devToolsKey);
+
+/** İstek bizim geliştirme uygulamamızdan mı? (gerçek üretim para harcar; krediyi herkes alamasın) */
+export function hasDevToolsKey(req: Request): boolean {
+  return devToolsEnabled && req.headers.get('x-dev-tools-key') === devToolsKey;
+}
 
 export function json(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {

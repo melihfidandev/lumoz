@@ -1,8 +1,8 @@
 // POST /functions/v1/dev-tools  { action }
 //
 // SADECE GELİŞTİRME: test için kredi/abonelik durumunu değiştirir.
-// LUMOZ_DEV_TOOLS=true sırrı olmayan projede (lumoz-prod) her istek 404 döner.
-import { admin, dbErrorCode, devToolsEnabled, errorResponse, getUser, json } from '../_shared/server.ts';
+// LUMOZ_DEV_TOOLS_KEY sırrı olmayan projede (lumoz-prod) ve anahtarı bilmeyen herkese 404 döner.
+import { admin, dbErrorCode, errorResponse, getUser, hasDevToolsKey, json } from '../_shared/server.ts';
 
 const ACTIONS = [
   'add_credits',
@@ -85,7 +85,7 @@ async function run(userId: string, action: Action): Promise<void> {
 }
 
 Deno.serve(async (req) => {
-  if (!devToolsEnabled) return errorResponse(404, 'not_found');
+  if (!hasDevToolsKey(req)) return errorResponse(404, 'not_found');
   if (req.method !== 'POST') return errorResponse(405, 'method_not_allowed');
 
   const user = await getUser(req);

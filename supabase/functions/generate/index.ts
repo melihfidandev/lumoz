@@ -3,10 +3,8 @@
 // 1. Kullanıcıyı doğrular.
 // 2. start_generation: kredi düşer, satır 'pending' (yetersiz kredide 402).
 // 3. Hemen 202 + üretim satırını döndürür; uygulama galeriyi Realtime ile izler.
-// 4. Arka planda sağlayıcıyı çalıştırır → complete_generation / fail_generation (iade).
-//
-// Şimdilik sağlayıcı SAHTE (mockProvider). fal.ai bağlanınca sadece runProvider değişir.
-import { applyMockFilter, isMockFilter } from './mockProvider.ts';
+// 4. Arka planda üretim akışını başlatır (_shared/pipeline.ts); devamını fal-webhook sürdürür.
+import { failGeneration, startPipeline } from '../_shared/pipeline.ts';
 import { admin, dbErrorCode, devToolsEnabled, errorResponse, getUser, json } from '../_shared/server.ts';
 
 declare const EdgeRuntime: { waitUntil(promise: Promise<unknown>): void };
@@ -21,7 +19,7 @@ type Generation = {
 };
 
 // Geliştirici menüsünden "sonraki çekim": başarısız (05c/05b) ya da yavaş (işleniyor
-// hâllerini denemek için). Sadece lumoz-dev'de geçerli.
+// hâllerini denemek için). Yapay zekâ çağrılmaz, para harcanmaz. Sadece lumoz-dev'de geçerli.
 const SIMULATIONS = ['content_filtered', 'model_error', 'slow'] as const;
 type Simulation = (typeof SIMULATIONS)[number];
 
@@ -36,57 +34,25 @@ const STATUS_BY_DB_ERROR: Record<string, number> = {
   input_not_found: 404,
   invalid_input_path: 400,
   unknown_user: 403,
+  daily_limit: 503,
 };
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function runProvider(gen: Generation, simulate: Simulation | null): Promise<void> {
-  try {
-    const { data: secret, error: secretError } = await admin
-      .from('effect_secrets')
-      .select('model, params')
-      .eq('effect_id', gen.effect_id)
-      .single();
-    if (secretError || !secret) throw new Error('effect_secret_missing');
-
-    const marked = await admin.rpc('mark_generation_processing', {
-      p_generation_id: gen.id,
-      p_provider_request_id: `mock-${gen.id}`,
-      p_model: secret.model,
-    });
-    if (marked.error) throw new Error(dbErrorCode(marked.error));
-
-    // Gerçek model süresini taklit et.
-    await sleep(simulate === 'slow' ? 40_000 : 8000);
-
-    if (simulate && simulate !== 'slow') {
-      await admin.rpc('fail_generation', { p_generation_id: gen.id, p_error_code: simulate });
-      return;
-    }
-
-    const params: Record<string, unknown> = secret.params ?? {};
-    const filter = isMockFilter(params.mock_filter) ? params.mock_filter : 'flash';
-
-    const download = await admin.storage.from('originals').download(gen.input_path);
-    if (download.error || !download.data) throw new Error('input_download_failed');
-
-    const output = await applyMockFilter(new Uint8Array(await download.data.arrayBuffer()), filter);
-    const outputPath = `${gen.user_id}/${gen.id}.jpg`;
-    const upload = await admin.storage
-      .from('results')
-      .upload(outputPath, output, { contentType: 'image/jpeg', upsert: true });
-    if (upload.error) throw new Error('output_upload_failed');
-
-    const completed = await admin.rpc('complete_generation', {
-      p_generation_id: gen.id,
-      p_output_path: outputPath,
-    });
-    if (completed.error) throw new Error(dbErrorCode(completed.error));
-  } catch (err) {
-    console.error('generate failed', gen.id, err);
-    // Ne olursa olsun kullanıcının kredisi iade edilir.
-    await admin.rpc('fail_generation', { p_generation_id: gen.id, p_error_code: 'model_error' });
+/** Sonuç olarak orijinal fotoğrafın kopyasını verir ya da istenen hatayla bitirir. */
+async function simulateGeneration(gen: Generation, simulate: Simulation): Promise<void> {
+  if (simulate !== 'slow') {
+    await sleep(8000);
+    await failGeneration(gen.id, simulate);
+    return;
   }
+  await sleep(40_000);
+  const outputPath = `${gen.user_id}/${gen.id}.jpg`;
+  const copy = await admin.storage
+    .from('originals')
+    .copy(gen.input_path, outputPath, { destinationBucket: 'results' });
+  if (copy.error) return failGeneration(gen.id, 'model_error');
+  await admin.rpc('complete_generation', { p_generation_id: gen.id, p_output_path: outputPath });
 }
 
 Deno.serve(async (req) => {
@@ -119,6 +85,7 @@ Deno.serve(async (req) => {
     return errorResponse(STATUS_BY_DB_ERROR[code] ?? 500, code);
   }
 
-  EdgeRuntime.waitUntil(runProvider(data, parseSimulate(simulate)));
+  const simulation = parseSimulate(simulate);
+  EdgeRuntime.waitUntil(simulation ? simulateGeneration(data, simulation) : startPipeline(data.id));
   return json(202, { generation: data });
 });
