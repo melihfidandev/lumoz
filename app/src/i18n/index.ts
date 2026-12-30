@@ -4,18 +4,27 @@ import { initReactI18next } from 'react-i18next';
 
 import { storage, StorageKeys } from '@/lib/storage';
 
+import deJson from './locales/de.json';
 import en from './locales/en.json';
+import esJson from './locales/es.json';
 import trJson from './locales/tr.json';
 
-/** en.json ana kaynak; tr.json'da eksik anahtar olursa tip hatası verir. */
+/** en.json ana kaynak; diğer dillerde eksik anahtar olursa tip hatası verir. */
 const tr: typeof en = trJson;
+const es: typeof en = esJson;
+const de: typeof en = deJson;
 
 const i18n = createInstance();
 
-/** Desteklenen diller. Yeni dil = locales/<kod>.json + buraya bir satır. */
+/**
+ * Desteklenen diller. Yeni dil = locales/<kod>.json + native/<kod>.json + app.json + buraya bir
+ * satır + effects metinleri (veritabanı her dili zorunlu tutar).
+ */
 export const languages = {
   en: { label: 'English', resources: en },
   tr: { label: 'Türkçe', resources: tr },
+  es: { label: 'Español', resources: es },
+  de: { label: 'Deutsch', resources: de },
 } as const;
 
 export type Language = keyof typeof languages;

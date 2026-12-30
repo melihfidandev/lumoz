@@ -35,7 +35,9 @@
     },
     "locales": {
       "en": "./src/i18n/native/en.json",
-      "tr": "./src/i18n/native/tr.json"
+      "tr": "./src/i18n/native/tr.json",
+      "es": "./src/i18n/native/es.json",
+      "de": "./src/i18n/native/de.json"
     },
     "plugins": [
       "expo-router",
@@ -56,11 +58,15 @@
           "supportedLocales": {
             "ios": [
               "en",
-              "tr"
+              "tr",
+              "es",
+              "de"
             ],
             "android": [
               "en",
-              "tr"
+              "tr",
+              "es",
+              "de"
             ]
           }
         }
