@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { BeforeAfter } from '@/components/effects/BeforeAfter';
+import { EffectTip } from '@/components/effects/EffectTip';
 import { LoadError } from '@/components/effects/LoadError';
 import { useSavedToggle } from '@/components/effects/useSavedToggle';
 import { Button } from '@/components/ui/Button';
@@ -112,6 +113,8 @@ function Detail({ effect, back }: { effect: Effect; back: ReactNode }) {
           <Text style={styles.statValue}>{t('effect.outputValue')}</Text>
         </Stat>
       </View>
+
+      <EffectTip effect={effect} />
 
       <View style={styles.actions}>
         <IconButton

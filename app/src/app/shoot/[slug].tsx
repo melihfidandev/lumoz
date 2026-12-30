@@ -3,8 +3,9 @@ import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
+import { EffectTip } from '@/components/effects/EffectTip';
 import { BalancePill, CornerBrackets, GenerateButton, SelectedLook } from '@/components/shoot/parts';
 import { useStartShot } from '@/components/shoot/useStartShot';
 import { Icon, type IconName } from '@/components/ui/Icon';
@@ -56,7 +57,7 @@ export default function ShootScreen() {
       ) : (
         <>
           <Skeleton height={66} radius={14} />
-          <Skeleton height={170} radius={20} />
+          <Skeleton height={224} radius={20} />
         </>
       )}
     </View>
@@ -101,7 +102,10 @@ function Content({ effect, onCamera }: { effect: Effect; onCamera: () => void })
           {failed ? <Text style={styles.error}>{t('shoot.startFailed')}</Text> : null}
         </>
       ) : (
-        <>
+        // Küçük telefonlarda sığmazsa kayar; düğme hep altta kalır.
+        <ScrollView style={styles.add} contentContainerStyle={styles.addContent} alwaysBounceVertical={false} showsVerticalScrollIndicator={false}>
+          <EffectTip effect={effect} />
+
           <Pressable
             onPress={() => {
               Haptics.selectionAsync();
@@ -132,14 +136,7 @@ function Content({ effect, onCamera }: { effect: Effect; onCamera: () => void })
               <Icon name="gallery" size={20} color={colors.black} />
             </View>
           </Pressable>
-
-          <View style={styles.tips}>
-            <Text style={styles.tipsTitle}>{upper(t('shoot.tipsTitle'))}</Text>
-            <Tip ok text={t('shoot.tipFace')} />
-            <Tip ok text={t('shoot.tipOne')} />
-            <Tip ok={false} text={t('shoot.tipNoFilters')} />
-          </View>
-        </>
+        </ScrollView>
       )}
 
       <View style={styles.bottom}>
@@ -166,23 +163,16 @@ function PhotoAction({ icon, label, onPress }: { icon: IconName; label: string; 
   );
 }
 
-function Tip({ ok, text }: { ok: boolean; text: string }) {
-  return (
-    <View style={styles.tip}>
-      <Icon name={ok ? 'tick' : 'close'} size={18} strokeWidth={2.4} color={ok ? colors.lime : colors.orange} />
-      <Text style={styles.tipText}>{text}</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.black, paddingHorizontal: space.xl, gap: 16 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontFamily: fonts.heading, fontSize: 17, lineHeight: 20, letterSpacing: 0.68, color: colors.text },
   spacer: { width: 44, height: 44 },
   pressed: { opacity: 0.88 },
+  add: { flex: 1 },
+  addContent: { gap: 16 },
   selfie: {
-    height: 170,
+    height: 224,
     borderRadius: 20,
     backgroundColor: colors.lime,
     alignItems: 'center',
@@ -221,10 +211,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  tips: { gap: 10, padding: 16, borderRadius: 16, borderWidth: 1, borderStyle: 'dashed', borderColor: '#2F2F34' },
-  tipsTitle: { fontFamily: fonts.label, fontSize: 14, lineHeight: 16, letterSpacing: 1.4, color: colors.textMuted },
-  tip: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  tipText: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: colors.text },
   photo: { flex: 1, minHeight: 0, borderRadius: 20, overflow: 'hidden', backgroundColor: colors.surfaceMuted },
   photoActions: { position: 'absolute', left: 12, right: 12, bottom: 12, flexDirection: 'row', gap: 8 },
   photoAction: {

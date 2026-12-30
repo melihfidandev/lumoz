@@ -5,8 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
-import { Icon } from '@/components/ui/Icon';
 import { IconButton } from '@/components/ui/IconButton';
+import { InfoBox } from '@/components/ui/InfoBox';
 import { Text } from '@/components/ui/Text';
 import type { Effect } from '@/data/effects';
 import { isActive, privateImage, useSignedUrl } from '@/data/generation';
@@ -124,10 +124,7 @@ export function ProcessingView({ generation, effect, onFinished }: ProcessingVie
         </View>
       </View>
 
-      <View style={styles.tip}>
-        <Icon name="bolt" size={22} color={colors.lime} />
-        <Text style={styles.tipText}>{t('processing.tip', { n: est })}</Text>
-      </View>
+      <InfoBox icon="bolt" iconSize={22} text={t('processing.tip', { n: est })} style={styles.tip} />
     </View>
   );
 }
@@ -245,23 +242,5 @@ const styles = StyleSheet.create({
     lineHeight: 15,
     letterSpacing: 0.78,
   },
-  tip: {
-    marginTop: 'auto',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderRadius: 14,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  tipText: {
-    flex: 1,
-    fontFamily: fonts.body,
-    fontSize: 13,
-    lineHeight: 18.2,
-    color: colors.textSecondary,
-  },
+  tip: { marginTop: 'auto' },
 });
