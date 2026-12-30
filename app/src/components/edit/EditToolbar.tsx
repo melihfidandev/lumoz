@@ -102,8 +102,9 @@ export function EditToolbar({ adjustments, selected, onSelect }: EditToolbarProp
 }
 
 const styles = StyleSheet.create({
-  scroll: { marginTop: 4, marginRight: -space.xl, flexGrow: 0 },
-  row: { gap: 6, paddingRight: space.xl },
+  // Etiket karodan 5'er pt geniş (76 / 66): ilk etiket soldan kesilmesin diye pay bırakılır.
+  scroll: { marginTop: 4, marginLeft: -5, marginRight: -space.xl, flexGrow: 0 },
+  row: { gap: 6, paddingLeft: 5, paddingRight: space.xl },
   tool: { width: 66, alignItems: 'center', gap: 8 },
   tile: {
     width: 56,
